@@ -1,0 +1,13 @@
+# STT : Whisper large-v3-turbo via CTranslate2 (rapide, tient dans 4 Go de VRAM en int8_float16)
+faster-whisper>=1.1.0
+# TTS : Piper (CPU, rapide)
+piper-tts>=1.3.0
+# Qualité audio (SNR)
+librosa>=0.10
+numpy
+soundfile
+
+# Bibliothèques GPU (NVIDIA, CUDA 12)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
+

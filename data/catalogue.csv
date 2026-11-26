@@ -1,0 +1,176 @@
+id,slug,modalite,region,examen,lateralite_requise,lateralites_possibles,contraste,preparation,duree_min,mots_cles,securite_requise,groupe,prescription_requise
+EX001,irm_cerebral,IRM,Tête et cou,IRM cérébrale,non,,non,aucune,30,cerveau|tête|encéphale|crâne,irm,cerebral,oui
+EX002,irm_cerebral_inj,IRM,Tête et cou,IRM cérébrale avec injection,non,,oui,aucune,45,cerveau|tête|produit de contraste|gadolinium,irm|contraste,cerebral,oui
+EX003,irm_hypophyse,IRM,Tête et cou,IRM de l'hypophyse,non,,optionnel,aucune,30,hypophyse|glande pituitaire,irm,hypophyse,oui
+EX004,irm_orbites,IRM,Tête et cou,IRM des orbites,non,,optionnel,aucune,30,yeux|orbites|nerf optique,irm,orbites,oui
+EX005,irm_cai,IRM,Tête et cou,IRM des conduits auditifs internes,non,,optionnel,aucune,30,oreille|CAI|conduit auditif|angle ponto-cérébelleux,irm,cai,oui
+EX006,irm_atm,IRM,Tête et cou,IRM de l'articulation temporo-mandibulaire (ATM),non,,non,aucune,30,mâchoire|ATM|temporo-mandibulaire,irm,atm,oui
+EX007,irm_sinus,IRM,Tête et cou,IRM des sinus,non,,optionnel,aucune,30,sinus|nez,irm,sinus,oui
+EX008,irm_cou,IRM,Tête et cou,IRM du cou,non,,optionnel,aucune,30,cou|parties molles du cou,irm,cou,oui
+EX009,arm_cerebral,IRM,Vasculaire,Angio-IRM cérébrale,non,,optionnel,aucune,30,vaisseaux du cerveau|ARM|angio,irm,cerebral,oui
+EX010,arm_cou,IRM,Vasculaire,Angio-IRM des vaisseaux du cou,non,,optionnel,aucune,30,carotides|vaisseaux du cou|ARM,irm,cou,oui
+EX011,irm_cervical,IRM,Rachis,IRM du rachis cervical,non,,non,aucune,30,cervicales|cou|nuque|colonne cervicale,irm,cervical,oui
+EX012,irm_cervical_inj,IRM,Rachis,IRM du rachis cervical avec injection,non,,oui,aucune,45,cervicales|nuque|produit de contraste,irm|contraste,cervical,oui
+EX013,irm_dorsal,IRM,Rachis,IRM du rachis dorsal,non,,non,aucune,30,dorsales|dos|colonne dorsale,irm,dorsal,oui
+EX014,irm_lombaire,IRM,Rachis,IRM du rachis lombaire,non,,non,aucune,30,lombaires|bas du dos|colonne lombaire,irm,lombaire,oui
+EX015,irm_lombaire_inj,IRM,Rachis,IRM du rachis lombaire avec injection,non,,oui,aucune,45,lombaires|bas du dos|produit de contraste,irm|contraste,lombaire,oui
+EX016,irm_dorso_lombaire,IRM,Rachis,IRM du rachis dorso-lombaire,non,,non,aucune,30,dorsales|lombaires|dos,irm,dorso_lombaire,oui
+EX017,irm_rachis_complet,IRM,Rachis,IRM du rachis complet,non,,non,aucune,45,colonne entière|rachis total|cervico-dorso-lombaire,irm,rachis_complet,oui
+EX018,irm_sacro_iliaque,IRM,Rachis,IRM des articulations sacro-iliaques,non,,non,aucune,30,sacro-iliaques|bassin|bas du dos,irm,sacro_iliaque,oui
+EX019,irm_sacrum,IRM,Rachis,IRM du sacrum et du coccyx,non,,non,aucune,30,coccyx|sacrum|bas de la colonne,irm,sacrum,oui
+EX020,irm_plexus_brachial,IRM,Membre supérieur,IRM du plexus brachial,oui,D|G|B,optionnel,aucune,30,plexus|nerfs du bras|épaule,irm,plexus_brachial,oui
+EX021,irm_epaule,IRM,Membre supérieur,IRM de l'épaule,oui,D|G|B,non,aucune,30,épaule|coiffe des rotateurs,irm,epaule,oui
+EX022,irm_coude,IRM,Membre supérieur,IRM du coude,oui,D|G|B,non,aucune,30,coude,irm,coude,oui
+EX023,irm_poignet,IRM,Membre supérieur,IRM du poignet,oui,D|G|B,non,aucune,30,poignet,irm,poignet,oui
+EX024,irm_main,IRM,Membre supérieur,IRM de la main,oui,D|G|B,non,aucune,30,main|doigts,irm,main,oui
+EX025,irm_hanche,IRM,Membre inférieur,IRM de la hanche,oui,D|G|B,non,aucune,30,hanche,irm,hanche,oui
+EX026,irm_genou,IRM,Membre inférieur,IRM du genou,oui,D|G|B,non,aucune,30,genou|ménisque|ligaments,irm,genou,oui
+EX027,irm_cheville,IRM,Membre inférieur,IRM de la cheville,oui,D|G|B,non,aucune,30,cheville,irm,cheville,oui
+EX028,irm_pied,IRM,Membre inférieur,IRM du pied,oui,D|G|B,non,aucune,30,pied|avant-pied,irm,pied,oui
+EX029,irm_bassin_osseux,IRM,Pelvis,IRM du bassin osseux,non,,non,aucune,30,bassin|hanches|os du bassin,irm,bassin_osseux,oui
+EX030,irm_abdominal,IRM,Abdomen,IRM abdominale,non,,optionnel,à jeun (consignes détaillées sur la convocation),40,ventre|abdomen,irm,abdominal,oui
+EX031,irm_hepatique,IRM,Abdomen,IRM hépatique,non,,oui,à jeun (consignes détaillées sur la convocation),40,foie|hépatique,irm|contraste,hepatique,oui
+EX032,irm_cholangio,IRM,Abdomen,Cholangio-IRM,non,,non,à jeun (consignes détaillées sur la convocation),30,voies biliaires|vésicule|pancréas|bili-IRM,irm,cholangio,oui
+EX033,irm_entero,IRM,Abdomen,Entéro-IRM,non,,oui,à jeun (consignes détaillées sur la convocation),45,intestin|grêle|tube digestif,irm|contraste,entero,oui
+EX034,irm_abdomino_pelvien,IRM,Abdomen,IRM de l'abdomen et du pelvis,non,,optionnel,à jeun (consignes détaillées sur la convocation),40,ventre|bassin,irm,abdomino_pelvien,oui
+EX035,irm_pelvien,IRM,Pelvis,IRM pelvienne,non,,optionnel,aucune,30,utérus|ovaires|petit bassin,irm,pelvien,oui
+EX036,irm_prostate,IRM,Pelvis,IRM de la prostate,non,,optionnel,aucune,40,prostate|IRM multiparamétrique,irm,prostate,oui
+EX037,irm_rectal,IRM,Pelvis,IRM rectale,non,,non,aucune,30,rectum,irm,rectal,oui
+EX038,irm_perinee,IRM,Pelvis,IRM du périnée,non,,optionnel,aucune,30,périnée|anus|fistule,irm,perinee,oui
+EX039,irm_mammaire,IRM,Sein,IRM mammaire,non,,oui,aucune,40,seins|poitrine|mammaire,irm|contraste,mammaire,oui
+EX040,irm_cardiaque,IRM,Thorax,IRM cardiaque,non,,optionnel,aucune,40,cœur|cardiaque,irm,cardiaque,oui
+EX041,irm_arthro_epaule,IRM,Membre supérieur,Arthro-IRM de l'épaule,oui,D|G|B,oui,aucune,45,épaule|arthrographie,irm|contraste,epaule,oui
+EX042,irm_arthro_hanche,IRM,Membre inférieur,Arthro-IRM de la hanche,oui,D|G|B,oui,aucune,45,hanche|arthrographie,irm|contraste,hanche,oui
+EX043,tdm_cerebral,Scanner,Tête et cou,Scanner cérébral,non,,non,aucune,15,cerveau|tête|crâne,grossesse,cerebral,oui
+EX044,tdm_cerebral_inj,Scanner,Tête et cou,Scanner cérébral avec injection,non,,oui,à jeun (consignes détaillées sur la convocation),25,cerveau|tête|produit de contraste,contraste|grossesse,cerebral,oui
+EX045,tdm_sinus,Scanner,Tête et cou,Scanner des sinus,non,,non,aucune,15,sinus|nez,grossesse,sinus,oui
+EX046,tdm_rocher,Scanner,Tête et cou,Scanner des rochers et des oreilles,non,,non,aucune,15,oreilles|rochers|mastoïdes,grossesse,rocher,oui
+EX047,tdm_orbites,Scanner,Tête et cou,Scanner des orbites,non,,non,aucune,15,yeux|orbites,grossesse,orbites,oui
+EX048,tdm_massif_facial,Scanner,Tête et cou,Scanner du massif facial,non,,non,aucune,15,visage|face|os du visage,grossesse,massif_facial,oui
+EX049,tdm_cou,Scanner,Tête et cou,Scanner du cou,non,,optionnel,aucune,15,cou,grossesse,cou,oui
+EX050,tdm_thorax,Scanner,Thorax,Scanner thoracique,non,,non,aucune,15,poumons|thorax|poitrine,grossesse,thorax,oui
+EX051,tdm_thorax_inj,Scanner,Thorax,Scanner thoracique avec injection,non,,oui,à jeun (consignes détaillées sur la convocation),25,poumons|thorax|produit de contraste,contraste|grossesse,thorax,oui
+EX052,tdm_thorax_hr,Scanner,Thorax,Scanner thoracique haute résolution,non,,non,aucune,15,poumons|bronches|haute résolution,grossesse,thorax,oui
+EX053,angio_tdm_pulmonaire,Scanner,Vasculaire,Angioscanner pulmonaire,non,,oui,à jeun (consignes détaillées sur la convocation),25,vaisseaux du poumon|artères pulmonaires,contraste|grossesse,pulmonaire,oui
+EX054,tdm_abdominal,Scanner,Abdomen,Scanner abdominal,non,,optionnel,à jeun (consignes détaillées sur la convocation),40,ventre|abdomen,grossesse,abdominal,oui
+EX055,tdm_abdomino_pelvien,Scanner,Abdomen,Scanner abdomino-pelvien,non,,optionnel,à jeun (consignes détaillées sur la convocation),40,ventre|bassin,grossesse,abdomino_pelvien,oui
+EX056,tdm_abdomino_pelvien_inj,Scanner,Abdomen,Scanner abdomino-pelvien avec injection,non,,oui,à jeun (consignes détaillées sur la convocation),40,ventre|bassin|produit de contraste,contraste|grossesse,abdomino_pelvien,oui
+EX057,tdm_thoraco_abdomino_pelvien,Scanner,Corps entier,Scanner thoraco-abdomino-pelvien,non,,oui,à jeun (consignes détaillées sur la convocation),40,TAP|thorax|ventre|corps,contraste|grossesse,thoraco_abdomino_pelvien,oui
+EX058,tdm_pelvien,Scanner,Pelvis,Scanner pelvien,non,,optionnel,à jeun (consignes détaillées sur la convocation),15,bassin,grossesse,pelvien,oui
+EX059,tdm_uro,Scanner,Abdomen,Uroscanner,non,,oui,à jeun (consignes détaillées sur la convocation),25,reins|voies urinaires|uro-scanner,contraste|grossesse,uro,oui
+EX060,tdm_renal,Scanner,Abdomen,Scanner des reins sans injection,non,,non,aucune,15,reins|calculs|lithiase,grossesse,renal,oui
+EX061,tdm_entero,Scanner,Abdomen,Entéroscanner,non,,oui,à jeun (consignes détaillées sur la convocation),25,intestin|grêle,contraste|grossesse,entero,oui
+EX062,tdm_colo,Scanner,Abdomen,Coloscanner,non,,non,à jeun (consignes détaillées sur la convocation),15,côlon|colon|coloscopie virtuelle,grossesse,colo,oui
+EX063,tdm_hepatique,Scanner,Abdomen,Scanner hépatique triphasique,non,,oui,à jeun (consignes détaillées sur la convocation),40,foie|hépatique,contraste|grossesse,hepatique,oui
+EX064,tdm_cervical,Scanner,Rachis,Scanner du rachis cervical,non,,non,aucune,15,cervicales|cou|nuque,grossesse,cervical,oui
+EX065,tdm_dorsal,Scanner,Rachis,Scanner du rachis dorsal,non,,non,aucune,15,dorsales|dos,grossesse,dorsal,oui
+EX066,tdm_lombaire,Scanner,Rachis,Scanner du rachis lombaire,non,,non,aucune,15,lombaires|bas du dos,grossesse,lombaire,oui
+EX067,tdm_epaule,Scanner,Membre supérieur,Scanner de l'épaule,oui,D|G|B,non,aucune,15,épaule,grossesse,epaule,oui
+EX068,tdm_coude,Scanner,Membre supérieur,Scanner du coude,oui,D|G|B,non,aucune,15,coude,grossesse,coude,oui
+EX069,tdm_poignet,Scanner,Membre supérieur,Scanner du poignet,oui,D|G|B,non,aucune,15,poignet,grossesse,poignet,oui
+EX070,tdm_hanche,Scanner,Membre inférieur,Scanner de la hanche,oui,D|G|B,non,aucune,15,hanche,grossesse,hanche,oui
+EX071,tdm_genou,Scanner,Membre inférieur,Scanner du genou,oui,D|G|B,non,aucune,15,genou,grossesse,genou,oui
+EX072,tdm_cheville,Scanner,Membre inférieur,Scanner de la cheville,oui,D|G|B,non,aucune,15,cheville,grossesse,cheville,oui
+EX073,tdm_pied,Scanner,Membre inférieur,Scanner du pied,oui,D|G|B,non,aucune,15,pied,grossesse,pied,oui
+EX074,tdm_bassin_osseux,Scanner,Pelvis,Scanner du bassin osseux,non,,non,aucune,15,bassin|os du bassin,grossesse,bassin_osseux,oui
+EX075,tdm_arthro_epaule,Scanner,Membre supérieur,Arthroscanner de l'épaule,oui,D|G|B,oui,aucune,25,épaule|arthrographie,contraste|grossesse,epaule,oui
+EX076,tdm_arthro_genou,Scanner,Membre inférieur,Arthroscanner du genou,oui,D|G|B,oui,aucune,25,genou|arthrographie,contraste|grossesse,genou,oui
+EX077,tdm_arthro_hanche,Scanner,Membre inférieur,Arthroscanner de la hanche,oui,D|G|B,oui,aucune,25,hanche|arthrographie,contraste|grossesse,hanche,oui
+EX078,angio_tdm_cerebral,Scanner,Vasculaire,Angioscanner cérébral,non,,oui,à jeun (consignes détaillées sur la convocation),25,vaisseaux du cerveau|artères cérébrales,contraste|grossesse,cerebral,oui
+EX079,angio_tdm_cou,Scanner,Vasculaire,Angioscanner des vaisseaux du cou,non,,oui,à jeun (consignes détaillées sur la convocation),25,carotides|vaisseaux du cou,contraste|grossesse,cou,oui
+EX080,angio_tdm_aorte,Scanner,Vasculaire,Angioscanner de l'aorte,non,,oui,à jeun (consignes détaillées sur la convocation),25,aorte,contraste|grossesse,aorte,oui
+EX081,angio_tdm_mi,Scanner,Vasculaire,Angioscanner des membres inférieurs,oui,D|G|B,oui,à jeun (consignes détaillées sur la convocation),25,artères|jambes,contraste|grossesse,mi,oui
+EX082,tdm_coronaire,Scanner,Thorax,Coroscanner,non,,oui,à jeun (consignes détaillées sur la convocation),25,cœur|coronaires|score calcique,contraste|grossesse,coronaire,oui
+EX083,tdm_cone_beam_maxillaire,Scanner,Tête et cou,Cone beam maxillaire,non,,non,aucune,15,dents du haut|maxillaire|cone beam,grossesse,cone_beam_maxillaire,oui
+EX084,tdm_cone_beam_mandibulaire,Scanner,Tête et cou,Cone beam mandibulaire,non,,non,aucune,15,dents du bas|mandibule|cone beam,grossesse,cone_beam_mandibulaire,oui
+EX085,tdm_dentaire,Scanner,Tête et cou,Scanner dentaire (dentascan),non,,non,aucune,15,dents|dentascan|implants,grossesse,dentaire,oui
+EX086,rx_thorax_face,Radiographie,Thorax,Radiographie du thorax de face,non,,non,aucune,10,thorax|poumons|poitrine,grossesse,thorax,oui
+EX087,rx_thorax_face_profil,Radiographie,Thorax,Radiographie du thorax de face et de profil,non,,non,aucune,10,thorax|poumons|face et profil,grossesse,thorax,oui
+EX088,rx_cervical,Radiographie,Rachis,Radiographie du rachis cervical,non,,non,aucune,10,cervicales|cou|nuque,grossesse,cervical,oui
+EX089,rx_cervical_dyn,Radiographie,Rachis,Radiographie du rachis cervical dynamique,non,,non,aucune,10,cervicales|flexion|extension|dynamique,grossesse,cervical,oui
+EX090,rx_dorsal,Radiographie,Rachis,Radiographie du rachis dorsal,non,,non,aucune,10,dorsales|dos,grossesse,dorsal,oui
+EX091,rx_lombaire,Radiographie,Rachis,Radiographie du rachis lombaire,non,,non,aucune,10,lombaires|bas du dos,grossesse,lombaire,oui
+EX092,rx_lombaire_dyn,Radiographie,Rachis,Radiographie du rachis lombaire dynamique,non,,non,aucune,10,lombaires|flexion|extension|dynamique,grossesse,lombaire,oui
+EX093,rx_rachis_complet,Radiographie,Rachis,Radiographie du rachis complet (scoliose),non,,non,aucune,45,scoliose|colonne entière|rachis total,grossesse,rachis_complet,oui
+EX094,rx_sacrum,Radiographie,Rachis,Radiographie du sacrum et du coccyx,non,,non,aucune,10,coccyx|sacrum,grossesse,sacrum,oui
+EX095,rx_sacro_iliaque,Radiographie,Rachis,Radiographie des articulations sacro-iliaques,non,,non,aucune,10,sacro-iliaques|bassin,grossesse,sacro_iliaque,oui
+EX096,rx_bassin,Radiographie,Pelvis,Radiographie du bassin,non,,non,aucune,10,bassin|hanches,grossesse,bassin,oui
+EX097,rx_hanche,Radiographie,Membre inférieur,Radiographie de la hanche,oui,D|G|B,non,aucune,10,hanche,grossesse,hanche,oui
+EX098,rx_femur,Radiographie,Membre inférieur,Radiographie du fémur,oui,D|G|B,non,aucune,10,fémur|cuisse,grossesse,femur,oui
+EX099,rx_genou,Radiographie,Membre inférieur,Radiographie du genou,oui,D|G|B,non,aucune,10,genou,grossesse,genou,oui
+EX100,rx_genou_charge,Radiographie,Membre inférieur,Radiographie du genou en charge,oui,D|G|B,non,aucune,10,genou|en charge|debout,grossesse,genou,oui
+EX101,rx_rotule,Radiographie,Membre inférieur,Radiographie de la rotule (défilé fémoro-patellaire),oui,D|G|B,non,aucune,10,rotule|patella|défilé,grossesse,rotule,oui
+EX102,rx_jambe,Radiographie,Membre inférieur,Radiographie de la jambe (tibia-péroné),oui,D|G|B,non,aucune,10,tibia|péroné|jambe,grossesse,jambe,oui
+EX103,rx_cheville,Radiographie,Membre inférieur,Radiographie de la cheville,oui,D|G|B,non,aucune,10,cheville,grossesse,cheville,oui
+EX104,rx_pied,Radiographie,Membre inférieur,Radiographie du pied,oui,D|G|B,non,aucune,10,pied,grossesse,pied,oui
+EX105,rx_pied_charge,Radiographie,Membre inférieur,Radiographie du pied en charge,oui,D|G|B,non,aucune,10,pied|en charge|debout,grossesse,pied,oui
+EX106,rx_calcaneus,Radiographie,Membre inférieur,Radiographie du calcanéus,oui,D|G|B,non,aucune,10,talon|calcanéum,grossesse,calcaneus,oui
+EX107,rx_orteils,Radiographie,Membre inférieur,Radiographie des orteils,oui,D|G|B,non,aucune,10,orteils|gros orteil,grossesse,orteils,oui
+EX108,rx_membres_inf_entiers,Radiographie,Membre inférieur,Radiographie des membres inférieurs en entier,non,,non,aucune,15,jambes entières|pangonogramme|axes,grossesse,membres_inf_entiers,oui
+EX109,rx_epaule,Radiographie,Membre supérieur,Radiographie de l'épaule,oui,D|G|B,non,aucune,10,épaule,grossesse,epaule,oui
+EX110,rx_clavicule,Radiographie,Membre supérieur,Radiographie de la clavicule,oui,D|G|B,non,aucune,10,clavicule,grossesse,clavicule,oui
+EX111,rx_bras,Radiographie,Membre supérieur,Radiographie du bras (humérus),oui,D|G|B,non,aucune,10,humérus|bras,grossesse,bras,oui
+EX112,rx_coude,Radiographie,Membre supérieur,Radiographie du coude,oui,D|G|B,non,aucune,10,coude,grossesse,coude,oui
+EX113,rx_avant_bras,Radiographie,Membre supérieur,Radiographie de l'avant-bras,oui,D|G|B,non,aucune,10,avant-bras|radius|cubitus,grossesse,avant_bras,oui
+EX114,rx_poignet,Radiographie,Membre supérieur,Radiographie du poignet,oui,D|G|B,non,aucune,10,poignet,grossesse,poignet,oui
+EX115,rx_main,Radiographie,Membre supérieur,Radiographie de la main,oui,D|G|B,non,aucune,10,main,grossesse,main,oui
+EX116,rx_doigts,Radiographie,Membre supérieur,Radiographie des doigts,oui,D|G|B,non,aucune,10,doigts|pouce,grossesse,doigts,oui
+EX117,rx_scaphoide,Radiographie,Membre supérieur,Radiographie du scaphoïde,oui,D|G|B,non,aucune,10,scaphoïde|poignet,grossesse,scaphoide,oui
+EX118,rx_age_osseux,Radiographie,Membre supérieur,Radiographie de l'âge osseux (main et poignet),non,,non,aucune,10,âge osseux|croissance,grossesse,age_osseux,oui
+EX119,rx_asp,Radiographie,Abdomen,Radiographie de l'abdomen sans préparation (ASP),non,,non,aucune,10,ventre|ASP|abdomen,grossesse,asp,oui
+EX120,rx_crane,Radiographie,Tête et cou,Radiographie du crâne,non,,non,aucune,10,crâne|tête,grossesse,crane,oui
+EX121,rx_sinus,Radiographie,Tête et cou,Radiographie des sinus,non,,non,aucune,10,sinus|Blondeau,grossesse,sinus,oui
+EX122,rx_massif_facial,Radiographie,Tête et cou,Radiographie du massif facial,non,,non,aucune,10,visage|face,grossesse,massif_facial,oui
+EX123,rx_orbites,Radiographie,Tête et cou,Radiographie des orbites,non,,non,aucune,10,yeux|orbites,grossesse,orbites,oui
+EX124,rx_os_nez,Radiographie,Tête et cou,Radiographie des os propres du nez,non,,non,aucune,10,nez,grossesse,os_nez,oui
+EX125,rx_mandibule,Radiographie,Tête et cou,Radiographie de la mandibule,non,,non,aucune,10,mâchoire|mandibule,grossesse,mandibule,oui
+EX126,rx_panoramique,Radiographie,Tête et cou,Panoramique dentaire,non,,non,aucune,10,dents|orthopantomogramme|OPG,grossesse,panoramique,oui
+EX127,rx_retro_alveolaire,Radiographie,Tête et cou,Radiographie dentaire rétro-alvéolaire,non,,non,aucune,10,dent|rétro-alvéolaire,grossesse,retro_alveolaire,oui
+EX128,rx_teleradio_crane,Radiographie,Tête et cou,Téléradiographie du crâne de profil,non,,non,aucune,10,orthodontie|céphalométrie,grossesse,teleradio_crane,oui
+EX129,rx_cavum,Radiographie,Tête et cou,Radiographie du cavum,non,,non,aucune,10,cavum|gorge|nasopharynx,grossesse,cavum,oui
+EX130,rx_cou,Radiographie,Tête et cou,Radiographie du cou de profil,non,,non,aucune,10,cou,grossesse,cou,oui
+EX131,rx_sternum,Radiographie,Thorax,Radiographie du sternum,non,,non,aucune,10,sternum|poitrine,grossesse,sternum,oui
+EX132,rx_cotes,Radiographie,Thorax,Radiographie des côtes,oui,D|G|B,non,aucune,10,côtes|thorax,grossesse,cotes,oui
+EX133,rx_togd,Radiographie,Abdomen,TOGD (transit œso-gastro-duodénal),non,,non,à jeun (consignes détaillées sur la convocation),30,estomac|œsophage|transit baryté,grossesse,togd,oui
+EX134,rx_lavement_baryte,Radiographie,Abdomen,Lavement baryté,non,,non,à jeun (consignes détaillées sur la convocation),30,côlon|intestin|baryté,grossesse,lavement_baryte,oui
+EX135,rx_uiv,Radiographie,Abdomen,UIV (urographie intraveineuse),non,,oui,à jeun (consignes détaillées sur la convocation),40,reins|urographie,contraste|grossesse,uiv,oui
+EX136,rx_hsg,Radiographie,Pelvis,Hystérosalpingographie,non,,oui,aucune,30,utérus|trompes|HSG,contraste|grossesse,hsg,oui
+EX137,eco_abdominal,Échographie,Abdomen,Échographie abdominale,non,,non,à jeun (consignes détaillées sur la convocation),40,ventre|abdomen|foie|vésicule,,abdominal,oui
+EX138,eco_abdomino_pelvien,Échographie,Abdomen,Échographie abdomino-pelvienne,non,,non,vessie pleine (consignes détaillées sur la convocation),40,ventre|bassin,,abdomino_pelvien,oui
+EX139,eco_hepato_biliaire,Échographie,Abdomen,Échographie hépato-biliaire,non,,non,à jeun (consignes détaillées sur la convocation),20,foie|vésicule,,hepato_biliaire,oui
+EX140,eco_pelvien_sus_pubien,Échographie,Pelvis,Échographie pelvienne sus-pubienne,non,,non,vessie pleine (consignes détaillées sur la convocation),20,utérus|vessie|sus-pubienne,,pelvien_sus_pubien,oui
+EX141,eco_pelvien_endovaginal,Échographie,Pelvis,Échographie pelvienne endovaginale,non,,non,aucune,20,endovaginale|utérus|ovaires,,pelvien_endovaginal,oui
+EX142,eco_obst_1er_trim,Échographie,Obstétrique,Échographie obstétricale du premier trimestre,non,,non,aucune,30,grossesse|datation|bébé,,obst_1er_trim,oui
+EX143,eco_obst_morpho,Échographie,Obstétrique,Échographie obstétricale morphologique du deuxième trimestre,non,,non,aucune,40,grossesse|22 SA|morphologique,,obst_morpho,oui
+EX144,eco_obst_croissance,Échographie,Obstétrique,Échographie obstétricale de croissance du troisième trimestre,non,,non,aucune,20,grossesse|croissance|troisième trimestre,,obst_croissance,oui
+EX145,eco_obst_doppler,Échographie,Obstétrique,Écho-doppler obstétrical,non,,non,aucune,30,grossesse|doppler,,obst_doppler,oui
+EX146,eco_folliculometrie,Échographie,Pelvis,Échographie de folliculométrie (suivi d'ovulation),non,,non,aucune,20,ovulation|follicules,,folliculometrie,oui
+EX147,eco_thyroide,Échographie,Tête et cou,Échographie thyroïdienne,non,,non,aucune,20,thyroïde|cou,,thyroide,oui
+EX148,eco_cervical,Échographie,Tête et cou,Échographie cervicale,non,,non,aucune,20,cou|ganglions du cou,,cervical,oui
+EX149,eco_ganglions,Échographie,Corps entier,Échographie des aires ganglionnaires,non,,non,aucune,20,ganglions|aisselle|aine,,ganglions,oui
+EX150,eco_mammaire,Échographie,Sein,Échographie mammaire,non,,non,aucune,40,seins|poitrine,,mammaire,oui
+EX151,eco_renale,Échographie,Abdomen,Échographie rénale et vésicale,non,,non,vessie pleine (consignes détaillées sur la convocation),20,reins|vessie,,renale,oui
+EX152,eco_vesico_prostatique,Échographie,Pelvis,Échographie vésico-prostatique,non,,non,vessie pleine (consignes détaillées sur la convocation),20,prostate|vessie,,vesico_prostatique,oui
+EX153,eco_testiculaire,Échographie,Pelvis,Échographie testiculaire (scrotale),non,,non,aucune,20,testicules|bourses|scrotum,,testiculaire,oui
+EX154,eco_parties_molles,Échographie,Corps entier,Échographie des parties molles,non,,non,aucune,20,boule|masse|sous la peau,,parties_molles,oui
+EX155,eco_paroi,Échographie,Abdomen,Échographie de la paroi abdominale (hernie),non,,non,aucune,20,hernie|paroi|aine,,paroi,oui
+EX156,eco_thoracique,Échographie,Thorax,Échographie thoracique (pleuro-pulmonaire),non,,non,aucune,20,poumons|plèvre,,thoracique,oui
+EX157,eco_epaule,Échographie,Membre supérieur,Échographie de l'épaule,oui,D|G|B,non,aucune,20,épaule,,epaule,oui
+EX158,eco_genou,Échographie,Membre inférieur,Échographie du genou,oui,D|G|B,non,aucune,20,genou,,genou,oui
+EX159,eco_tendineuse,Échographie,Membre inférieur,Échographie tendineuse,oui,D|G|B,non,aucune,20,tendon|achille,,tendineuse,oui
+EX160,eco_hanche_nourrisson,Échographie,Membre inférieur,Échographie des hanches du nourrisson,non,,non,aucune,20,hanches|bébé|nourrisson,,hanche_nourrisson,oui
+EX161,eco_transfontanellaire,Échographie,Tête et cou,Échographie transfontanellaire,non,,non,aucune,20,fontanelle|bébé,,transfontanellaire,oui
+EX162,eco_salivaire,Échographie,Tête et cou,Échographie des glandes salivaires,non,,non,aucune,20,glandes salivaires|joue,,salivaire,oui
+EX163,eco_doppler_veineux_mi,Échographie,Vasculaire,Écho-doppler veineux des membres inférieurs,oui,D|G|B,non,aucune,30,veines|jambes,,doppler_veineux_mi,oui
+EX164,eco_doppler_arteriel_mi,Échographie,Vasculaire,Écho-doppler artériel des membres inférieurs,oui,D|G|B,non,aucune,30,artères|jambes,,doppler_arteriel_mi,oui
+EX165,eco_doppler_tsa,Échographie,Vasculaire,Écho-doppler des troncs supra-aortiques,non,,non,aucune,30,carotides|TSA|vaisseaux du cou,,doppler_tsa,oui
+EX166,eco_doppler_renal,Échographie,Vasculaire,Écho-doppler des artères rénales,non,,non,à jeun (consignes détaillées sur la convocation),30,reins|artères rénales,,doppler_renal,oui
+EX167,eco_doppler_aorte,Échographie,Vasculaire,Écho-doppler de l'aorte abdominale,non,,non,à jeun (consignes détaillées sur la convocation),30,aorte,,doppler_aorte,oui
+EX168,eco_cardiaque,Échographie,Thorax,Échocardiographie transthoracique,non,,non,aucune,40,cœur|ETT|échocardiographie,,cardiaque,oui
+EX169,mammo_depistage,Mammographie,Sein,Mammographie de dépistage,non,,non,aucune,20,seins|dépistage,grossesse,depistage,oui
+EX170,mammo_diagnostique,Mammographie,Sein,Mammographie diagnostique,non,,non,aucune,20,seins|diagnostique,grossesse,diagnostique,oui
+EX171,mammo_bilan_senologique,Mammographie,Sein,Bilan sénologique (mammographie et échographie),non,,non,aucune,20,bilan du sein|sénologie,grossesse,bilan_senologique,oui
+EX172,mammo_tomosynthese,Mammographie,Sein,Mammographie avec tomosynthèse,non,,non,aucune,20,seins|tomosynthèse|3D,grossesse,tomosynthese,oui
+EX173,dmo_rachis_hanche,Ostéodensitométrie,Corps entier,Ostéodensitométrie du rachis lombaire et des hanches,non,,non,aucune,20,densité osseuse|DMO|DXA,grossesse,rachis_hanche,oui
+EX174,dmo_corps_entier,Ostéodensitométrie,Corps entier,Ostéodensitométrie du corps entier,non,,non,aucune,20,densité osseuse|corps entier,grossesse,corps_entier,oui
+EX175,dmo_avant_bras,Ostéodensitométrie,Membre supérieur,Ostéodensitométrie de l'avant-bras,non,,non,aucune,20,densité osseuse|avant-bras,grossesse,avant_bras,oui

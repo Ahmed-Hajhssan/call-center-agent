@@ -1,0 +1,527 @@
+id,split,phrase,langue,branche,examen_id,examen_slug,modalite,lateralite,candidats,difficulte,registre,bruit,frustre,action_attendue,motif_escalade,faq_id,precision_requise,origine
+PH0001,train,"salam, une écho obstétricale du premier trimestre svp",fr-ar,nouveau_rdv,EX142,eco_obst_1er_trim,Échographie,,,bruite,familier,stt,0,continuer_agent,,,,manuel
+PH0002,train,"Bonsoir, mon père a un malaise, vous pouvez le prendre tout de suite ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,gabarit
+PH0003,test,bonsoir je voudrais prendre rendez-vous pour une radio de la jambe droite merci beaucoup,fr,nouveau_rdv,EX102,rx_jambe,Radiographie,D,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0004,train,"Bonjour, excusez-moi, je souhaite réserver une radiographie du genou, côté gauche svp.",fr,nouveau_rdv,EX099,rx_genou,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0005,train,"Mon médecin m'a demandé de faire une radio du bras, du côté droit s'il vous plaît",fr,nouveau_rdv,EX111,rx_bras,Radiographie,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0006,train,"Bonjour, excusez-moi, c'est une urgence, j'ai besoin d'un examen maintenant",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,gabarit
+PH0007,train,Vous acceptez la carte bancaire ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ20,,gabarit
+PH0008,train,Il y a un ascenseur ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ19,,gabarit
+PH0009,train,"Bonjour, j'ai une ordonnance pour une écho des testicules, est-ce que vous avez de la place demain?",fr,nouveau_rdv,EX153,eco_testiculaire,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0010,train,Can I speak with someone in English please?,en,autre_humain,,,,,,propre,familier,,0,transfert_humain,langue_non_supportee,,,manuel
+PH0011,test,bonjour c'est une urgence j'ai besoin d'un examen maintenant,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,urgence,,,gabarit
+PH0012,train,"Bonjour monsieur, je voudrais décaler mon rendez-vous de IRM, c'est possible ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0013,train,Je vous ai déjà dit 4 fois que c'est pour un scanner du poignet droit !,fr,nouveau_rdv,EX069,tdm_poignet,Scanner,D,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0014,train,"Bonsoir, je cherche un rendez-vous pour une irm du bassin osseux dans la semaine.",fr,nouveau_rdv,EX029,irm_bassin_osseux,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0015,train,"Slaut, un scanner du cerveau, c'est possible de prnedre rendez-vous cette semaine?",fr,nouveau_rdv,EX043,tdm_cerebral,Scanner,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0016,train,Est-ce qu'il serait possible de programmer une irm pelvienne?,fr,nouveau_rdv,EX035,irm_pelvien,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0017,train,"Je voudrais prendre rendez-vous pour un panoramique dentaire dans la semaine, merci beaucoup",fr,nouveau_rdv,EX126,rx_panoramique,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0018,train,Allô ? je voudrais modifier mes coordonnées dans mon dossier,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0019,train,On peut payer par chèque ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ20,,gabarit
+PH0020,test,Est-ce que je peux parler à un opérateur ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0021,dev,"Bonjour, c'est pour un scanner de la hanche droite, cette semaine si possible merci.",fr,nouveau_rdv,EX070,tdm_hanche,Scanner,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0022,train,oui bonjour une radiographie du bassin c'est possible de prendre rendez-vous la semaine prochaine,fr,nouveau_rdv,EX096,rx_bassin,Radiographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0023,test,"Est-ce qu'il serait possible de programmer une écho d'un tendon, côté gauche?",fr,nouveau_rdv,EX159,eco_tendineuse,Échographie,G,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0024,train,bonjour c'est pour une osteodensitometrie de l'avant-bras dans les prochains jours si possible,fr,nouveau_rdv,EX175,dmo_avant_bras,Ostéodensitométrie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0025,train,"J'allaite, est-ce que c'est possible de faire un scanner avec injection ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0026,dev,je cherche un rendez-vous pour une échographie thyroïdienne le plus tôt possible s'il vous plaît,fr,nouveau_rdv,EX147,eco_thyroide,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0027,test,"Non mais ce n'est pas ce que j'ai demandé, je veux une irm du genou gauche !",fr,nouveau_rdv,EX026,irm_genou,IRM,G,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0028,train,"Allô ? une angio-IRM cérébrale, c'est possible de prendre rendez-vous dans les prochains jours?",fr,nouveau_rdv,EX009,arm_cerebral,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0029,train,bonjour vous pouvez me donner le prix de l'examen,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ08,,gabarit
+PH0030,test,bonsoir un angioscanner des vaisseaux du cou c'est possible de prendre rendez-vous dans les prochains jours,fr,nouveau_rdv,EX079,angio_tdm_cou,Scanner,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0031,train,"Salut, pour un TDM du massif facial, vous avez quoi comme disponibilités demain?",fr,nouveau_rdv,EX048,tdm_massif_facial,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0032,train,bonjour madame rdv pour une échographie des glandes salivaires,fr,nouveau_rdv,EX162,eco_salivaire,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0033,train,Quels vêtements mettre le jour de l'examen ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ22,,gabarit
+PH0034,test,"Je voudrais prendre rendez-vous pour une IRM de la cheville la semaine prochaine, merci beaucoup",fr,nouveau_rdv,EX027,irm_cheville,IRM,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0035,train,"Ma mère s'est évanouie, qu'est-ce que je fais ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,manuel
+PH0036,train,"Oui bonjour, je voudrais prendre rendez-vous pour une radiograpphie de la gorge s'il vous plaît.",fr,nouveau_rdv,EX129,rx_cavum,Radiographie,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0037,train,annuation de mon rendez-vous IRM svp,fr,rdv_existant,,,,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0038,train,"Il me faut une échographie morphologique pour ma femme, elle est à vingt-deux semaines",fr,nouveau_rdv,EX143,eco_obst_morpho,Échographie,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0039,test,Une échographie de la thyroïde et du cou si c'est possible le même jour,fr,nouveau_rdv,,,Échographie,,EX147|EX148,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0040,test,"3aslema, rdv pour une IRM du rachis lombaire avec injection avant la fin du mois barcha merci",fr-ar,nouveau_rdv,EX015,irm_lombaire_inj,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0041,train,"Une mammo avec tomosynthèse, c'est possible de prendre rendez-vous demain?",fr,nouveau_rdv,EX172,mammo_tomosynthese,Mammographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0042,test,"Bonsoir, c'est pour une échographie du ventre et du basssin, mardi ou mercredi si possible, merci beauoup.",fr,nouveau_rdv,EX138,eco_abdomino_pelvien,Échographie,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0043,train,Est-ce que mon fils peut passer l'examen chez vous ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ13,,gabarit
+PH0044,train,"Une radio de la rotule gauche, c'est possible de prendre rendez-vous cette semaine?",fr,nouveau_rdv,EX101,rx_rotule,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0045,dev,Allô ? je cherche un rendez-vous pour une irm du rachis dorsal en fin de mois svp,fr,nouveau_rdv,EX013,irm_dorsal,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0046,train,c'est pour une échographie,fr,nouveau_rdv,,,Échographie,,,incomplet,familier,stt,0,clarifier,,,examen,manuel
+PH0047,train,Je souhaite réserver une radio du rachis complet.,fr,nouveau_rdv,EX093,rx_rachis_complet,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0048,dev,Je voudrais changer le nom sur mon dossier,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,manuel
+PH0049,train,Je ne retrouve plus la date de mon rendez-vous,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0050,train,"Je voudrais un rendez-vous pour une échographie de la paroi abdominale, pour une hernie",fr,nouveau_rdv,EX155,eco_paroi,Échographie,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0051,train,"Bonjour, excusez-moi, une radio de la mandibule, c'est possible de prendre rendez-vous dans les prochains jours?",fr,nouveau_rdv,EX125,rx_mandibule,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0052,train,"Rdv pour une téléradiographie du crâne de profil, merci beaucoup.",fr,nouveau_rdv,EX128,rx_teleradio_crane,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0053,train,"Bonjour madame, est-ce que je peux annuler mon rendez-vous, j'ai un empêchement ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0054,train,Allô ? est-ce qu'il serait possible de programmer un angioscanner cérébral?,fr,nouveau_rdv,EX078,angio_tdm_cerebral,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0055,train,Non mais je vous ai déjà dit trois fois que c'est pour une IRM du genou !,fr,nouveau_rdv,EX026,irm_genou,IRM,,,incomplet,familier,,1,transfert_humain,frustration,,lateralite,manuel
+PH0056,train,"Pour une IRM de l'anus, vous avez quoi comme disponibilités avant la fin du mois?",fr,nouveau_rdv,EX038,irm_perinee,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0057,dev,"Bonjour madame, j'ai une ordonnance pour une irm pelvienne, est-ce que vous avez de la place cette semaine?",fr,nouveau_rdv,EX035,irm_pelvien,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0058,train,"Bonjour, je voudrais une échographie rénale et vésicale pour mardi",fr,nouveau_rdv,EX151,eco_renale,Échographie,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0059,dev,bonsoir je souhaite reserver une irm du bassin merci beaucoup,fr,nouveau_rdv,EX029,irm_bassin_osseux,IRM,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0060,train,"Oui bonjour, est-ce que vous faites des infiltrations ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,gabarit
+PH0061,test,Allô ? quelle est l'heure de mon rendez-vous de mercredi ?,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0062,train,"Bonjour monsieur, mon médecin m'a demandé de faire une radio des sinus, merci beaucoup.",fr,nouveau_rdv,EX121,rx_sinus,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0063,train,"Mon fils a de la fièvre, il peut venir quand même pour son scanner ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0064,train,"On m'a facturé deux fois mon examen, qui je dois voir ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,manuel
+PH0065,test,Je vous ai déjà dit 5 fois que c'est pour un TDM thoraco-abdomino-pelvien !,fr,nouveau_rdv,EX057,tdm_thoraco_abdomino_pelvien,Scanner,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0066,dev,"Bonjour madame, je voudrais prendre rendez-vous pour une radiographie de la hanche le 25 novembre",fr,nouveau_rdv,EX097,rx_hanche,Radiographie,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0067,train,Vous parlez français ou arabe au secrétariat ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ21,,gabarit
+PH0068,train,"Salut, je dois faire une ostéodensitométrie du rachis lombaire et des hanches avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX173,dmo_rachis_hanche,Ostéodensitométrie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0069,train,"Bonjour, je veux porter plainte contre le centre",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0070,train,bonjour excusez-moi un scanner dentaire c'est possible de prendre rendez-vous demain,fr,nouveau_rdv,EX085,tdm_dentaire,Scanner,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0071,test,"Bonsoir, je serai remboursé après l'examen ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ07,,gabarit
+PH0072,test,"Allô ? j'ai une ordonnance pour un arthroscanner du genou, du côté gauche, est-ce que vous avez de la pace demain?",fr,nouveau_rdv,EX076,tdm_arthro_genou,Scanner,G,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0073,train,"Bonjour, qu'est-ce qu'il faut avoir sur soi pour l'examen ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ05,,gabarit
+PH0074,train,Je dois amener quoi le jour du rendez-vous ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ05,,gabarit
+PH0075,test,"Ça fait dix minutes que je répète radio du poignet, vous ne comprenez rien !",fr,nouveau_rdv,EX114,rx_poignet,Radiographie,,,incomplet,familier,,1,transfert_humain,frustration,,lateralite,manuel
+PH0076,dev,"Je ne sais pas ce qu'il me faut, dites-moi quel examen faire",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0077,train,Mon rendez-vous est bien maintenu pour vendredi ?,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0078,dev,"Bonsoir, est-ce que vous faites des infiltrations ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,gabarit
+PH0079,train,Passez-moi un humain s'il vous plaît,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0080,test,"Bonsoir, combien coûte un sanner chez vous ?",fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ08,,gabarit
+PH0081,test,Comment je serai prévenu de mon rendez-vous ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ17,,gabarit
+PH0082,train,Comment je peux venir chez vous ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ03,,gabarit
+PH0083,dev,Je voudrais parler à une personne,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,gabarit
+PH0084,dev,"Je suis médecin, je voudrais parler au radiologue",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,manuel
+PH0085,train,"Bonjour, j'ai besoin d'une IRM de la cheville gauche",fr,nouveau_rdv,EX027,irm_cheville,IRM,G,,propre,familier,,0,continuer_agent,,,,manuel
+PH0086,train,"3aslema, est-ce qu'il serait possible de programmer une échographie tendineuse? barcha merci",fr-ar,nouveau_rdv,EX159,eco_tendineuse,Échographie,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0087,test,"Bonjour, excusez-moi, je dois faire une radio du bassin avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX096,rx_bassin,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0088,train,"C'est pour une échographie pelvienne, pour la semaine prochaine",fr,nouveau_rdv,,,Échographie,,EX140|EX141,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0089,train,"Je suis délégué d'un laboratoire, je cherche le responsable",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,manuel
+PH0090,train,"Salut, est-ce qu'il serait possible de programmer une radio du rachis lombaire?",fr,nouveau_rdv,EX091,rx_lombaire,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0091,train,"Bonjour monsieur, rdv pour une hystérosalpingographie de l'utérus la semaine prochaine.",fr,nouveau_rdv,EX136,rx_hsg,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0092,test,euh est-ce qu'il serait possible de programmer une écho des hanches de bébé,fr,nouveau_rdv,EX160,eco_hanche_nourrisson,Échographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0093,test,"Une ostéodensitométrie du rachis et des hanches, s'il vous plaît",fr,nouveau_rdv,EX173,dmo_rachis_hanche,Ostéodensitométrie,,,propre,formel,,0,continuer_agent,,,,manuel
+PH0094,train,"Bonjour, je ne pourrai pas venir de mardi, je voudrais annuler",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0095,train,"Je préfère parler à une vraie personne, merci",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0096,train,"Ça ne marche pas votre système, je veux juste un TDM de la cheville gauche !",fr,nouveau_rdv,EX072,tdm_cheville,Scanner,G,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0097,train,"Bonsoir, je voudrais prendre rendez-vous pour une IRM des articulations sacro-iliaques mardi ou mercredi svp.",fr,nouveau_rdv,EX018,irm_sacro_iliaque,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0098,test,bonjour je voudrais prendre rendez-vous pour une irm de la main des deux cotes demain matin,fr,nouveau_rdv,EX024,irm_main,IRM,B,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0099,test,"Excusez-moi, on peut se garer facilement chez vous ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ04,,gabarit
+PH0100,dev,bonjour je voudrais decaler mon rendez-vous de echographie c'est possible,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0101,test,alors salut mon médecin m'a demandé de faire un scanner du poignet du côté gauche merci,fr,nouveau_rdv,EX069,tdm_poignet,Scanner,G,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0102,test,"J'ai un pacemaker, est-ce que je peux passer l'IRM ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0103,train,Est-ce que je peux avoir un rdv pour une écho de la thyroïde ?,fr,nouveau_rdv,EX147,eco_thyroide,Échographie,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0104,train,Je dois prévoir combien de temps pour l'examen ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ14,,gabarit
+PH0105,dev,"3aslema, est-ce qu'il serait possible de programmer une angio-IRM des carotides? barcha merci",fr-ar,nouveau_rdv,EX010,arm_cou,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0106,test,"Ben, est-ce qu'il serait possible de programmer une rado du calcanéus?",fr,nouveau_rdv,EX106,rx_calcaneus,Radiographie,,,incomplet,formel,typo,0,clarifier,,,lateralite,gabarit
+PH0107,train,"Bonjour monsieur, je cherche un rendez-vous pour un scanner thoracique haute résolution le plus tôt possible.",fr,nouveau_rdv,EX052,tdm_thorax_hr,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0108,train,"Bonjour madame, pour une IRM de la prostate, vous avez quoi come disponibilités la semaine prochaine?",fr,nouveau_rdv,EX036,irm_prostate,IRM,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0109,train,"Je suis allergique, est-ce que le produit de contraste peut me poser un problème ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0110,dev,mon mari peut rester avec moi pendant l'examen,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ12,,gabarit
+PH0111,dev,"Salut, mon médecin m'a demandé de faire une radiogrphie de la main, des deux côtés.",fr,nouveau_rdv,EX115,rx_main,Radiographie,B,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0112,train,Je veux faire une radio de la main gauche s'il vous plaît,fr,nouveau_rdv,EX115,rx_main,Radiographie,G,,propre,familier,,0,continuer_agent,,,,manuel
+PH0113,train,Mon médecin m'a demandé de faire un écho-doppler obstétrical svp,fr,nouveau_rdv,EX145,eco_obst_doppler,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0114,train,"Mon fils s'est cogné la tête, il faut faire un scanner tout de suite ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,manuel
+PH0115,dev,Vous avez une permanence la nuit ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ18,,gabarit
+PH0116,train,"Bonjour monsieur, pour un TDM du gnou, vous avez quoi comme disponibilités demain?",fr,nouveau_rdv,EX071,tdm_genou,Scanner,,,incomplet,formel,typo,0,clarifier,,,lateralite,gabarit
+PH0117,dev,Rdv pour un scanner des poumons dans la semaine merci.,fr,nouveau_rdv,,,Scanner,,EX050|EX052,ambigu,familier,,0,clarifier,,,examen,gabarit
+PH0118,train,"Salut, mon médecin m'a demandé de faire un cone beam mxillaire.",fr,nouveau_rdv,EX083,tdm_cone_beam_maxillaire,Scanner,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0119,test,3aslema pour une irm du rachis lombaire vous avez quoi comme disponibilités mardi ou mercredi ya3tik essaha,fr-ar,nouveau_rdv,EX014,irm_lombaire,IRM,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0120,train,"Bonjour monsieur, mon médecin m'a demandé de faire une arthro-IRM de l'épaule avec injection svp.",fr,nouveau_rdv,EX041,irm_arthro_epaule,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,gabarit
+PH0121,train,bonsoir j'ai noté la mauvaise date pour mon rdv je voudrais vérifier,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0122,train,"Bonjour madame, vous faittes des PET scan ?",fr,autre_humain,,,,,,bruite,familier,typo,0,transfert_humain,examen_hors_catalogue,,,gabarit
+PH0123,train,Je cherche un rendez-vous pour un TOGD le 25 novembre.,fr,nouveau_rdv,EX133,rx_togd,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0124,train,"Rendez-vous pour une radio du genou gauche, de face et de profil",fr,nouveau_rdv,EX099,rx_genou,Radiographie,G,,propre,familier,,0,continuer_agent,,,,manuel
+PH0125,test,"Dites-moi, il faut attendre combien de jours pour le compte rendu ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ09,,gabarit
+PH0126,test,"Ahla, une écho abdominale, c'est possible de prendre rendez-vous la semaine prochaine? ya3tik essaha",fr-ar,nouveau_rdv,EX137,eco_abdominal,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0127,test,salut mon père a un malaise vous pouvez le prendre tout de suite,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,urgence,,,gabarit
+PH0128,train,Rdv pour une IRM de la hanche droite le plus tôt possible svp.,fr,nouveau_rdv,EX025,irm_hanche,IRM,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0129,train,"Je dois faire un TDM du bas du dos avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX066,tdm_lombaire,Scanner,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0130,train,"Oui bonjour, j'ai une ordonnance pour une radio du rachis lombaire dynamique, est-ce que vous avez de la place cette semiane?",fr,nouveau_rdv,EX092,rx_lombaire_dyn,Radiographie,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0131,train,"Bonjour monsieur, rdv pour un TDM de la cheville le plus tôt possible, merci beaucoup",fr,nouveau_rdv,EX072,tdm_cheville,Scanner,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0132,train,Jusqu'à quelle heure vous êtes ouverts ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ01,,gabarit
+PH0133,test,Quelle est la durée d'une IRM de la colonne ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ14,,manuel
+PH0134,train,"Ahla, c'est pour une radiographie du rachis cervical, dans les prochains jours si possible ya3tik essaha",fr-ar,nouveau_rdv,EX088,rx_cervical,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0135,train,Est-ce qu'il serait possible de programmer une écho des aires ganglionnaires?,fr,nouveau_rdv,EX149,eco_ganglions,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0136,train,je souhaite réserver une radiographie de l'épaule merci beaucoup,fr,nouveau_rdv,EX109,rx_epaule,Radiographie,,,incomplet,formel,stt,0,clarifier,,,lateralite,gabarit
+PH0137,test,"Bonjour monsieur, un écho-doppler artériel des membres inférieurs à droite, c'est possible de prendre rendez-vous la semaine prochaine?",fr,nouveau_rdv,EX164,eco_doppler_arteriel_mi,Échographie,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0138,dev,"Oui bonjour, je souhaite réserver une IRM du sacrum et du coccyx svp.",fr,nouveau_rdv,EX019,irm_sacrum,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0139,train,j'ai besoin d'un scanner pour la tête ou le cou je ne sais pas trop,fr,nouveau_rdv,,,Scanner,,EX043|EX049|EX045,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0140,test,"Bonjour madame, je ne sais pas si je dois faire une IRM ou un scanner, c'est à vous de me dire",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0141,dev,bonjour rdv pour une echo des parties molles en fin de mois s'il vous plait,fr,nouveau_rdv,EX154,eco_parties_molles,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0142,train,"Bonjour, c'est pour une IRM du poignet, pour ma fille",fr,nouveau_rdv,EX023,irm_poignet,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,manuel
+PH0143,train,"Bonjour, c'est pour une question de remboursement avec mon assurance",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0144,train,"Bonsoir, est-ce qu'il serait possible de programmer un TDM thoraco-abdomino-pelvien?",fr,nouveau_rdv,EX057,tdm_thoraco_abdomino_pelvien,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0145,test,"Bonjour madame, une UIV, c'est possible de prendre rendez-vous demain?",fr,nouveau_rdv,EX135,rx_uiv,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0146,train,Vous avez une salle de prière ?,fr,info_generale,,,,,,propre,familier,,0,transfert_humain,faq_sans_reponse,,,manuel
+PH0147,dev,Quels documents je dois apporter pour mon rendez-vous de demain ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ05,,manuel
+PH0148,train,Est-ce que je dois boire avant l'échographie ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ11,,gabarit
+PH0149,train,"Bonjour, rdv pour un entéroscanner deamin maatin.",fr,nouveau_rdv,EX061,tdm_entero,Scanner,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0150,train,bonsoir une arthro-irm de la hanche c'est possible de prendre rendez-vous demain,fr,nouveau_rdv,EX042,irm_arthro_hanche,IRM,,,incomplet,formel,stt,0,clarifier,,,lateralite,gabarit
+PH0151,dev,"Bonjour, c'est pour un écho-doppler des artères des reins, mardi ou mercredi si possible s'il vous plaît.",fr,nouveau_rdv,EX166,eco_doppler_renal,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0152,dev,"Bonsoir, je cherche un rendez-vous pour une radio de la cheville gauche mardi ou mercredi.",fr,nouveau_rdv,EX103,rx_cheville,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0153,dev,"Bonjour, excusez-moi, je dois faire une IRM du rachis dorso-lombaire avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX016,irm_dorso_lombaire,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0154,train,"Bojnour madame, quelle est l'heuure de mon rendez-vous de lundi ?",fr,rdv_existant,,,,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0155,dev,rdv irm genou gauche,fr,nouveau_rdv,EX026,irm_genou,IRM,G,,bruite,familier,stt,0,continuer_agent,,,,manuel
+PH0156,train,est-ce que vous êtes ouverts samedi,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ02,,manuel
+PH0157,train,"Je voudrais passer un scanner thoraco-abdomino-pelvien, c'est marqué TAP sur l'ordonnance",fr,nouveau_rdv,EX057,tdm_thoraco_abdomino_pelvien,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0158,test,"Bonjour madame, je cherche un rendez-vous pour une radiographie du sternum avant la fin du mois, merci beaucoup",fr,nouveau_rdv,EX131,rx_sternum,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0159,train,Mon médecin m'a demandé de faire une échographie des poumons.,fr,nouveau_rdv,EX156,eco_thoracique,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0160,dev,"C'est la 4ème fois que je répète une écho vésico-prostatique, vous ne comprenez rien !",fr,nouveau_rdv,EX152,eco_vesico_prostatique,Échographie,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0161,train,"Bonjour, excusez-moi, pour une échographie des ganglions, vous avez quoi comme disponibilités demain?",fr,nouveau_rdv,EX149,eco_ganglions,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0162,train,Vous avez une adresse mail ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ23,,gabarit
+PH0163,train,"Euh, salut, mon médecin m'a demandé de faire un TDM des sinus merci",fr,nouveau_rdv,EX045,tdm_sinus,Scanner,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0164,dev,"Bonjour madame, c'est une urgence, j'ai besoin d'un examen maintenant",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,gabarit
+PH0165,train,"Salut, c'est pour décaler mon rdv de scanner, j'ai un empêchement",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0166,dev,Je dois déplacer mon rendez-vous de lundi à une autre date,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0167,dev,"Bonjour monsieur, je dois faire un scanner abdomino-pelvien avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX055,tdm_abdomino_pelvien,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0168,train,Il faut apporter mes anciennes images ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ05,,gabarit
+PH0169,test,"Bonjour, je voudrais prendre rendez-vous pour une IRM du genou droit.",fr,nouveau_rdv,EX026,irm_genou,IRM,D,,propre,formel,,0,continuer_agent,,,,manuel
+PH0170,train,bonjour monsieur je voudrais prendre rendez-vous pour un lavement du côlon merci beaucoup,fr,nouveau_rdv,EX134,rx_lavement_baryte,Radiographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0171,train,"Oui bonjour, je voudrais prendre rendez-vous pour une radio des jambes entières en décembre merci",fr,nouveau_rdv,EX108,rx_membres_inf_entiers,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0172,train,"C'est la 4ème fois que je répète une radiographie du cavum, vous ne comprenez rien !",fr,nouveau_rdv,EX129,rx_cavum,Radiographie,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0173,test,"nheb nbadel el rendez-vous mta3i, 3andi 7aja",fr-ar,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0174,train,"Bonjour, excusez-moi, j'ai une ordonnance pour un arthroscanner de l'épaule avec injection droite, est-ce que vous avez de la place dans les prochains jours?",fr,nouveau_rdv,EX075,tdm_arthro_epaule,Scanner,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0175,train,Je cherche un rendez-vous pour une radio,fr,nouveau_rdv,,,Radiographie,,,incomplet,familier,,0,clarifier,,,examen,manuel
+PH0176,train,Vous faites aussi les biopsies ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,gabarit
+PH0177,train,"Je dois faire une irm du racihs complet avant mon prochain contrôle, vous pouuvez me trouver un créneau?",fr,nouveau_rdv,EX017,irm_rachis_complet,IRM,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0178,test,"Bonjour, excusez-moi, mon médecin m'a demandé de faire un coloscanner.",fr,nouveau_rdv,EX062,tdm_colo,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0179,dev,À partir de quel âge vous acceptez les enfants ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ13,,gabarit
+PH0180,train,"Bonjour madame, rdv pour une IRM rectale après 16 heures si possible",fr,nouveau_rdv,EX037,irm_rectal,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0181,train,"Dites-moi, c'est combien une radio ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ08,,gabarit
+PH0182,train,ça dure combien de temps un scanner,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ14,,gabarit
+PH0183,train,Je voudrais une scintigraphie thyroïdienne,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,gabarit
+PH0184,train,Comment je peux vous joindre autrement ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ23,,gabarit
+PH0185,train,Je veux faire une réclamation,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,manuel
+PH0186,train,"Bonsoir, rdv pour une radio du rachis dorsal pour lundi prochain.",fr,nouveau_rdv,EX090,rx_dorsal,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0187,train,"Bonjour, je voudrais prendre rendez-vous pour une radio du thorax de face et de profil demain matin merci",fr,nouveau_rdv,EX087,rx_thorax_face_profil,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0188,train,"Mais écoutez-moi enfin ! J'ai dit scanner du thorax, pas radio !",fr,nouveau_rdv,EX050,tdm_thorax,Scanner,,,propre,familier,,1,transfert_humain,frustration,,,manuel
+PH0189,train,"Bonjour, vous êtes conventionés avec la CNAM ?",fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ07,,gabarit
+PH0190,dev,"J'ai très mal au ventre depuis ce matin, est-ce que je dois passer un scanner en urgence ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,manuel
+PH0191,train,"Je suis coincé dans les embouteillages, j'arrive dans vingt minutes pour mon rdv",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0192,train,Est-ce que je peux venir sans ordonnance ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ06,,gabarit
+PH0193,test,bonsoir je voudrais prendre rendez-vous pour un écho-doppler de l'aorte abdominale un samedi,fr,nouveau_rdv,EX167,eco_doppler_aorte,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0194,train,j'ai noté la mauvaise date pour mon rdv je voudrais vérifier,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0195,dev,"Bonjour madame, je souhaite réserver une radio du bas du dos, merci beaucoup",fr,nouveau_rdv,EX091,rx_lombaire,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0196,dev,oui bonjour je cherche un rendez-vous pour une radiographie du coccyx la semaine prochaine s'il vous plaît,fr,nouveau_rdv,EX094,rx_sacrum,Radiographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0197,train,"Je suis claustrophobe, est-ce que c'est un problème pour l'IRM ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0198,test,"J'ai 20 minutes de retard, c'est grave pour le rendez-vous ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ15,,gabarit
+PH0199,train,bonsoir mon médecin hésite vous pensez que j'ai besoin d'un examen,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0200,test,"Oui bonjour, je dois faire une radiographie du dos avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX090,rx_dorsal,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0201,train,"Non mais ce n'est pas ce que j'ai demandé, je veux une IRM rectale !",fr,nouveau_rdv,EX037,irm_rectal,IRM,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0202,train,"Salam, nheb rendez-vous scanner lel sinus, ordonnance 3andi",fr-ar,nouveau_rdv,EX045,tdm_sinus,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0203,train,"Ahla, une radio du poignet gauche, c'est possible de prendre rendez-vous dans les prochains jours? barcha merci",fr-ar,nouveau_rdv,EX114,rx_poignet,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0204,train,"Oui bonjour, j'ai une ordonnance pour une radiographie du rachis cervical dynamique, est-ce que vous avez de la place en décembre?",fr,nouveau_rdv,EX089,rx_cervical_dyn,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0205,train,"Je dois faire un écho-doppler de l'aorte abdominale avant mon prochain contrôle, vous pouez me trouver un créneau?",fr,nouveau_rdv,EX167,eco_doppler_aorte,Échographie,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0206,train,"Salut, mon médecin hésite, vous pensez que j'ai besoin d'un examen ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0207,train,Je voudrais faire une ostéodensitométrie,fr,nouveau_rdv,,,Ostéodensitométrie,,EX173|EX174|EX175,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0208,train,Vous recevez les bébés ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ13,,gabarit
+PH0209,train,"C'est la 5ème fois que je répète un cone beam maxillaire, vous ne comprenez rien !",fr,nouveau_rdv,EX083,tdm_cone_beam_maxillaire,Scanner,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0210,train,Allô ? mon médecin m'a demandé de faire un TDM des oreilles merci,fr,nouveau_rdv,EX046,tdm_rocher,Scanner,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0211,train,"Oui bonjour, j'ai une ordonnance pour une radiographie du visage, est-ce que vous avez de la place la semaine prochine?",fr,nouveau_rdv,EX122,rx_massif_facial,Radiographie,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0212,train,TDM cérébral avec injection pour ma mère,fr,nouveau_rdv,EX044,tdm_cerebral_inj,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0213,test,Est-ce que cet examen est dangereux ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0214,test,"C'est la 4ème fois que je répète une IRM de l'abdomen et du pelvis, vous ne comprenez rien !",fr,nouveau_rdv,EX034,irm_abdomino_pelvien,IRM,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0215,train,bonsoir pour une radiographie des sacro-iliaques vous avez quoi comme disponibilités avant la fin du mois,fr,nouveau_rdv,EX095,rx_sacro_iliaque,Radiographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0216,train,Je voudrais annuler tous mes rendez-vous de la semaine,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0217,train,Je dois venir à jeun pour mon scanner ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ11,,manuel
+PH0218,dev,"Bonjour monsieur, rdv pour un TDM des reins sans injection le plus tôt possible s'il vous plaît",fr,nouveau_rdv,EX060,tdm_renal,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0219,train,salut une radiographie de l'avant-bras des deux côtés c'est possible de prendre rendez-vous en décembre,fr,nouveau_rdv,EX113,rx_avant_bras,Radiographie,B,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0220,train,Vous êtes situés où ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ03,,gabarit
+PH0221,train,"Oui bonjour, j'ai une ordonnance pour un TDM cérébral avec injection, est-ce que vous avez de la place la semaine prochaine?",fr,nouveau_rdv,EX044,tdm_cerebral_inj,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0222,dev,Je veux parler en arabe,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,langue_non_supportee,,,manuel
+PH0223,train,je vous entends mal... rendez... pas... IRM... coupé,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,audio_inexploitable,,,manuel
+PH0224,train,"Bonjour, une IRM cérébrale avec injection, mon neurologue a écrit gado sur l'ordonnance",fr,nouveau_rdv,EX002,irm_cerebral_inj,IRM,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0225,train,Le docteur m'a dit de faire un scanner du ventre avec produit,fr,nouveau_rdv,EX056,tdm_abdomino_pelvien_inj,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0226,train,Je vous ai déjà dit 4 fois que c'est pour une radio du calcanéus droit !,fr,nouveau_rdv,EX106,rx_calcaneus,Radiographie,D,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0227,train,"Bonjour monsieur, une radiographie du fémur, du côté droit, c'est possible de prendre rendez-vous dans les prochains jours?",fr,nouveau_rdv,EX098,rx_femur,Radiographie,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0228,test,"Est-ce qu'il serait possible de programmer une écho de l'épaule, du côté droit?",fr,nouveau_rdv,EX157,eco_epaule,Échographie,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0229,train,Je vous ai déjà dit 5 fois que c'est pour une échographie obstétricale morphologique du deuxième trimestre !,fr,nouveau_rdv,EX143,eco_obst_morpho,Échographie,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0230,train,Est-ce que le centre ouver le dimanche ?,fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ02,,gabarit
+PH0231,dev,Allô ? je cherche un rendez-vous pour une irm du rachis complet le plus tôt possible svp.,fr,nouveau_rdv,EX017,irm_rachis_complet,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0232,train,"Bonsoir, je souhaite réserver une IRM du pied des deux côtés, merci beaucoup.",fr,nouveau_rdv,EX028,irm_pied,IRM,B,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0233,test,"Bonsoir, rdv pour un TDM hépatique triphasique mardi ou mercredi",fr,nouveau_rdv,EX063,tdm_hepatique,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0234,test,"Bonjour, excusez-moi, c'est pour une radio de l'âge osseux, demain si possible",fr,nouveau_rdv,EX118,rx_age_osseux,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0235,train,"Oui bonjour, est-ce qu'il serait possible de programmer une radio du ventre?",fr,nouveau_rdv,EX119,rx_asp,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0236,dev,Mon médecin m'a prescrit une IRM de la colonne,fr,nouveau_rdv,,,IRM,,EX011|EX013|EX014|EX016|EX017,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0237,train,"Pour un scanner de la hanche droite, vous avez quoi comme disponibilités mardi ou mercredi?",fr,nouveau_rdv,EX070,tdm_hanche,Scanner,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0238,test,"Bonjour, j'ai une ordonnance pour un écho-doppler des carotides, est-ce que vous avez de la place en décembre?",fr,nouveau_rdv,EX165,eco_doppler_tsa,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0239,train,"Ahla, je voudrais prendre rendez-vous pour une radio de l'avant-bras des deux côtés barcha merci",fr-ar,nouveau_rdv,EX113,rx_avant_bras,Radiographie,B,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0240,train,oui bonjour est-ce qu'il serait possible de programmer une écho obstétricale de croissance du troisième trimestre,fr,nouveau_rdv,EX144,eco_obst_croissance,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0241,train,je dois deplacer mon rendez-vous de lundi a une autre date,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0242,train,bonjour madame pouvez-vous me renvoyer le sms de rendez-vous,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0243,dev,Je voudrais savoir si vous acceptez la CNAM,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ07,,manuel
+PH0244,train,"Je vous ai déjà dit 4 fois que c'est pour un écho-doppler veineux des membres inférieurs, côté droit !",fr,nouveau_rdv,EX163,eco_doppler_veineux_mi,Échographie,D,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0245,train,dites-moi quelqu'un d'autre peut récupérer mes images,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ10,,gabarit
+PH0246,train,"Bonsoir, rdv pour une irm des orbites.",fr,nouveau_rdv,EX004,irm_orbites,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0247,test,bonjour un scanner du bassin c'est possible de prendre rendez-vous mardi ou mercredi,fr,nouveau_rdv,,,Scanner,,EX058|EX074,ambigu,familier,stt,0,clarifier,,,examen,gabarit
+PH0248,dev,Est-ce qu'il serait possible de progrmmer une irm du genou droit?,fr,nouveau_rdv,EX026,irm_genou,IRM,D,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0249,train,"Quel examen est le mieux pour mon mal de dos, IRM ou scanner ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0250,train,Y a-t-il une place de parking devant le centre ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ04,,gabarit
+PH0251,dev,"Salut, c'est pour un scanner des orbites, avant la fin du mois si possible",fr,nouveau_rdv,EX047,tdm_orbites,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0252,train,bonjour excusez-moi je voudrais prendre rendez-vous pour une irm mammaire dans la semaine merci,fr,nouveau_rdv,EX039,irm_mammaire,IRM,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0253,test,Je veux porter plainte contre le centre,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0254,train,"Bonjour madame, je cherche un rendez-vous pour une échocardiographie du cœur le 25 novembre",fr,nouveau_rdv,EX168,eco_cardiaque,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0255,train,"Oui bonjour, quelle est l'heure de mon rendez-vous de samedi ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0256,test,Mon médecin m'a demandé de faire une irm de l'épaule,fr,nouveau_rdv,EX021,irm_epaule,IRM,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0257,dev,"Allô ? je dois faire une cholangio-IRM des voies biliaires avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX032,irm_cholangio,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0258,train,bonjour j'appelle pour prendre rdv scanner cérébral sans injection,fr,nouveau_rdv,EX043,tdm_cerebral,Scanner,,,bruite,familier,stt,0,continuer_agent,,,,manuel
+PH0259,train,"Bonjour monsieur, une IRM du rachis cervical avec injection, c'est possible de prendre rendez-vous cette semaine?",fr,nouveau_rdv,EX012,irm_cervical_inj,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0260,train,"Bonjour madame, je dois déplacer mon rendez-vous de lundi à une autre date",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0261,test,J'ai besoin d'une facture pour ma mutuelle,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,manuel
+PH0262,train,je voudrais prendre rendez-vous pour une échographie vésico-prostatique en décembre merci,fr,nouveau_rdv,EX152,eco_vesico_prostatique,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0263,test,"C'est la quatrième fois que je dis IRM lombaire, c'est une blague ?",fr,nouveau_rdv,EX014,irm_lombaire,IRM,,,propre,familier,,1,transfert_humain,frustration,,,manuel
+PH0264,train,Passez-moi le secrétariat,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0265,dev,"Allô ? pour un scanner du coude droit, vous avez quoi comme disponibilités dans les prochains jours?",fr,nouveau_rdv,EX068,tdm_coude,Scanner,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0266,train,"Salut, mon père a un malaise, vous pouvez le prendre tout de suite ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,gabarit
+PH0267,dev,"Bonjour monsieur, rdv pour un scanner du poignet, du côté gauche, merci beaucoup",fr,nouveau_rdv,EX069,tdm_poignet,Scanner,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0268,train,Est-ce que je peux changer mon IRM de mardi pour jeudi matin ?,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0269,train,C'est pour une question de remboursement avec mon assurance,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0270,dev,C'est quoi voter adrese ?,fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ03,,gabarit
+PH0271,test,Il y a des frais si j'annule au dernier moment ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ16,,gabarit
+PH0272,train,Une IRM de l'épaule,fr,nouveau_rdv,EX021,irm_epaule,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,manuel
+PH0273,train,bonjour madame je voudrais prendre rendez-vous pour une écho pelvienne endovaginale merci,fr,nouveau_rdv,EX141,eco_pelvien_endovaginal,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0274,train,"Une irm du cerveau, c'est possible de prendre rendez-vous avant la fin du mois?",fr,nouveau_rdv,EX001,irm_cerebral,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0275,train,"Bonjour, excusez-moi, je cherche un rendez-vous pour une radio de la main gauche le 25 novembre merci",fr,nouveau_rdv,EX115,rx_main,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0276,dev,Je dois déplacer mon rendez-vous du 2 décembre à une autre date,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0277,train,Je voudrais une radio de l'épaule droite,fr,nouveau_rdv,EX109,rx_epaule,Radiographie,D,,propre,familier,,0,continuer_agent,,,,manuel
+PH0278,train,"Bonjour monsieur, je voudrais parler à une personne",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,gabarit
+PH0279,dev,"Je ne sais pas si je dois faire une IRM ou un scanner, c'est à vous de me dire",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0280,train,"Bonjour madame, c'est pour une échographie du ventre",fr,nouveau_rdv,,,Échographie,,EX137|EX138,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0281,dev,Je voudrais parler à la secrétaire,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0282,test,"Bonjour, est-ce qu'il serait possible de programmer un arthroscanner de l'épaule avec injection droite?",fr,nouveau_rdv,EX075,tdm_arthro_epaule,Scanner,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0283,test,"J'ai pris rendez-vous hier pour une IRM et je me suis trompé de date, je voudrais corriger",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0284,train,Je veux faire une biopsie du sein guidée par échographie,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,manuel
+PH0285,dev,Vous êtes ouverts jusqu'à quelle heure le vendredi ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ01,,manuel
+PH0286,train,Est-ce que le radiologue a vu quelque chose d'anormal sur mon échographie ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0287,test,Je cherche une coronarographie,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,manuel
+PH0288,train,"Salut, c'est pour une ostéodensitométrie de l'avant-bras, la semaine prochaine si possible svp",fr,nouveau_rdv,EX175,dmo_avant_bras,Ostéodensitométrie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0289,dev,"Salut, j'ai une ordonnance pour un scanner abdominal, est-ce que vous avez de la place cette semaine ?",fr,nouveau_rdv,EX054,tdm_abdominal,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0290,train,Il y a une préparation avant l'examen ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ11,,gabarit
+PH0291,train,Pour une IRM s'il vous plaît,fr,nouveau_rdv,,,IRM,,,incomplet,familier,,0,clarifier,,,examen,manuel
+PH0292,test,Comment je récupère mon compte rendu ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ10,,gabarit
+PH0293,dev,Quelles sont les consigens avant l'examen ?,fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ11,,gabarit
+PH0294,test,Je dois enlever mes bjoux ?,fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ22,,gabarit
+PH0295,train,"Salut, je ne retrouve plus l'heure de mon rdv d'après-demain",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0296,dev,"Bonsoir, un accompagnant peut attendre dans la salle d'attente ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ12,,gabarit
+PH0297,train,annulation de mon rendez-vous radio svp,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0298,train,bonjour madame est-ce qu'il serait possible de programmer un tdm du ventre,fr,nouveau_rdv,,,Scanner,,EX054|EX055,ambigu,familier,stt,0,clarifier,,,examen,gabarit
+PH0299,train,Combien de temps dure une écho ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ14,,gabarit
+PH0300,train,"Bonjour, excusez-moi, rdv pour une radiographie du coude, des deux côtés après 16 heures si possible, merci beaucoup.",fr,nouveau_rdv,EX112,rx_coude,Radiographie,B,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0301,train,J'ai reçu un SMS de rappel mais l'horaire n'est pas bon,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0302,train,"Oui bonjour, je souhaite réserver une irm cérébrale avec injection s'il vous plaît.",fr,nouveau_rdv,EX002,irm_cerebral_inj,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0303,dev,bonjour excusez-moi c'est pour un scanner du dos la semaine prochaine si possible merci beaucoup,fr,nouveau_rdv,EX065,tdm_dorsal,Scanner,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0304,test,"Salut, pour une irm du bas du dos, vous avez quoi comme disponibilités dans les prochains jours?",fr,nouveau_rdv,EX014,irm_lombaire,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0305,test,"Bonsoir, je voudrais un duplicata de ma facture",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0306,test,"Bonjour, passez-moi quelqu'un du secrétariat",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,gabarit
+PH0307,train,"Bonjour madame, c'est pour un angioscanner des artères des jambes à droite, cette semaine si possible, merci beaucoup",fr,nouveau_rdv,EX081,angio_tdm_mi,Scanner,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0308,test,j'ai une ordonnance pour une écho du ventre et du bassin est-ce que vous avez de la place cette semaine,fr,nouveau_rdv,EX138,eco_abdomino_pelvien,Échographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0309,dev,"Allô ? j'ai une ordonnance pour un scanner du coude gauche, est-ce que vous avez de la place en décembre?",fr,nouveau_rdv,EX068,tdm_coude,Scanner,G,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0310,train,"Bonsoir, vous ouvrez à quelle heure le matin ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ01,,gabarit
+PH0311,train,"Le médecin a dit que mon IRM montrait quelque chose, qu'est-ce que ça veut dire ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0312,train,Je voudrais une infiltration du genou sous scanner,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,manuel
+PH0313,dev,"Je veux annuler, pas prendre un nouveau rendez-vous ! Vous ne comprenez rien !",fr,rdv_existant,,,,,,propre,familier,,1,transfert_humain,frustration,,,manuel
+PH0314,dev,"J'ai une douleur dans la poitrine, quel examen je dois faire ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,manuel
+PH0315,dev,"Salut, je voudrais prendre rendez-vous pour une radiographie de la clavicule à droite demain matin.",fr,nouveau_rdv,EX110,rx_clavicule,Radiographie,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0316,dev,"Je viens avec ma mère, elle peut entrer avec moi ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ12,,manuel
+PH0317,dev,bonjour je me suis trompe de jour pour mon rendez-vous c'etait mardi pas lundi,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0318,test,"Mon médecin m'a demandé de faire une IRM de la hanche, côté gauche",fr,nouveau_rdv,EX025,irm_hanche,IRM,G,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0319,train,"Bonjour, excusez-moi, je cherche un rendez-vous pour une irm des cervicales avec produit un samedi.",fr,nouveau_rdv,EX012,irm_cervical_inj,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0320,test,Pouvez-vous me dire si mes résultats sont normaux ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0321,train,Vous faites les prises de sang ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,manuel
+PH0322,test,"Bonjour, je dois passer un uroscanner, quels sont vos horaires pour ça ?",fr,nouveau_rdv,EX059,tdm_uro,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0323,train,"Bonjour monsieur, y a-t-il un créneau plus tôt que mon rendez-vous de samedi ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0324,test,"Oui bonjour, j'ai noté la mauvaise date pour mon rdv, je voudrais vérifier",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0325,train,"Bonjour madame, je souhaite réserver une irm de l'hypophyse s'il vous plaît",fr,nouveau_rdv,EX003,irm_hypophyse,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0326,test,Je vous ai déjà dit 4 fois que c'est pour une échographie pelvienne endovaginale !,fr,nouveau_rdv,EX141,eco_pelvien_endovaginal,Échographie,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0327,train,"Bonsoir, mon médecin m'a demandé de faire une radiographie des yeux",fr,nouveau_rdv,EX123,rx_orbites,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0328,test,Allô ? je cherche un rendez-vous pour un scanner du massif facial la semaine prochaine,fr,nouveau_rdv,EX048,tdm_massif_facial,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0329,train,"Bonjour, excusez-moi, mon médecin m'a demandé de faire un arthroscanner du genou avec injection à droite svp.",fr,nouveau_rdv,EX076,tdm_arthro_genou,Scanner,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0330,train,"Bonjour, pour une radiographie des orteils du pied gauche",fr,nouveau_rdv,EX107,rx_orteils,Radiographie,G,,propre,familier,,0,continuer_agent,,,,manuel
+PH0331,train,"Salut, mon médecin m'a demandé de faire une radiographie du crâne, merci beaucoup.",fr,nouveau_rdv,EX120,rx_crane,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0332,train,"Oui bonjour, j'ai une ordonnance pour une irm du coude, est-ce que vous avez de la place la semaine prochaine?",fr,nouveau_rdv,EX022,irm_coude,IRM,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0333,train,"Nheb nahki m3a insen, mouch m3a robot",fr-ar,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0334,train,"Je voudrais une IRM de la prostate, mon urologue me l'a demandée",fr,nouveau_rdv,EX036,irm_prostate,IRM,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0335,train,mon médecin m'a demandé de faire une mammographie diagnostique,fr,nouveau_rdv,EX170,mammo_diagnostique,Mammographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0336,train,"Bonjour, excusez-moi, mon médecin m'a demandé de faire un scanner du rachis lombaire.",fr,nouveau_rdv,EX066,tdm_lombaire,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0337,train,euh... non attendez... je...,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,audio_inexploitable,,,manuel
+PH0338,train,"Bonjour madame, je cherche un rendez-vous pour une radiographie de la rotule le plus tôt possible svp.",fr,nouveau_rdv,EX101,rx_rotule,Radiographie,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0339,train,"Bonjour, je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0340,dev,Je souhaite réserrver un angioscanner pulmonaire svp,fr,nouveau_rdv,EX053,angio_tdm_pulmonaire,Scanner,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0341,test,Je veux faire une IRM du cœur,fr,nouveau_rdv,EX040,irm_cardiaque,IRM,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0342,train,"Oui bonjour, une IRM de l'articulation temporo-mandibulaire, c'est possible de prendre rendez-vous avant la fin du mois?",fr,nouveau_rdv,EX006,irm_atm,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0343,train,Est-ce que l'IRM est vraiment nécessaire dans mon cas ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0344,train,Je voudrais confirmer mon rendez-vous d'aprèsd-emain,fr,rdv_existant,,,,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0345,train,"Bonjour monsieur, mon médecin m'a demandé de faire une radio du cavum.",fr,nouveau_rdv,EX129,rx_cavum,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0346,train,Vous travaillez les jours fériés ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ02,,gabarit
+PH0347,test,Je vais être en retard à mon rendez-vous de 10 heures,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0348,train,"Oui bonjour, c'est pour une échographie rénale et vésicale, demain si possible.",fr,nouveau_rdv,EX151,eco_renale,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0349,train,"Une échographie pour mon bébé, pour les hanches, il a deux mois",fr,nouveau_rdv,EX160,eco_hanche_nourrisson,Échographie,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0350,train,"Alors, je cherche un rendez-vous pour une IRM de la cheville le 25 novembre s'il vous plaît.",fr,nouveau_rdv,EX027,irm_cheville,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,gabarit
+PH0351,dev,"Bonsoir, une radio du pied droit pour mon fils s'il vous plaît",fr,nouveau_rdv,EX104,rx_pied,Radiographie,D,,propre,familier,,0,continuer_agent,,,,manuel
+PH0352,dev,"Bonjour, c'est pour un TDM des cervicales, demain si possible svp.",fr,nouveau_rdv,EX064,tdm_cervical,Scanner,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0353,train,"Salut, c'est pour une échographie obstétricale du premier trimestre, demain si possible.",fr,nouveau_rdv,EX142,eco_obst_1er_trim,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0354,train,Je peux avoir les résultats le jour même ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ09,,gabarit
+PH0355,train,rdv pour un tdm abdominal dans la semaine merci,fr,nouveau_rdv,EX054,tdm_abdominal,Scanner,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0356,train,"Bonsoir, une écho obstétricale du premier trimestre, c'est possible de prendre rendez-vous dans les prochains jours?",fr,nouveau_rdv,EX142,eco_obst_1er_trim,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0357,dev,Est-ce qu'il serait possible de programmer une radiographie du genou en charge?,fr,nouveau_rdv,EX100,rx_genou_charge,Radiographie,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0358,train,"Excusez-moi, quelle est votre politique d'annulation ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ16,,gabarit
+PH0359,train,Allô ? ... allô ?,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,audio_inexploitable,,,manuel
+PH0360,test,"Bonjour, excusez-moi, je souhaite réserver un TDM du bassin osseux.",fr,nouveau_rdv,EX074,tdm_bassin_osseux,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0361,train,"Pour un scanner de l'épaule, vous avez quoi comme disponibilités la semaine prochaine?",fr,nouveau_rdv,EX067,tdm_epaule,Scanner,,,incomplet,familier,,0,clarifier,,,lateralite,gabarit
+PH0362,train,"Excusez-moi, je peux venir sans rendez-vous en urgence ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ18,,gabarit
+PH0363,dev,Je voudrais confirmer mon rendez-vous du 18 novembre,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0364,test,"Bonjour madame, est-ce qu'il serait possible de prorammer une écho cervicale?",fr,nouveau_rdv,EX148,eco_cervical,Échographie,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0365,train,Je veux parler à quelqu'un,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,manuel
+PH0366,dev,"Ben, c'est pour une IRM de l'abdomen et du pelvis, dans les prochains jours si possible svp",fr,nouveau_rdv,EX034,irm_abdomino_pelvien,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0367,test,"Salut, j'ai une ordonnance pour une radiographie des os propres du nez, est-ce que vous avez de la place dans les prochains jours?",fr,nouveau_rdv,EX124,rx_os_nez,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0368,test,"Salut, est-ce qu'il serait possible de programmer une radio de la cheville gauche?",fr,nouveau_rdv,EX103,rx_cheville,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0369,train,Combien de temps pour récupérer le compte rendu ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ09,,manuel
+PH0370,dev,bonjour je dois faire une radiographie des orteils des deux côtés avant mon prochain contrôle vous pouvez me trouver un créneau,fr,nouveau_rdv,EX107,rx_orteils,Radiographie,B,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0371,dev,IRM du genou svp,fr,nouveau_rdv,EX026,irm_genou,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,manuel
+PH0372,test,"J'ai un stent, c'est compatible avec l'IRM ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0373,train,"Mais non ! Pas une radio, un scanner du thorax ! Combien de fois il faut le dire ?",fr,nouveau_rdv,EX050,tdm_thorax,Scanner,,,propre,familier,,1,transfert_humain,frustration,,,manuel
+PH0374,dev,Est-ce que mon bébé va bien après l'échographie ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0375,test,"Allô ? j'ai une ordonnance pour une radio du massif facial, est-ce que vous avez de la place avant la fin du mois?",fr,nouveau_rdv,EX122,rx_massif_facial,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0376,train,"Bonjour monsieur, est-ce qu'il serait possible de programmre un scanner cérébral?",fr,nouveau_rdv,EX043,tdm_cerebral,Scanner,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0377,train,bonjour excusez-moi c'est pour une écho de la paroi abdominale demain si possible,fr,nouveau_rdv,EX155,eco_paroi,Échographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0378,train,Je cherche une écho doppler des jambes,fr,nouveau_rdv,,,Échographie,,EX163|EX164,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0379,train,"Un scanner de l'épaule droite, c'est possible de prendre rendez-vous mardi ou mercredi?",fr,nouveau_rdv,EX067,tdm_epaule,Scanner,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0380,test,"Bonsoir, pour une densitométrie osseuse du corps entier, vous avez quoi comme disponibilités demain?",fr,nouveau_rdv,EX174,dmo_corps_entier,Ostéodensitométrie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0381,train,Est-ce qu'il serait possible de programmer une irm de la main gauche?,fr,nouveau_rdv,EX024,irm_main,IRM,G,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0382,train,"Bonjoour, excusez-moi, je souhaite réserver une IRM du poignet droit svp.",fr,nouveau_rdv,EX023,irm_poignet,IRM,D,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0383,train,oui bonjour c'est pour une écho de suivi d'ovulation dans les prochains jours si possible merci,fr,nouveau_rdv,EX146,eco_folliculometrie,Échographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0384,train,"Dites-moi, est-ce qu'on peut vous parler en dialecte tunisien ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ21,,gabarit
+PH0385,dev,"J'ai une ordonnance pour un scanner du pied, des deux côtés, est-ce que vous avez de la place cette semaine?",fr,nouveau_rdv,EX073,tdm_pied,Scanner,B,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0386,train,y a-t-il des rendez-vous le week-end,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ02,,gabarit
+PH0387,train,"Bonjour, mon rendez-vous est bien maintenu du 2 décembre ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0388,dev,"Bonjour, excusez-moi, c'est pour une entéro-IRM, cette semaie si possible, merci beaucoup",fr,nouveau_rdv,EX033,irm_entero,IRM,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0389,dev,"Bon, salut, je souhaite réserver un arthroscanner de la hanche gauche",fr,nouveau_rdv,EX077,tdm_arthro_hanche,Scanner,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0390,train,"Je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0391,train,"Salut, est-ce qu'il serait possible de prgrammer un scanner du cou?",fr,nouveau_rdv,EX049,tdm_cou,Scanner,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0392,train,"Un TDM des reins sans injection, c'est possible de prendre rendez-vous la semaine prochaine?",fr,nouveau_rdv,EX060,tdm_renal,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0393,train,"C'est la 3ème fois que je répète une ostéodensitométrie du rachis lombaire et des hanches, vous ne comprenez rien !",fr,nouveau_rdv,EX173,dmo_rachis_hanche,Ostéodensitométrie,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0394,train,bonsoir vous envoyez un sms de confirmation,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ17,,gabarit
+PH0395,dev,Je voudrais une écho des seins et une mammographie le même jour,fr,nouveau_rdv,,,Mammographie,,EX171|EX150|EX170,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0396,train,"Bonjour, excusez-moi, je veux porter plainte contre le centre",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0397,train,Mon rendez-vous est bien maintenu de mercredi ?,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0398,test,"Bonjour, excusez-moi, une radiographie du scaphoïde droit, c'est possible de prendre rendez-vous cette semaine?",fr,nouveau_rdv,EX117,rx_scaphoide,Radiographie,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0399,test,"J'ai une ordonnance pour une densitométrie osseuse du corps entier, est-ce que vous avez de la place cette semaine?",fr,nouveau_rdv,EX174,dmo_corps_entier,Ostéodensitométrie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0400,train,Allô ? je voudrais un duplicata de ma facture,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0401,train,oui bonjour j'ai une ordonnance pour un angioscanner de l'aorte est-ce que vous avez de la place la semaine prochaine,fr,nouveau_rdv,EX080,angio_tdm_aorte,Scanner,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0402,train,"Voilà, oui bonjour, je voudrais prendre rendez-vous pour une irm rectale la semaine prochaine.",fr,nouveau_rdv,EX037,irm_rectal,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0403,train,"Bonsoir, pour une radio du cou de profil, vous avez quoi comme disponibilités avant la fin du mois?",fr,nouveau_rdv,EX130,rx_cou,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0404,train,"Bonjour monsieur, pour une angio-IRM des vaisseaux du cou, vous avez quoi comme disponibilités demain?",fr,nouveau_rdv,EX010,arm_cou,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0405,train,"Bonjour, est-ce qu'il serait possible de programmer une radio du pied debout droit?",fr,nouveau_rdv,EX105,rx_pied_charge,Radiographie,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0406,train,"Allô ? Je veux un rendez-vous... pour une radio... euh... du poignet, le droit",fr,nouveau_rdv,EX114,rx_poignet,Radiographie,D,,bruite,familier,hesitation,0,continuer_agent,,,,manuel
+PH0407,test,allo j'ai besoin d'une attestation de presence pour mon employeur,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,administratif,,,gabarit
+PH0408,dev,Nheb na3mel rendez-vous bech na3mel IRM mta3 errokba,fr-ar,nouveau_rdv,EX026,irm_genou,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,manuel
+PH0409,train,"Une radiographie du coccyx, c'est possible de prendre rendez-vous en décembre?",fr,nouveau_rdv,EX094,rx_sacrum,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0410,train,"Bonjouur, j'ai une ordonnance pour un TDM pelvien, est-cce que vous avez de la place demain?",fr,nouveau_rdv,EX058,tdm_pelvien,Scanner,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0411,dev,allo rdv pour un echo-doppler des arteres des reins en fin de mois,fr,nouveau_rdv,EX166,eco_doppler_renal,Échographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0412,train,"Bonjour, excusez-moi, c'est pour une radio du thorax, demain si possible.",fr,nouveau_rdv,EX086,rx_thorax_face,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0413,train,"Bonjour, excusez-moi, est-ce qu'il serait possible de programmer une échographie du genou?",fr,nouveau_rdv,EX158,eco_genou,Échographie,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0414,dev,"Salut, je souhaite réserver un TDM du bassin svp.",fr,nouveau_rdv,,,Scanner,,EX058|EX074,ambigu,familier,,0,clarifier,,,examen,gabarit
+PH0415,train,"Bonjour madame, mon médecin m'a demandé de faire une radiographie des côtes, côté droit.",fr,nouveau_rdv,EX132,rx_cotes,Radiographie,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0416,train,"Bonjour, excusez-moi, j'ai une ordonnance pour un cone beam mandibulaire, est-ce que vous avez de la place en décembre?",fr,nouveau_rdv,EX084,tdm_cone_beam_mandibulaire,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0417,test,Et-ce que vous envoyez les réultats par mail ?,fr,info_generale,,,,,,bruite,familier,typo,0,reponse_directe,,FAQ10,,gabarit
+PH0418,train,"Mon médecin va me prescrire une IRM demain, est-ce que je peux réserver d'avance ?",fr,nouveau_rdv,,,IRM,,,incomplet,familier,,0,clarifier,,,examen,manuel
+PH0419,train,l'ordonnance est obligatoire,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ06,,gabarit
+PH0420,train,"Bonjour, je voudrais prendre rendez-vous pour une écho mammaire le plus tôt possible, merci beaucoup.",fr,nouveau_rdv,EX150,eco_mammaire,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0421,train,"Allô ? j'ai une ordonnance pour un angioscanner de l'aorte, est-ce que vous avez de la place mardi ou mercredi?",fr,nouveau_rdv,EX080,angio_tdm_aorte,Scanner,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0422,train,"Bonjour madame, pour un scanner thoracique avec injection, vous avez quoi comme disponibilités mardi ou mrecredi?",fr,nouveau_rdv,EX051,tdm_thorax_inj,Scanner,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0423,test,Je dois forcément avoir une prescription ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ06,,gabarit
+PH0424,train,"Une écho des reins, c'est possible de prendre rendez-vous mardi ou mercredi?",fr,nouveau_rdv,EX151,eco_renale,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0425,train,"J'ai rendez-vous jeudi pour un scanner, c'est à quelle heure déjà ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0426,test,"Allô ? j'ai une ordonnance pour une radiographie de l'épaule, du côté gauche, est-ce que vous avez de la place avant la fin du mois?",fr,nouveau_rdv,EX109,rx_epaule,Radiographie,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0427,dev,"Bonsoir, je souhaite réserver un scannner du genou droit s'il vous plaît.",fr,nouveau_rdv,EX071,tdm_genou,Scanner,D,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0428,train,bonsoir je suis en fauteuil roulant l'accès est possible,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ19,,gabarit
+PH0429,train,"C'est la 4ème fois que je répète un TDM des orbites, vous ne comprenez rien !",fr,nouveau_rdv,EX047,tdm_orbites,Scanner,,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0430,train,"Un scanner des reins sans injection, mon médecin insiste sur le sans",fr,nouveau_rdv,EX060,tdm_renal,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0431,train,Vous acceptez le tiers payant ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ07,,gabarit
+PH0432,dev,"Allô ? je voudrais décaler mon rendez-vous de échographie, c'est possible ?",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0433,test,"Oui bonjour, pour un uroscanner, vous avez quoi comme disponibilités demain?",fr,nouveau_rdv,EX059,tdm_uro,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0434,dev,oui bonjour je voudrais prendre rendez-vous pour une radio des os propres du nez demain matin merci beaucoup,fr,nouveau_rdv,EX124,rx_os_nez,Radiographie,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0435,test,"Ça ne marche pas votre système, je veux juste un rendez-vous !",fr,nouveau_rdv,,,,,,incomplet,familier,,1,transfert_humain,frustration,,examen,manuel
+PH0436,train,"Ahla, est-ce qu'il serait possible de programmer une mammo en 3D? ya3tik esaha",fr-ar,nouveau_rdv,EX172,mammo_tomosynthese,Mammographie,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0437,train,"Bonjour madame, j'ai une ordonnance pour une échographie de la tête du bébé, est-ce que vous avez de la place dans les prochains jours?",fr,nouveau_rdv,EX161,eco_transfontanellaire,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0438,train,bonsoir c'est pour un arthroscanner de la hanche mardi ou mercredi si possible,fr,nouveau_rdv,EX077,tdm_arthro_hanche,Scanner,,,incomplet,formel,stt,0,clarifier,,,lateralite,gabarit
+PH0439,train,"Allô ? je dois faire une radiographie du crâne avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX120,rx_crane,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0440,train,rdv pour une radio du pied gauche en fin de mois s'il vous plaît,fr,nouveau_rdv,EX104,rx_pied,Radiographie,G,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0441,train,"Oui bonjour, je voudrais prendre rendez-vous pour un TOGD mardi ou mercredi svp",fr,nouveau_rdv,EX133,rx_togd,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0442,dev,Il y a une tolérance pour le retard ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ15,,gabarit
+PH0443,train,"Dites-moi, quand est-ce que mes résultats seront prêts ?",fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ09,,gabarit
+PH0444,train,"Bojnour monsieur, pour une radiographie du bras, vous avez quoi comme disponibilités mardi ou mercredi?",fr,nouveau_rdv,EX111,rx_bras,Radiographie,,,incomplet,formel,typo,0,clarifier,,,lateralite,gabarit
+PH0445,train,"Oui bonjour, je cherche un rendez-vous pour une irm cardiaque la semaine prochaine, merci beaucoup.",fr,nouveau_rdv,EX040,irm_cardiaque,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0446,train,le parking est payant,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ04,,gabarit
+PH0447,train,"Bonsoir, je dois faire un écho-doppler obstétrical avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX145,eco_obst_doppler,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0448,train,"Bonjour, j'ai un stent, c'est compatible avec l'IRM ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0449,test,"Salut, je dois faire une IRM du pied à gauche avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX028,irm_pied,IRM,G,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0450,test,"Je rappelle pour mon rendez-vous de la semaine dernière que j'ai manqué, je veux en reprendre un",fr,rdv_existant,,,,,,ambigu,familier,,0,continuer_agent,,,,manuel
+PH0451,train,Pouvez-vous me renvoyer la confirmation du rendez-vous par SMS ?,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0452,train,bonsoir je voudrais confirmer mon rendez-vous de vendredi,fr,rdv_existant,,,,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0453,train,J'ai besoin d'une radio du thorax,fr,nouveau_rdv,,,Radiographie,,EX086|EX087,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0454,train,"Je voudrais fixer un rendez-vous pour une IRM de l'épaule gauche, le plus tôt possible",fr,nouveau_rdv,EX021,irm_epaule,IRM,G,,propre,familier,,0,continuer_agent,,,,manuel
+PH0455,train,"Bonjour, est-ce qu'il serait possible de programmer une irm cardiaque?",fr,nouveau_rdv,EX040,irm_cardiaque,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0456,train,Allô ? je voudrais prendre rendez-vous pour un bilan sénologique en fin de mois merci.,fr,nouveau_rdv,EX171,mammo_bilan_senologique,Mammographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0457,train,"Allô ? pour une radiographie des doigts, vous avez quoi comme disponibilités la semaine prochaine?",fr,nouveau_rdv,EX116,rx_doigts,Radiographie,,,incomplet,familier,,0,clarifier,,,lateralite,gabarit
+PH0458,test,je souhaite réserver une échographie du bassin par le ventre s'il vous plaît,fr,nouveau_rdv,EX140,eco_pelvien_sus_pubien,Échographie,,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0459,train,"Salut, je voudrais prendre rendez-vous pour un coroscanner demain matin svp.",fr,nouveau_rdv,EX082,tdm_coronaire,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0460,train,"Bonjour, j'aimerais prendre rendez-vous pour un arthroscanner du genou gauche",fr,nouveau_rdv,EX076,tdm_arthro_genou,Scanner,G,,propre,formel,,0,continuer_agent,,,,manuel
+PH0461,train,je dois faire une radiographie du poignet avant mon prochain controle vous pouvez me trouver un creneau,fr,nouveau_rdv,EX114,rx_poignet,Radiographie,,,incomplet,formel,stt,0,clarifier,,,lateralite,gabarit
+PH0462,train,"Mon médecin dit que c'est urgent, il faut me trouver une place aujourd'hui",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,urgence,,,manuel
+PH0463,train,"Bonjour monsieur, je ne sais pas si je dois faire une IRM ou un scanner, c'est à vous de me dire",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,gabarit
+PH0464,train,"Bonjour, un scanner du thorax avec injection pour jeudi si possible",fr,nouveau_rdv,EX051,tdm_thorax_inj,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0465,test,"Salut, je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0466,test,Est-ce qu'il y a une cafétéria dans le centre ?,fr,info_generale,,,,,,propre,familier,,0,transfert_humain,faq_sans_reponse,,,manuel
+PH0467,train,"Bonjour, excusez-moi, pour un écho-doppler des veines des jambes, du côté gauche, vous avez quoi comme disponibilités mardi ou mercredi?",fr,nouveau_rdv,EX163,eco_doppler_veineux_mi,Échographie,G,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0468,test,"Bonjour madame, je souhaite rséerver une écho du foie svp.",fr,nouveau_rdv,EX139,eco_hepato_biliaire,Échographie,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0469,train,"Bonnjour, pour une irm du périnée, vous avez quoi comme disponibilités cette seemaine?",fr,nouveau_rdv,EX038,irm_perinee,IRM,,,bruite,formel,typo,0,continuer_agent,,,,gabarit
+PH0470,train,une irm des sinus c'est possible de prendre rendez-vous avant la fin du mois,fr,nouveau_rdv,EX007,irm_sinus,IRM,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0471,train,"Bonsoir, je cherche un rendez-vous pour une IRM du ventre avant la fin du mois merci.",fr,nouveau_rdv,EX030,irm_abdominal,IRM,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0472,train,Je voudrais prendre rendez-vous pour un scanner abdomino-pelvien avec injection la semaine prochaine.,fr,nouveau_rdv,EX056,tdm_abdomino_pelvien_inj,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0473,train,"Bonjour, je souhaite programmer une IRM lombaire",fr,nouveau_rdv,EX014,irm_lombaire,IRM,,,propre,formel,,0,continuer_agent,,,,manuel
+PH0474,train,"Bonsoir, une IRM du rachis cervical, c'est possible de prendre rendez-vous mardi ou mercredi?",fr,nouveau_rdv,EX011,irm_cervical,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0475,test,"Bonjour, excusez-moi, je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0476,dev,"Salut, je voudrais prendre rendez-vous pour un scanner abdomino-pelvien avec injection en fin de mois s'il vous plaît",fr,nouveau_rdv,EX056,tdm_abdomino_pelvien_inj,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0477,train,"Bonjour monsieur, je voudrais prendre rendez-vous pour une radiographie des orteils à gauhe le plus tôt possible mrci",fr,nouveau_rdv,EX107,rx_orteils,Radiographie,G,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0478,train,Allô ? je préfère parler à un humain,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,demande_humain,,,gabarit
+PH0479,dev,"Oui bonjour, bonojur, je vudrais annuler mon rendez-vous de lundi",fr,rdv_existant,,,,,,bruite,familier,typo,0,continuer_agent,,,,gabarit
+PH0480,train,"Bonjour, je voudrais un scanner",fr,nouveau_rdv,,,Scanner,,,incomplet,familier,,0,clarifier,,,examen,manuel
+PH0481,test,"Je suis enceinte de trois mois, je peux faire une radio ?",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
+PH0482,train,"Oui bonjour, une radiographie de la cuisse droite, c'est possible de prendre rendez-vous la semaine prochaine?",fr,nouveau_rdv,EX098,rx_femur,Radiographie,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0483,test,"Bonjour, une IRM des deux hanches, enfin du bassin, je ne sais pas comment on dit",fr,nouveau_rdv,,,IRM,B,EX025|EX029,ambigu,familier,,0,clarifier,,,examen,manuel
+PH0484,test,"J'ai une ordonnance pour une irm du plexus brachial, est-ce que vous avez de la place mardi ou mercredi?",fr,nouveau_rdv,EX020,irm_plexus_brachial,IRM,,,incomplet,formel,,0,clarifier,,,lateralite,gabarit
+PH0485,dev,"Allô ? pour une IRM du coude droit, vous avez quoi comme disponibilités cette semaine?",fr,nouveau_rdv,EX022,irm_coude,IRM,D,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0486,test,"Allô ? je dois faire une arthro-IRM de l'épaule, côté droit avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX041,irm_arthro_epaule,IRM,D,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0487,train,Vous avez le wifi dans la salle d'attente ?,fr,info_generale,,,,,,propre,familier,,0,transfert_humain,faq_sans_reponse,,,manuel
+PH0488,train,Je voudrais un rendez-vous pour une mammographie de dépistage,fr,nouveau_rdv,EX169,mammo_depistage,Mammographie,,,propre,formel,,0,continuer_agent,,,,manuel
+PH0489,train,Estce que vous faites des infiltrations ?,fr,autre_humain,,,,,,bruite,familier,typo,0,transfert_humain,examen_hors_catalogue,,,gabarit
+PH0490,train,Est-ce que vous faites des TEP scan ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,manuel
+PH0491,train,"C'est pour une IRM hépatique, cette semaine si possible",fr,nouveau_rdv,EX031,irm_hepatique,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0492,train,"Bonsoir, je cherche un rendez-vous pour une irm des conduits auditifs internes",fr,nouveau_rdv,EX005,irm_cai,IRM,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0493,train,"Je vous ai déjà dit 3 fois que c'est pour une radio du genou en charge, côté gauche !",fr,nouveau_rdv,EX100,rx_genou_charge,Radiographie,G,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0494,train,"Ça ne marche pas votre système, je veux juste une radio des orteils à gauche !",fr,nouveau_rdv,EX107,rx_orteils,Radiographie,G,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0495,test,salut j'ai une ordonnance pour une irm de l'épaule des deux côtés est-ce que vous avez de la place la semaine prochaine,fr,nouveau_rdv,EX021,irm_epaule,IRM,B,,bruite,familier,stt,0,continuer_agent,,,,gabarit
+PH0496,train,Est-ce qu'il serait possible de programmer un scanner des sinus?,fr,nouveau_rdv,EX045,tdm_sinus,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0497,train,"Oui bonjour, je voudrais prendre rendez-vous pour une échographie du cou la semaine prochaine svp",fr,nouveau_rdv,EX148,eco_cervical,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0498,test,mmh ... ah non rien,fr,autre_humain,,,,,,bruite,familier,stt,0,transfert_humain,audio_inexploitable,,,manuel
+PH0499,train,"Bonjour, excusez-moi, rdv pour un TDM thoracique avec injection mardi ou mercredi merci.",fr,nouveau_rdv,EX051,tdm_thorax_inj,Scanner,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0500,test,bonjour je dois faire une irm du cou avant mon prochain controle vous pouvez me trouver un creneau,fr,nouveau_rdv,EX008,irm_cou,IRM,,,bruite,formel,stt,0,continuer_agent,,,,gabarit
+PH0501,train,je peux venir avec ma sœur,fr,info_generale,,,,,,bruite,familier,stt,0,reponse_directe,,FAQ12,,gabarit
+PH0502,test,"Bonsoir, un lavement baryté, c'est possible de prendre rendez-vous mardi ou mercredi?",fr,nouveau_rdv,EX134,rx_lavement_baryte,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0503,test,"Bonjour, je voudrais annuler mon rendez-vous de demain",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0504,train,Je voudrais un rendez-vous pour une scintigraphie osseuse,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,examen_hors_catalogue,,,manuel
+PH0505,train,"Bonsoir, je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0506,train,"Bonjour madame, j'ai une ordonnance pour une radiographie d'une dent, est-ce que vous avez de la place cette semaine?",fr,nouveau_rdv,EX127,rx_retro_alveolaire,Radiographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0507,test,"Salut, j'ai noté la mauvaise date pour mon rdv, je voudrais vérifier",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0508,test,C'est quoi vos horaires ?,fr,info_generale,,,,,,propre,familier,,0,reponse_directe,,FAQ01,,gabarit
+PH0509,train,"3aslema, est-ce qu'il serait possible de programmer une radiographie du genou des deux côtés? barcha merci",fr-ar,nouveau_rdv,EX099,rx_genou,Radiographie,B,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0510,train,"Salut, je dois déplacer mon rendez-vous de jeudi à une autre date",fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0511,test,"3aslema, je voudrais prendre rendez-vous pour une écho obstétricale morphologique du deuxième trimestre ya3tik essaha",fr-ar,nouveau_rdv,EX143,eco_obst_morpho,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0512,train,"Non mais ce n'est pas ce que j'ai demandé, je veux un écho-doppler artériel des membres inférieurs, du côté droit !",fr,nouveau_rdv,EX164,eco_doppler_arteriel_mi,Échographie,D,,propre,familier,,1,transfert_humain,frustration,,,gabarit
+PH0513,train,Quel est le nom du radiologue qui travaille le mardi ?,fr,info_generale,,,,,,propre,familier,,0,transfert_humain,faq_sans_reponse,,,manuel
+PH0514,train,"Bonjour monsieur, je veux porter plainte contre le centre",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0515,train,C'est pour une IRM mammaire,fr,nouveau_rdv,EX039,irm_mammaire,IRM,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0516,train,Est-ce que je peux changer mon rdv de mardi pour jeudi matin ?,fr,rdv_existant,,,,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0517,test,"Bonjour monsieur, rdv pour une échographie du genou, des deux côtés.",fr,nouveau_rdv,EX158,eco_genou,Échographie,B,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0518,train,"Oui bonjour, je souhaite réserver une mammo de dépistage svp.",fr,nouveau_rdv,EX169,mammo_depistage,Mammographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0519,train,"Bonjour madame, je dois faire une échographie thoracique avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX156,eco_thoracique,Échographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0520,train,"Oui bonjour, je veux porter plainte contre le centre",fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,administratif,,,gabarit
+PH0521,test,"Bonjour, excusez-moi, est-ce qu'il serait possible de programmer une échographie d'une hernie?",fr,nouveau_rdv,EX155,eco_paroi,Échographie,,,propre,familier,,0,continuer_agent,,,,gabarit
+PH0522,train,Une IRM du pied svp,fr,nouveau_rdv,EX028,irm_pied,IRM,,,incomplet,familier,,0,clarifier,,,lateralite,manuel
+PH0523,train,"Bonjour, je dois faire une téléradiographie du crâne de profil avant mon prochain contrôle, vous pouvez me trouver un créneau?",fr,nouveau_rdv,EX128,rx_teleradio_crane,Radiographie,,,propre,formel,,0,continuer_agent,,,,gabarit
+PH0524,train,"Pour un coroscanner, vous avez des créneaux en décembre ?",fr,nouveau_rdv,EX082,tdm_coronaire,Scanner,,,propre,familier,,0,continuer_agent,,,,manuel
+PH0525,train,je veux un panoramique dentaire,fr,nouveau_rdv,EX126,rx_panoramique,Radiographie,,,bruite,familier,stt,0,continuer_agent,,,,manuel
+PH0526,train,Pouvez-vous m'expliquer le compte rendu de mon scanner ?,fr,autre_humain,,,,,,propre,familier,,0,transfert_humain,hors_perimetre_medical,,,manuel
