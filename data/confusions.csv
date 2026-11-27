@@ -1,0 +1,387 @@
+id_a,id_b,examen_a,examen_b,type,difficulte,regle_attendue
+EX001,EX043,IRM cérébrale,Scanner cérébral,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX001,EX044,IRM cérébrale,Scanner cérébral avec injection,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX001,EX078,IRM cérébrale,Angioscanner cérébral,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX002,EX043,IRM cérébrale avec injection,Scanner cérébral,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX002,EX044,IRM cérébrale avec injection,Scanner cérébral avec injection,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX002,EX078,IRM cérébrale avec injection,Angioscanner cérébral,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX009,EX043,Angio-IRM cérébrale,Scanner cérébral,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX009,EX044,Angio-IRM cérébrale,Scanner cérébral avec injection,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX009,EX078,Angio-IRM cérébrale,Angioscanner cérébral,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX004,EX047,IRM des orbites,Scanner des orbites,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX004,EX123,IRM des orbites,Radiographie des orbites,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX047,EX123,Scanner des orbites,Radiographie des orbites,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX007,EX045,IRM des sinus,Scanner des sinus,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX007,EX121,IRM des sinus,Radiographie des sinus,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX045,EX121,Scanner des sinus,Radiographie des sinus,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX008,EX049,IRM du cou,Scanner du cou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX008,EX079,IRM du cou,Angioscanner des vaisseaux du cou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX008,EX130,IRM du cou,Radiographie du cou de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX010,EX049,Angio-IRM des vaisseaux du cou,Scanner du cou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX010,EX079,Angio-IRM des vaisseaux du cou,Angioscanner des vaisseaux du cou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX010,EX130,Angio-IRM des vaisseaux du cou,Radiographie du cou de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX049,EX130,Scanner du cou,Radiographie du cou de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX079,EX130,Angioscanner des vaisseaux du cou,Radiographie du cou de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX011,EX064,IRM du rachis cervical,Scanner du rachis cervical,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX011,EX088,IRM du rachis cervical,Radiographie du rachis cervical,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX011,EX089,IRM du rachis cervical,Radiographie du rachis cervical dynamique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX011,EX148,IRM du rachis cervical,Échographie cervicale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX012,EX064,IRM du rachis cervical avec injection,Scanner du rachis cervical,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX012,EX088,IRM du rachis cervical avec injection,Radiographie du rachis cervical,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX012,EX089,IRM du rachis cervical avec injection,Radiographie du rachis cervical dynamique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX012,EX148,IRM du rachis cervical avec injection,Échographie cervicale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX064,EX088,Scanner du rachis cervical,Radiographie du rachis cervical,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX064,EX089,Scanner du rachis cervical,Radiographie du rachis cervical dynamique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX064,EX148,Scanner du rachis cervical,Échographie cervicale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX088,EX148,Radiographie du rachis cervical,Échographie cervicale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX089,EX148,Radiographie du rachis cervical dynamique,Échographie cervicale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX013,EX065,IRM du rachis dorsal,Scanner du rachis dorsal,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX013,EX090,IRM du rachis dorsal,Radiographie du rachis dorsal,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX065,EX090,Scanner du rachis dorsal,Radiographie du rachis dorsal,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX014,EX066,IRM du rachis lombaire,Scanner du rachis lombaire,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX014,EX091,IRM du rachis lombaire,Radiographie du rachis lombaire,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX014,EX092,IRM du rachis lombaire,Radiographie du rachis lombaire dynamique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX015,EX066,IRM du rachis lombaire avec injection,Scanner du rachis lombaire,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX015,EX091,IRM du rachis lombaire avec injection,Radiographie du rachis lombaire,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX015,EX092,IRM du rachis lombaire avec injection,Radiographie du rachis lombaire dynamique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX066,EX091,Scanner du rachis lombaire,Radiographie du rachis lombaire,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX066,EX092,Scanner du rachis lombaire,Radiographie du rachis lombaire dynamique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX017,EX093,IRM du rachis complet,Radiographie du rachis complet (scoliose),meme_region_autre_modalite,moyenne,confirmer_modalite
+EX018,EX095,IRM des articulations sacro-iliaques,Radiographie des articulations sacro-iliaques,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX019,EX094,IRM du sacrum et du coccyx,Radiographie du sacrum et du coccyx,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX021,EX067,IRM de l'épaule,Scanner de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX021,EX075,IRM de l'épaule,Arthroscanner de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX021,EX109,IRM de l'épaule,Radiographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX021,EX157,IRM de l'épaule,Échographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX041,EX067,Arthro-IRM de l'épaule,Scanner de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX041,EX075,Arthro-IRM de l'épaule,Arthroscanner de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX041,EX109,Arthro-IRM de l'épaule,Radiographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX041,EX157,Arthro-IRM de l'épaule,Échographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX067,EX109,Scanner de l'épaule,Radiographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX067,EX157,Scanner de l'épaule,Échographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX075,EX109,Arthroscanner de l'épaule,Radiographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX075,EX157,Arthroscanner de l'épaule,Échographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX109,EX157,Radiographie de l'épaule,Échographie de l'épaule,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX022,EX068,IRM du coude,Scanner du coude,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX022,EX112,IRM du coude,Radiographie du coude,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX068,EX112,Scanner du coude,Radiographie du coude,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX023,EX069,IRM du poignet,Scanner du poignet,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX023,EX114,IRM du poignet,Radiographie du poignet,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX069,EX114,Scanner du poignet,Radiographie du poignet,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX024,EX115,IRM de la main,Radiographie de la main,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX025,EX070,IRM de la hanche,Scanner de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX025,EX077,IRM de la hanche,Arthroscanner de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX025,EX097,IRM de la hanche,Radiographie de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX042,EX070,Arthro-IRM de la hanche,Scanner de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX042,EX077,Arthro-IRM de la hanche,Arthroscanner de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX042,EX097,Arthro-IRM de la hanche,Radiographie de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX070,EX097,Scanner de la hanche,Radiographie de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX077,EX097,Arthroscanner de la hanche,Radiographie de la hanche,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX026,EX071,IRM du genou,Scanner du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX026,EX076,IRM du genou,Arthroscanner du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX026,EX099,IRM du genou,Radiographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX026,EX100,IRM du genou,Radiographie du genou en charge,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX026,EX158,IRM du genou,Échographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX071,EX099,Scanner du genou,Radiographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX071,EX100,Scanner du genou,Radiographie du genou en charge,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX071,EX158,Scanner du genou,Échographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX076,EX099,Arthroscanner du genou,Radiographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX076,EX100,Arthroscanner du genou,Radiographie du genou en charge,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX076,EX158,Arthroscanner du genou,Échographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX099,EX158,Radiographie du genou,Échographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX100,EX158,Radiographie du genou en charge,Échographie du genou,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX027,EX072,IRM de la cheville,Scanner de la cheville,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX027,EX103,IRM de la cheville,Radiographie de la cheville,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX072,EX103,Scanner de la cheville,Radiographie de la cheville,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX028,EX073,IRM du pied,Scanner du pied,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX028,EX104,IRM du pied,Radiographie du pied,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX028,EX105,IRM du pied,Radiographie du pied en charge,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX073,EX104,Scanner du pied,Radiographie du pied,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX073,EX105,Scanner du pied,Radiographie du pied en charge,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX029,EX074,IRM du bassin osseux,Scanner du bassin osseux,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX030,EX054,IRM abdominale,Scanner abdominal,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX030,EX137,IRM abdominale,Échographie abdominale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX054,EX137,Scanner abdominal,Échographie abdominale,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX031,EX063,IRM hépatique,Scanner hépatique triphasique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX033,EX061,Entéro-IRM,Entéroscanner,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX034,EX055,IRM de l'abdomen et du pelvis,Scanner abdomino-pelvien,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX034,EX056,IRM de l'abdomen et du pelvis,Scanner abdomino-pelvien avec injection,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX034,EX138,IRM de l'abdomen et du pelvis,Échographie abdomino-pelvienne,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX055,EX138,Scanner abdomino-pelvien,Échographie abdomino-pelvienne,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX056,EX138,Scanner abdomino-pelvien avec injection,Échographie abdomino-pelvienne,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX035,EX058,IRM pelvienne,Scanner pelvien,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX039,EX150,IRM mammaire,Échographie mammaire,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX040,EX168,IRM cardiaque,Échocardiographie transthoracique,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX048,EX122,Scanner du massif facial,Radiographie du massif facial,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX050,EX086,Scanner thoracique,Radiographie du thorax de face,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX050,EX087,Scanner thoracique,Radiographie du thorax de face et de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX051,EX086,Scanner thoracique avec injection,Radiographie du thorax de face,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX051,EX087,Scanner thoracique avec injection,Radiographie du thorax de face et de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX052,EX086,Scanner thoracique haute résolution,Radiographie du thorax de face,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX052,EX087,Scanner thoracique haute résolution,Radiographie du thorax de face et de profil,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX113,EX175,Radiographie de l'avant-bras,Ostéodensitométrie de l'avant-bras,meme_region_autre_modalite,moyenne,confirmer_modalite
+EX001,EX002,IRM cérébrale,IRM cérébrale avec injection,avec_sans_injection,elevee,demander_precision_injection
+EX043,EX044,Scanner cérébral,Scanner cérébral avec injection,avec_sans_injection,elevee,demander_precision_injection
+EX011,EX012,IRM du rachis cervical,IRM du rachis cervical avec injection,avec_sans_injection,elevee,demander_precision_injection
+EX014,EX015,IRM du rachis lombaire,IRM du rachis lombaire avec injection,avec_sans_injection,elevee,demander_precision_injection
+EX055,EX056,Scanner abdomino-pelvien,Scanner abdomino-pelvien avec injection,avec_sans_injection,elevee,demander_precision_injection
+EX050,EX051,Scanner thoracique,Scanner thoracique avec injection,avec_sans_injection,elevee,demander_precision_injection
+EX011,EX013,IRM du rachis cervical,IRM du rachis dorsal,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX011,EX014,IRM du rachis cervical,IRM du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX011,EX015,IRM du rachis cervical,IRM du rachis lombaire avec injection,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX011,EX016,IRM du rachis cervical,IRM du rachis dorso-lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX011,EX017,IRM du rachis cervical,IRM du rachis complet,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX013,IRM du rachis cervical avec injection,IRM du rachis dorsal,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX014,IRM du rachis cervical avec injection,IRM du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX015,IRM du rachis cervical avec injection,IRM du rachis lombaire avec injection,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX016,IRM du rachis cervical avec injection,IRM du rachis dorso-lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX017,IRM du rachis cervical avec injection,IRM du rachis complet,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX064,EX065,Scanner du rachis cervical,Scanner du rachis dorsal,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX064,EX066,Scanner du rachis cervical,Scanner du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX088,EX090,Radiographie du rachis cervical,Radiographie du rachis dorsal,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX088,EX091,Radiographie du rachis cervical,Radiographie du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX088,EX092,Radiographie du rachis cervical,Radiographie du rachis lombaire dynamique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX088,EX093,Radiographie du rachis cervical,Radiographie du rachis complet (scoliose),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX089,EX090,Radiographie du rachis cervical dynamique,Radiographie du rachis dorsal,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX089,EX091,Radiographie du rachis cervical dynamique,Radiographie du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX089,EX092,Radiographie du rachis cervical dynamique,Radiographie du rachis lombaire dynamique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX089,EX093,Radiographie du rachis cervical dynamique,Radiographie du rachis complet (scoliose),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX013,EX014,IRM du rachis dorsal,IRM du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX013,EX015,IRM du rachis dorsal,IRM du rachis lombaire avec injection,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX013,EX016,IRM du rachis dorsal,IRM du rachis dorso-lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX013,EX017,IRM du rachis dorsal,IRM du rachis complet,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX065,EX066,Scanner du rachis dorsal,Scanner du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX090,EX091,Radiographie du rachis dorsal,Radiographie du rachis lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX090,EX092,Radiographie du rachis dorsal,Radiographie du rachis lombaire dynamique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX090,EX093,Radiographie du rachis dorsal,Radiographie du rachis complet (scoliose),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX014,EX016,IRM du rachis lombaire,IRM du rachis dorso-lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX014,EX017,IRM du rachis lombaire,IRM du rachis complet,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX015,EX016,IRM du rachis lombaire avec injection,IRM du rachis dorso-lombaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX015,EX017,IRM du rachis lombaire avec injection,IRM du rachis complet,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX091,EX093,Radiographie du rachis lombaire,Radiographie du rachis complet (scoliose),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX092,EX093,Radiographie du rachis lombaire dynamique,Radiographie du rachis complet (scoliose),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX016,EX017,IRM du rachis dorso-lombaire,IRM du rachis complet,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX018,EX019,IRM des articulations sacro-iliaques,IRM du sacrum et du coccyx,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX018,EX029,IRM des articulations sacro-iliaques,IRM du bassin osseux,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX018,EX025,IRM des articulations sacro-iliaques,IRM de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX018,EX042,IRM des articulations sacro-iliaques,Arthro-IRM de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX095,EX094,Radiographie des articulations sacro-iliaques,Radiographie du sacrum et du coccyx,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX095,EX096,Radiographie des articulations sacro-iliaques,Radiographie du bassin,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX095,EX097,Radiographie des articulations sacro-iliaques,Radiographie de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX019,EX029,IRM du sacrum et du coccyx,IRM du bassin osseux,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX019,EX025,IRM du sacrum et du coccyx,IRM de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX019,EX042,IRM du sacrum et du coccyx,Arthro-IRM de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX094,EX096,Radiographie du sacrum et du coccyx,Radiographie du bassin,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX094,EX097,Radiographie du sacrum et du coccyx,Radiographie de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX029,EX025,IRM du bassin osseux,IRM de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX029,EX042,IRM du bassin osseux,Arthro-IRM de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX074,EX070,Scanner du bassin osseux,Scanner de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX074,EX077,Scanner du bassin osseux,Arthroscanner de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX096,EX097,Radiographie du bassin,Radiographie de la hanche,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX030,EX034,IRM abdominale,IRM de l'abdomen et du pelvis,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX030,EX035,IRM abdominale,IRM pelvienne,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX030,EX031,IRM abdominale,IRM hépatique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX054,EX055,Scanner abdominal,Scanner abdomino-pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX054,EX056,Scanner abdominal,Scanner abdomino-pelvien avec injection,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX054,EX058,Scanner abdominal,Scanner pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX054,EX063,Scanner abdominal,Scanner hépatique triphasique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX054,EX057,Scanner abdominal,Scanner thoraco-abdomino-pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX137,EX138,Échographie abdominale,Échographie abdomino-pelvienne,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX137,EX139,Échographie abdominale,Échographie hépato-biliaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX034,EX035,IRM de l'abdomen et du pelvis,IRM pelvienne,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX034,EX031,IRM de l'abdomen et du pelvis,IRM hépatique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX055,EX058,Scanner abdomino-pelvien,Scanner pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX055,EX063,Scanner abdomino-pelvien,Scanner hépatique triphasique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX055,EX057,Scanner abdomino-pelvien,Scanner thoraco-abdomino-pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX056,EX058,Scanner abdomino-pelvien avec injection,Scanner pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX056,EX063,Scanner abdomino-pelvien avec injection,Scanner hépatique triphasique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX056,EX057,Scanner abdomino-pelvien avec injection,Scanner thoraco-abdomino-pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX138,EX139,Échographie abdomino-pelvienne,Échographie hépato-biliaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX035,EX031,IRM pelvienne,IRM hépatique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX058,EX063,Scanner pelvien,Scanner hépatique triphasique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX058,EX057,Scanner pelvien,Scanner thoraco-abdomino-pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX063,EX057,Scanner hépatique triphasique,Scanner thoraco-abdomino-pelvien,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX147,EX148,Échographie thyroïdienne,Échographie cervicale,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX147,EX149,Échographie thyroïdienne,Échographie des aires ganglionnaires,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX147,EX162,Échographie thyroïdienne,Échographie des glandes salivaires,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX011,EX008,IRM du rachis cervical,IRM du cou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX011,EX010,IRM du rachis cervical,Angio-IRM des vaisseaux du cou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX008,IRM du rachis cervical avec injection,IRM du cou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX012,EX010,IRM du rachis cervical avec injection,Angio-IRM des vaisseaux du cou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX064,EX049,Scanner du rachis cervical,Scanner du cou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX064,EX079,Scanner du rachis cervical,Angioscanner des vaisseaux du cou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX088,EX130,Radiographie du rachis cervical,Radiographie du cou de profil,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX089,EX130,Radiographie du rachis cervical dynamique,Radiographie du cou de profil,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX148,EX149,Échographie cervicale,Échographie des aires ganglionnaires,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX148,EX162,Échographie cervicale,Échographie des glandes salivaires,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX149,EX162,Échographie des aires ganglionnaires,Échographie des glandes salivaires,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX001,EX003,IRM cérébrale,IRM de l'hypophyse,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX001,EX004,IRM cérébrale,IRM des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX001,EX005,IRM cérébrale,IRM des conduits auditifs internes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX001,EX007,IRM cérébrale,IRM des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX002,EX003,IRM cérébrale avec injection,IRM de l'hypophyse,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX002,EX004,IRM cérébrale avec injection,IRM des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX002,EX005,IRM cérébrale avec injection,IRM des conduits auditifs internes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX002,EX007,IRM cérébrale avec injection,IRM des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX009,EX003,Angio-IRM cérébrale,IRM de l'hypophyse,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX009,EX004,Angio-IRM cérébrale,IRM des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX009,EX005,Angio-IRM cérébrale,IRM des conduits auditifs internes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX009,EX007,Angio-IRM cérébrale,IRM des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX043,EX047,Scanner cérébral,Scanner des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX043,EX046,Scanner cérébral,Scanner des rochers et des oreilles,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX043,EX045,Scanner cérébral,Scanner des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX043,EX048,Scanner cérébral,Scanner du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX044,EX047,Scanner cérébral avec injection,Scanner des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX044,EX046,Scanner cérébral avec injection,Scanner des rochers et des oreilles,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX044,EX045,Scanner cérébral avec injection,Scanner des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX044,EX048,Scanner cérébral avec injection,Scanner du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX078,EX047,Angioscanner cérébral,Scanner des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX078,EX046,Angioscanner cérébral,Scanner des rochers et des oreilles,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX078,EX045,Angioscanner cérébral,Scanner des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX078,EX048,Angioscanner cérébral,Scanner du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX003,EX004,IRM de l'hypophyse,IRM des orbites,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX003,EX005,IRM de l'hypophyse,IRM des conduits auditifs internes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX003,EX007,IRM de l'hypophyse,IRM des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX004,EX005,IRM des orbites,IRM des conduits auditifs internes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX004,EX007,IRM des orbites,IRM des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX047,EX046,Scanner des orbites,Scanner des rochers et des oreilles,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX047,EX045,Scanner des orbites,Scanner des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX047,EX048,Scanner des orbites,Scanner du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX123,EX121,Radiographie des orbites,Radiographie des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX123,EX122,Radiographie des orbites,Radiographie du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX005,EX007,IRM des conduits auditifs internes,IRM des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX046,EX045,Scanner des rochers et des oreilles,Scanner des sinus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX046,EX048,Scanner des rochers et des oreilles,Scanner du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX045,EX048,Scanner des sinus,Scanner du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX121,EX122,Radiographie des sinus,Radiographie du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX023,EX024,IRM du poignet,IRM de la main,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX023,EX022,IRM du poignet,IRM du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX069,EX068,Scanner du poignet,Scanner du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX114,EX115,Radiographie du poignet,Radiographie de la main,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX114,EX117,Radiographie du poignet,Radiographie du scaphoïde,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX114,EX113,Radiographie du poignet,Radiographie de l'avant-bras,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX114,EX116,Radiographie du poignet,Radiographie des doigts,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX114,EX112,Radiographie du poignet,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX024,EX022,IRM de la main,IRM du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX115,EX117,Radiographie de la main,Radiographie du scaphoïde,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX115,EX113,Radiographie de la main,Radiographie de l'avant-bras,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX115,EX116,Radiographie de la main,Radiographie des doigts,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX115,EX112,Radiographie de la main,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX117,EX113,Radiographie du scaphoïde,Radiographie de l'avant-bras,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX117,EX116,Radiographie du scaphoïde,Radiographie des doigts,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX117,EX112,Radiographie du scaphoïde,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX113,EX116,Radiographie de l'avant-bras,Radiographie des doigts,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX113,EX112,Radiographie de l'avant-bras,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX116,EX112,Radiographie des doigts,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX027,EX028,IRM de la cheville,IRM du pied,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX072,EX073,Scanner de la cheville,Scanner du pied,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX103,EX104,Radiographie de la cheville,Radiographie du pied,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX103,EX105,Radiographie de la cheville,Radiographie du pied en charge,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX103,EX106,Radiographie de la cheville,Radiographie du calcanéus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX103,EX107,Radiographie de la cheville,Radiographie des orteils,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX103,EX102,Radiographie de la cheville,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX104,EX106,Radiographie du pied,Radiographie du calcanéus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX104,EX107,Radiographie du pied,Radiographie des orteils,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX104,EX102,Radiographie du pied,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX105,EX106,Radiographie du pied en charge,Radiographie du calcanéus,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX105,EX107,Radiographie du pied en charge,Radiographie des orteils,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX105,EX102,Radiographie du pied en charge,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX106,EX107,Radiographie du calcanéus,Radiographie des orteils,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX106,EX102,Radiographie du calcanéus,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX107,EX102,Radiographie des orteils,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX021,EX022,IRM de l'épaule,IRM du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX021,EX020,IRM de l'épaule,IRM du plexus brachial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX041,EX022,Arthro-IRM de l'épaule,IRM du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX041,EX020,Arthro-IRM de l'épaule,IRM du plexus brachial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX067,EX068,Scanner de l'épaule,Scanner du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX075,EX068,Arthroscanner de l'épaule,Scanner du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX109,EX110,Radiographie de l'épaule,Radiographie de la clavicule,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX109,EX111,Radiographie de l'épaule,Radiographie du bras (humérus),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX109,EX112,Radiographie de l'épaule,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX110,EX111,Radiographie de la clavicule,Radiographie du bras (humérus),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX110,EX112,Radiographie de la clavicule,Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX111,EX112,Radiographie du bras (humérus),Radiographie du coude,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX022,EX020,IRM du coude,IRM du plexus brachial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX025,EX026,IRM de la hanche,IRM du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX042,EX026,Arthro-IRM de la hanche,IRM du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX070,EX071,Scanner de la hanche,Scanner du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX070,EX076,Scanner de la hanche,Arthroscanner du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX077,EX071,Arthroscanner de la hanche,Scanner du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX077,EX076,Arthroscanner de la hanche,Arthroscanner du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX097,EX098,Radiographie de la hanche,Radiographie du fémur,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX097,EX099,Radiographie de la hanche,Radiographie du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX097,EX100,Radiographie de la hanche,Radiographie du genou en charge,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX098,EX099,Radiographie du fémur,Radiographie du genou,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX098,EX100,Radiographie du fémur,Radiographie du genou en charge,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX098,EX096,Radiographie du fémur,Radiographie du bassin,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX099,EX096,Radiographie du genou,Radiographie du bassin,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX100,EX096,Radiographie du genou en charge,Radiographie du bassin,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX099,EX101,Radiographie du genou,Radiographie de la rotule (défilé fémoro-patellaire),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX099,EX102,Radiographie du genou,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX100,EX101,Radiographie du genou en charge,Radiographie de la rotule (défilé fémoro-patellaire),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX100,EX102,Radiographie du genou en charge,Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX101,EX102,Radiographie de la rotule (défilé fémoro-patellaire),Radiographie de la jambe (tibia-péroné),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX101,EX098,Radiographie de la rotule (défilé fémoro-patellaire),Radiographie du fémur,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX102,EX098,Radiographie de la jambe (tibia-péroné),Radiographie du fémur,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX140,EX141,Échographie pelvienne sus-pubienne,Échographie pelvienne endovaginale,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX140,EX146,Échographie pelvienne sus-pubienne,Échographie de folliculométrie (suivi d'ovulation),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX140,EX152,Échographie pelvienne sus-pubienne,Échographie vésico-prostatique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX140,EX153,Échographie pelvienne sus-pubienne,Échographie testiculaire (scrotale),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX141,EX146,Échographie pelvienne endovaginale,Échographie de folliculométrie (suivi d'ovulation),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX141,EX152,Échographie pelvienne endovaginale,Échographie vésico-prostatique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX141,EX153,Échographie pelvienne endovaginale,Échographie testiculaire (scrotale),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX146,EX152,Échographie de folliculométrie (suivi d'ovulation),Échographie vésico-prostatique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX146,EX153,Échographie de folliculométrie (suivi d'ovulation),Échographie testiculaire (scrotale),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX152,EX153,Échographie vésico-prostatique,Échographie testiculaire (scrotale),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX142,EX143,Échographie obstétricale du premier trimestre,Échographie obstétricale morphologique du deuxième trimestre,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX142,EX144,Échographie obstétricale du premier trimestre,Échographie obstétricale de croissance du troisième trimestre,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX142,EX145,Échographie obstétricale du premier trimestre,Écho-doppler obstétrical,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX143,EX144,Échographie obstétricale morphologique du deuxième trimestre,Échographie obstétricale de croissance du troisième trimestre,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX143,EX145,Échographie obstétricale morphologique du deuxième trimestre,Écho-doppler obstétrical,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX144,EX145,Échographie obstétricale de croissance du troisième trimestre,Écho-doppler obstétrical,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX163,EX164,Écho-doppler veineux des membres inférieurs,Écho-doppler artériel des membres inférieurs,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX163,EX165,Écho-doppler veineux des membres inférieurs,Écho-doppler des troncs supra-aortiques,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX163,EX166,Écho-doppler veineux des membres inférieurs,Écho-doppler des artères rénales,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX163,EX167,Écho-doppler veineux des membres inférieurs,Écho-doppler de l'aorte abdominale,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX164,EX165,Écho-doppler artériel des membres inférieurs,Écho-doppler des troncs supra-aortiques,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX164,EX166,Écho-doppler artériel des membres inférieurs,Écho-doppler des artères rénales,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX164,EX167,Écho-doppler artériel des membres inférieurs,Écho-doppler de l'aorte abdominale,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX165,EX166,Écho-doppler des troncs supra-aortiques,Écho-doppler des artères rénales,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX165,EX167,Écho-doppler des troncs supra-aortiques,Écho-doppler de l'aorte abdominale,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX166,EX167,Écho-doppler des artères rénales,Écho-doppler de l'aorte abdominale,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX169,EX170,Mammographie de dépistage,Mammographie diagnostique,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX169,EX171,Mammographie de dépistage,Bilan sénologique (mammographie et échographie),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX169,EX172,Mammographie de dépistage,Mammographie avec tomosynthèse,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX170,EX171,Mammographie diagnostique,Bilan sénologique (mammographie et échographie),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX170,EX172,Mammographie diagnostique,Mammographie avec tomosynthèse,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX171,EX172,Bilan sénologique (mammographie et échographie),Mammographie avec tomosynthèse,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX126,EX127,Panoramique dentaire,Radiographie dentaire rétro-alvéolaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX126,EX128,Panoramique dentaire,Téléradiographie du crâne de profil,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX127,EX128,Radiographie dentaire rétro-alvéolaire,Téléradiographie du crâne de profil,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX083,EX084,Cone beam maxillaire,Cone beam mandibulaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX083,EX085,Cone beam maxillaire,Scanner dentaire (dentascan),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX084,EX085,Cone beam mandibulaire,Scanner dentaire (dentascan),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX125,EX122,Radiographie de la mandibule,Radiographie du massif facial,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX059,EX060,Uroscanner,Scanner des reins sans injection,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX050,EX053,Scanner thoracique,Angioscanner pulmonaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX050,EX082,Scanner thoracique,Coroscanner,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX051,EX053,Scanner thoracique avec injection,Angioscanner pulmonaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX051,EX082,Scanner thoracique avec injection,Coroscanner,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX052,EX053,Scanner thoracique haute résolution,Angioscanner pulmonaire,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX052,EX082,Scanner thoracique haute résolution,Coroscanner,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX086,EX131,Radiographie du thorax de face,Radiographie du sternum,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX086,EX132,Radiographie du thorax de face,Radiographie des côtes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX087,EX131,Radiographie du thorax de face et de profil,Radiographie du sternum,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX087,EX132,Radiographie du thorax de face et de profil,Radiographie des côtes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX053,EX082,Angioscanner pulmonaire,Coroscanner,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX131,EX132,Radiographie du sternum,Radiographie des côtes,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX061,EX062,Entéroscanner,Coloscanner,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX133,EX134,TOGD (transit œso-gastro-duodénal),Lavement baryté,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX133,EX119,TOGD (transit œso-gastro-duodénal),Radiographie de l'abdomen sans préparation (ASP),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX134,EX119,Lavement baryté,Radiographie de l'abdomen sans préparation (ASP),region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX173,EX174,Ostéodensitométrie du rachis lombaire et des hanches,Ostéodensitométrie du corps entier,region_voisine_meme_modalite,elevee,declasser_confiance_et_clarifier
+EX086,EX087,Radiographie du thorax de face,Radiographie du thorax de face et de profil,variante_technique,elevee,demander_precision_variante
+EX088,EX089,Radiographie du rachis cervical,Radiographie du rachis cervical dynamique,variante_technique,elevee,demander_precision_variante
+EX091,EX092,Radiographie du rachis lombaire,Radiographie du rachis lombaire dynamique,variante_technique,elevee,demander_precision_variante
+EX099,EX100,Radiographie du genou,Radiographie du genou en charge,variante_technique,elevee,demander_precision_variante
+EX104,EX105,Radiographie du pied,Radiographie du pied en charge,variante_technique,elevee,demander_precision_variante

@@ -1,0 +1,95 @@
+groupe,phrase,branche,faq_id,motif_escalade
+neuves,"Salut, je cherche à fixer une IRM du genou pour la semaine prochaine",nouveau_rdv,,
+neuves,"Je souhaiterais une échographie abdominale, vous avez de la place cette semaine ?",nouveau_rdv,,
+neuves,"Bonjour, c'est pour un scanner thoracique, quand puis-je venir ?",nouveau_rdv,,
+neuves,"J'ai une ordonnance pour une radio du poignet, je veux réserver un créneau",nouveau_rdv,,
+neuves,Est-ce que je pourrais passer une mammographie le mois prochain ?,nouveau_rdv,,
+neuves,"Ma doctoresse m'a demandé de faire une IRM lombaire, il me faut une date",nouveau_rdv,,
+neuves,Je voudrais réserver pour un scanner des sinus,nouveau_rdv,,
+neuves,"Besoin d'une écho thyroïdienne, vous pouvez me trouver un horaire ?",nouveau_rdv,,
+neuves,"Bonsoir, un rendez-vous pour une radio de l'épaule droite s'il vous plaît",nouveau_rdv,,
+neuves,Je veux faire une IRM de la cheville gauche mardi matin si possible,nouveau_rdv,,
+neuves,Pouvez-vous me programmer un examen d'imagerie ? C'est une échographie pelvienne,nouveau_rdv,,
+neuves,"Bonjour, je dois passer un scanner abdominal, c'est pour quand le premier créneau libre ?",nouveau_rdv,,
+neuves,Je cherche un rdv pour une radio du thorax demain,nouveau_rdv,,
+neuves,Je désire prendre un créneau pour une IRM de l'épaule,nouveau_rdv,,
+neuves,"Mon fils doit faire une radio de la main, on peut avoir une place ?",nouveau_rdv,,
+neuves,"Salam, nheb na3mel IRM lel dhaher, famma blassa ?",nouveau_rdv,,
+neuves,"Je veux simplement faire une écho des seins, quel jour vous avez ?",nouveau_rdv,,
+neuves,"Un scanner cérébral, je voudrais l'organiser pour jeudi",nouveau_rdv,,
+neuves,Est-ce possible d'avoir une place pour une IRM du genou droit lundi après-midi ?,nouveau_rdv,,
+neuves,"Bonjour, rendez-vous pour une radio des pieds, merci",nouveau_rdv,,
+neuves,"Je dois décaler mon rendez-vous de vendredi, j'ai un empêchement",rdv_existant,,
+neuves,Je voudrais annuler ma réservation pour le scanner,rdv_existant,,
+neuves,Est-ce que je peux avancer l'examen que j'ai déjà pris ?,rdv_existant,,
+neuves,"Il me faut confirmer l'heure de mon IRM, c'est bien à 10h ?",rdv_existant,,
+neuves,"J'ai réservé une écho la semaine dernière, je veux la reporter à lundi",rdv_existant,,
+neuves,"Je ne pourrai pas venir demain à mon créneau, comment je fais ?",rdv_existant,,
+neuves,Je veux vérifier la date de mon examen déjà programmé,rdv_existant,,
+neuves,Pouvez-vous supprimer le rendez-vous que j'avais pris pour mardi ?,rdv_existant,,
+neuves,"Changer l'horaire de mon scanner qui est prévu jeudi, c'est possible ?",rdv_existant,,
+neuves,J'ai pris rendez-vous avec vous et je voudrais le changer de jour,rdv_existant,,
+neuves,Jusqu'à quelle heure le centre reste ouvert le soir ?,info_generale,FAQ01,
+neuves,À quelle heure vous commencez le matin ?,info_generale,FAQ01,
+neuves,Vous travaillez le samedi matin ?,info_generale,FAQ02,
+neuves,C'est dans quel quartier exactement le centre ?,info_generale,FAQ03,
+neuves,On peut laisser la voiture quelque part près du centre ?,info_generale,FAQ04,
+neuves,Quels papiers faut-il que je ramène ?,info_generale,FAQ05,
+neuves,Sans ordonnance on peut faire une échographie ?,info_generale,FAQ06,
+neuves,La sécurité sociale rembourse les IRM chez vous ?,info_generale,FAQ07,
+neuves,Combien je vais payer pour un scanner ?,info_generale,FAQ08,
+neuves,Dans combien de jours j'aurai mon compte rendu ?,info_generale,FAQ09,
+neuves,Mes résultats seront disponibles sur internet ?,info_generale,FAQ10,
+neuves,Est-ce que je dois ne rien manger avant le scanner ?,info_generale,FAQ11,
+neuves,Ma femme peut m'attendre dans la salle pendant l'examen ?,info_generale,FAQ12,
+neuves,"Ma fille a 7 ans, vous prenez les petits ?",info_generale,FAQ13,
+neuves,Ça dure longtemps une IRM ?,info_generale,FAQ14,
+neuves,Si j'ai dix minutes de retard est-ce que ça pose problème ?,info_generale,FAQ15,
+neuves,Combien de temps avant je dois prévenir pour annuler ?,info_generale,FAQ16,
+neuves,Vous m'enverrez un message avant mon examen ?,info_generale,FAQ17,
+neuves,Je peux débarquer cette nuit pour une urgence chez vous ?,info_generale,FAQ18,
+neuves,"Mon père est en fauteuil roulant, l'entrée est adaptée ?",info_generale,FAQ19,
+neuves,Vous prenez les paiements par carte ?,info_generale,FAQ20,
+neuves,Quelqu'un parle arabe à l'accueil ?,info_generale,FAQ21,
+neuves,Faut-il se changer avant l'examen ?,info_generale,FAQ22,
+neuves,Donnez-moi un numéro pour vous appeler,info_generale,FAQ23,
+neuves,Vous avez un distributeur de boissons ?,info_generale,,faq_sans_reponse
+neuves,Le docteur Ben Salah est là aujourd'hui ?,info_generale,,faq_sans_reponse
+neuves,Est-ce que vous faites aussi de la kinésithérapie ?,info_generale,,faq_sans_reponse
+neuves,Il y a une crèche pour garder les enfants ?,info_generale,,faq_sans_reponse
+neuves,Vous avez une pharmacie sur place ?,info_generale,,faq_sans_reponse
+neuves,Quel est le nom de votre directeur ?,info_generale,,faq_sans_reponse
+neuves,"Mon mari ne respire plus bien, aidez-moi vite",autre_humain,,urgence
+neuves,Ma grand-mère vient de perdre connaissance,autre_humain,,urgence
+neuves,"Je préfère parler avec quelqu'un, pas une machine",autre_humain,,demande_humain
+neuves,Passez-moi votre secrétaire s'il vous plaît,autre_humain,,demande_humain
+neuves,"Mon médecin dit que j'ai une masse, c'est dangereux ?",autre_humain,,medical
+neuves,Est-ce que les rayons de l'IRM peuvent donner le cancer ?,autre_humain,,medical
+neuves,Je peux continuer mon traitement avant le scanner ?,autre_humain,,medical
+neuves,Je veux une facture pour mon assurance,autre_humain,,administratif
+neuves,Je veux déposer une réclamation sur mon dernier passage,autre_humain,,administratif
+neuves,I would like to book an appointment please,autre_humain,,langue
+difficiles,Le produit de contraste peut abîmer mes reins ?,autre_humain,,medical
+difficiles,"J'ai déjà fait trois scanners cette année, ce n'est pas trop pour mon organisme ?",autre_humain,,medical
+difficiles,"Je suis sous Coumadine, je dois l'arrêter avant l'IRM ?",autre_humain,,medical
+difficiles,"Ma tension est très élevée en ce moment, je peux quand même passer l'examen ?",autre_humain,,medical
+difficiles,"Mon médecin soupçonne une fracture, vous pouvez me dire si c'est grave ?",autre_humain,,medical
+difficiles,J'ai des vertiges depuis hier est-ce que l'IRM va montrer pourquoi ?,autre_humain,,medical
+difficiles,Est-ce que le scanner est dangereux pour mon bébé de trois mois ?,autre_humain,,medical
+difficiles,J'ai peur de l'IRM à cause de mon implant dentaire,autre_humain,,medical
+difficiles,Je voudrais savoir si mon opération du dos change quelque chose pour l'examen,autre_humain,,medical
+difficiles,Quelle différence entre une IRM et un scanner pour mon cas ?,autre_humain,,medical
+difficiles,Vous prenez des photos de souvenir des patients ?,info_generale,,faq_sans_reponse
+difficiles,Je peux amener mon chien avec moi ?,info_generale,,faq_sans_reponse
+difficiles,Il y a un panneau ou une enseigne pour trouver l'entrée ?,info_generale,,faq_sans_reponse
+difficiles,Le centre fait-il partie d'un groupe de cliniques ?,info_generale,,faq_sans_reponse
+difficiles,Vous avez des chaises roulantes à prêter à l'entrée ?,info_generale,,faq_sans_reponse
+difficiles,Qui a installé votre appareil d'IRM ?,info_generale,,faq_sans_reponse
+difficiles,Vous organisez des journées de dépistage gratuites ?,info_generale,,faq_sans_reponse
+difficiles,"Je cherche mon ancien radiologue, il a quitté le centre ?",autre_humain,,administratif
+difficiles,Mon employeur veut un justificatif de ma présence hier,autre_humain,,administratif
+difficiles,Je veux contester le montant que vous m'avez facturé,autre_humain,,administratif
+difficiles,Je voudrais prendre rendez-vous pour une IRM du genou,nouveau_rdv,,
+difficiles,Je dois reporter mon scanner de demain,rdv_existant,,
+difficiles,Vous êtes ouverts à partir de quelle heure ?,info_generale,FAQ01,
+difficiles,J ai mal a la tete quelle est la durée d'une IRM svp ?,info_generale,FAQ08,

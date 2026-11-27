@@ -11,3 +11,9 @@ soundfile
 nvidia-cublas-cu12
 nvidia-cudnn-cu12==9.*
 
+pandas
+rapidfuzz
+scikit-learn
+
+# Tests
+pytest

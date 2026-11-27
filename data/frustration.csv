@@ -1,0 +1,351 @@
+id,split,texte,label,type,famille,langue,origine
+FR0001,train,"C'est ridicule, ça fait un quart d'heure que ça dure.",1,impatience,pos_38,fr,manuel
+FR0002,train,"J'en peux plus de ce menu, je veux un humain.",1,refus_machine,pos_36,fr,manuel
+FR0003,dev,"Mon nom est Ben Ali, B-E-N A-L-I.",0,neutre,neg_167,fr,manuel
+FR0004,train,"Pouvez-vous répéter, je n'ai pas bien entendu ?",0,neutre,neg_170,fr,manuel
+FR0005,train,franchement c'est la 5eme fois que je repete un scanner cerebral passez-moi quelqu'un,1,compose_c9,c9,fr,gabarit
+FR0006,train,alors salut mon médecin m'a demandé de faire un scanner du poignet du côté gauche merci,0,neutre_nouveau_rdv,ph_PH0101,fr,gabarit
+FR0007,train,Allô ? je voudrais un duplicata de ma facture,0,neutre_autre_humain,ph_PH0400,fr,gabarit
+FR0008,train,"Dites-moi, c'est combien une radio ?",0,neutre_info_generale,ph_PH0181,fr,gabarit
+FR0009,train,Je voudrais une écho des seins et une mammographie le même jour,0,neutre_nouveau_rdv,ph_PH0395,fr,gabarit
+FR0010,dev,Votre assistant est une catastrophe.,1,insulte_systeme,pos_19,fr,manuel
+FR0011,train,"Je cherche le papier, une seconde s'il vous plaît.",0,hesitation,neg_160,fr,manuel
+FR0012,train,"Écoutez, je veux parler à un vrai humain, pas à une machine!",1,compose_c4,c4,fr,gabarit
+FR0013,train,On peut payer par chèque ?,0,neutre_info_generale,ph_PH0019,fr,gabarit
+FR0014,train,Ce n'est pas ce que j'ai demandé.,1,compose_c8,c8,fr,gabarit
+FR0015,train,oui bonjour une radiographie du bassin c'est possible de prendre rendez-vous la semaine prochaine,0,neutre_nouveau_rdv,ph_PH0022,fr,gabarit
+FR0016,train,Ça ne marche pas votre système!,1,compose_c3,c3,fr,gabarit
+FR0017,train,Ça ne sert à rien de parler à votre machine.,1,refus_machine,pos_20,fr,manuel
+FR0018,train,"Je suis délégué d'un laboratoire, je cherche le responsable",0,neutre_autre_humain,ph_PH0089,fr,gabarit
+FR0019,train,alors là je perds mon temps avec ce robot passez-moi quelqu'un,1,compose_c7,c7,fr,gabarit
+FR0020,train,"Écoutez, je vous ai déjà dit 3 fois que c'est pour un scanner cérébral!",1,compose_c2,c2,fr,gabarit
+FR0021,test,"Pour un coroscanner, vous avez des créneaux en décembre ?",0,neutre_nouveau_rdv,ph_PH0524,fr,gabarit
+FR0022,train,"Voilà, oui bonjour, je voudrais prendre rendez-vous pour une irm rectale la semaine prochaine.",0,neutre_nouveau_rdv,ph_PH0402,fr,gabarit
+FR0023,test,Mon rendez-vous est bien maintenu de mercredi ?,0,neutre_rdv_existant,ph_PH0397,fr,gabarit
+FR0024,train,"Bonjour, excusez-moi, pour une échographie des ganglions, vous avez quoi comme disponibilités demain?",0,neutre_nouveau_rdv,ph_PH0161,fr,gabarit
+FR0025,train,"C'est pas possible, ça ne marche pas votre système.",1,compose_c3,c3,fr,gabarit
+FR0026,train,"Merci barcha, 3aslema.",0,remerciement_derja,neg_178,fr-ar,manuel
+FR0027,train,"Bonjour, excusez-moi, mon médecin m'a demandé de faire un arthroscanner du genou avec injection à droite svp.",0,neutre_nouveau_rdv,ph_PH0329,fr,gabarit
+FR0028,train,Est-ce que le centre ouver le dimanche ?,0,neutre_info_generale,ph_PH0230,fr,gabarit
+FR0029,dev,"Je ne veux pas parler à un robot, je veux une personne.",1,refus_machine,pos_7,fr,manuel
+FR0030,dev,"Très bien, je note, merci madame.",0,remerciement,neg_152,fr,manuel
+FR0031,train,"Alors là, vous me posez toujours la même question.",1,compose_c5,c5,fr,gabarit
+FR0032,train,Je dois forcément avoir une prescription ?,0,neutre_info_generale,ph_PH0423,fr,gabarit
+FR0033,train,"Alors là, c'est la 3ème fois que je répète une échographie abdominale !!",1,compose_c9,c9,fr,gabarit
+FR0034,train,"Si possible, j'aimerais plutôt parler à quelqu'un du centre, merci beaucoup.",0,politesse_humain,neg_147,fr,manuel
+FR0035,train,"Alors là, je veux parler à un vrai humain, pas à une machine, c'est inadmissible !",1,compose_c4,c4,fr,gabarit
+FR0036,train,"Bonjour, excusez-moi, une radio de la mandibule, c'est possible de prendre rendez-vous dans les prochains jours?",0,neutre_nouveau_rdv,ph_PH0051,fr,gabarit
+FR0037,train,c'est pas possible ca ne marche pas votre systeme j'en ai marre,1,compose_c3,c3,fr,gabarit
+FR0038,train,"Mon fils a de la fièvre, il peut venir quand même pour son scanner ?",0,neutre_autre_humain,ph_PH0063,fr,gabarit
+FR0039,dev,"D'accord, jeudi à neuf heures ça me convient.",0,neutre,neg_166,fr,manuel
+FR0040,dev,"Bonsoir, je dois faire un écho-doppler obstétrical avant mon prochain contrôle, vous pouvez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0447,fr,gabarit
+FR0041,test,allo j'ai besoin d'une attestation de presence pour mon employeur,0,neutre_autre_humain,ph_PH0407,fr,gabarit
+FR0042,train,"Bonjour, c'est pour une question de remboursement avec mon assurance",0,neutre_autre_humain,ph_PH0143,fr,gabarit
+FR0043,train,"Mchit lel clinique, mouch mochkla, nheb ken rendez-vous.",0,neutre_derja,neg_179,fr-ar,manuel
+FR0044,train,"Je n'ai pas compris la question, pouvez-vous la reformuler ?",0,neutre,neg_171,fr,manuel
+FR0045,dev,Vous me faites perdre mon temps avec vos questions inutiles.,1,impatience,pos_10,fr,manuel
+FR0046,train,Vous ne comprenez rien à ce que je dis.,1,compose_c1,c1,fr,gabarit
+FR0047,train,"Quel examen est le mieux pour mon mal de dos, IRM ou scanner ?",0,neutre_autre_humain,ph_PH0249,fr,gabarit
+FR0048,train,Allô ? je cherche un rendez-vous pour un scanner du massif facial la semaine prochaine,0,neutre_nouveau_rdv,ph_PH0328,fr,gabarit
+FR0049,train,alors là ce n'est pas ce que j'ai demandé passez-moi quelqu'un,1,compose_c8,c8,fr,gabarit
+FR0050,train,"Parfait, merci pour votre aide.",0,remerciement,neg_151,fr,manuel
+FR0051,train,non mais je perds mon temps avec ce robot,1,compose_c7,c7,fr,gabarit
+FR0052,train,"Écoutez, vous ne comprenez rien à ce que je dis ! Passez-moi quelqu'un.",1,compose_c1,c1,fr,gabarit
+FR0053,train,"Pouvez-vous me passer le secrétariat, s'il vous plaît ?",0,politesse_humain,neg_146,fr,manuel
+FR0054,train,franchement ce n'est pas ce que j'ai demandé j'en ai marre,1,compose_c8,c8,fr,gabarit
+FR0055,train,bon c'est la 4ème fois que je répète une échographie abdominale,1,compose_c9,c9,fr,gabarit
+FR0056,train,Est-ce qu'il serait possible de programmer une écho des aires ganglionnaires?,0,neutre_nouveau_rdv,ph_PH0135,fr,gabarit
+FR0057,train,"Je suis coincé dans les embouteillages, j'arrive dans vingt minutes pour mon rdv",0,neutre_rdv_existant,ph_PH0191,fr,gabarit
+FR0058,train,"Bonjour, excusez-moi, je veux porter plainte contre le centre",0,neutre_autre_humain,ph_PH0396,fr,gabarit
+FR0059,train,Mon médecin m'a prescrit une IRM de la colonne,0,neutre_nouveau_rdv,ph_PH0236,fr,gabarit
+FR0060,train,Est-ce que je peux changer mon IRM de mardi pour jeudi matin ?,0,neutre_rdv_existant,ph_PH0268,fr,gabarit
+FR0061,test,bonjour j'appelle pour prendre rdv scanner cérébral sans injection,0,neutre_nouveau_rdv,ph_PH0258,fr,gabarit
+FR0062,dev,"Salut, mon médecin m'a demandé de faire une radiographie du crâne, merci beaucoup.",0,neutre_nouveau_rdv,ph_PH0331,fr,gabarit
+FR0063,test,"Non, ce n'est pas le bon jour, plutôt jeudi.",0,neutre,neg_165,fr,manuel
+FR0064,train,"Salut, mon médecin hésite, vous pensez que j'ai besoin d'un examen ?",0,neutre_autre_humain,ph_PH0206,fr,gabarit
+FR0065,dev,"Je n'en reviens pas, aucune de mes réponses n'est prise en compte.",1,incomprehension,pos_42,fr,manuel
+FR0066,dev,"Ça fait dix minutes que je répète la même chose, c'est une blague ?",1,repetition,pos_4,fr,manuel
+FR0067,train,"Bon, vous répondez complètement à côté, c'est inadmissible !",1,compose_c6,c6,fr,gabarit
+FR0068,train,"Bonjour, excusez-moi, je souhaite réserver une radiographie du genou, côté gauche svp.",0,neutre_nouveau_rdv,ph_PH0004,fr,gabarit
+FR0069,train,Une IRM du pied svp,0,neutre_nouveau_rdv,ph_PH0522,fr,gabarit
+FR0070,test,j'ai noté la mauvaise date pour mon rdv je voudrais vérifier,0,neutre_rdv_existant,ph_PH0194,fr,gabarit
+FR0071,train,"Une irm du cerveau, c'est possible de prendre rendez-vous avant la fin du mois?",0,neutre_nouveau_rdv,ph_PH0274,fr,gabarit
+FR0072,train,"Bonjour monsieur, mon médecin m'a demandé de faire une radio des sinus, merci beaucoup.",0,neutre_nouveau_rdv,ph_PH0062,fr,gabarit
+FR0073,test,bonjour madame rdv pour une échographie des glandes salivaires,0,neutre_nouveau_rdv,ph_PH0032,fr,gabarit
+FR0074,dev,"Bonsoir, une radio du pied droit pour mon fils s'il vous plaît",0,neutre_nouveau_rdv,ph_PH0351,fr,gabarit
+FR0075,test,Marre ! Marre de ce système !,1,systeme_defaillant,pos_29,fr,manuel
+FR0076,train,"Mon médecin m'a fait attendre deux heures hier, je suis épuisé, bref.",0,frustration_hors_systeme,neg_141,fr,manuel
+FR0077,train,"Je voudrais fixer un rendez-vous pour une IRM de l'épaule gauche, le plus tôt possible",0,neutre_nouveau_rdv,ph_PH0454,fr,gabarit
+FR0078,train,Ce n'est pas ce que j'ai demandé ! Passez-moi quelqu'un.,1,compose_c8,c8,fr,gabarit
+FR0079,test,"Allô ? Je veux un rendez-vous... pour une radio... euh... du poignet, le droit",0,neutre_nouveau_rdv,ph_PH0406,fr,gabarit
+FR0080,train,Non mais vous répondez complètement à côté.,1,compose_c6,c6,fr,gabarit
+FR0081,train,"Oui bonjour, je voudrais prendre rendez-vous pour une radiograpphie de la gorge s'il vous plaît.",0,neutre_nouveau_rdv,ph_PH0036,fr,gabarit
+FR0082,test,Je souhaite réserrver un angioscanner pulmonaire svp,0,neutre_nouveau_rdv,ph_PH0340,fr,gabarit
+FR0083,train,"Euh... je ne sais pas trop, attendez, je regarde mon ordonnance.",0,hesitation,neg_158,fr,manuel
+FR0084,train,Arrêtez de m'interrompre !!,1,compose_c10,c10,fr,gabarit
+FR0085,train,"Oh là là, je perds mon temps avec ce robot.",1,compose_c7,c7,fr,gabarit
+FR0086,train,"Salut, je ne retrouve plus l'heure de mon rdv d'après-demain",0,neutre_rdv_existant,ph_PH0295,fr,gabarit
+FR0087,train,"Passez-moi un vrai humain, j'en ai marre de parler à une machine.",1,refus_machine,pos_2,fr,manuel
+FR0088,test,"Je ne sais pas si je dois faire une IRM ou un scanner, c'est à vous de me dire",0,neutre_autre_humain,ph_PH0279,fr,gabarit
+FR0089,dev,Vous êtes situés où ?,0,neutre_info_generale,ph_PH0220,fr,gabarit
+FR0090,train,"Bonjour madame, rdv pour une IRM rectale après 16 heures si possible",0,neutre_nouveau_rdv,ph_PH0180,fr,gabarit
+FR0091,train,Je voudrais confirmer mon rendez-vous du 18 novembre,0,neutre_rdv_existant,ph_PH0363,fr,gabarit
+FR0092,train,"Oh là là, vous ne comprenez rien à ce que je dis !!",1,compose_c1,c1,fr,gabarit
+FR0093,train,Non mais ça ne marche pas votre système !!,1,compose_c3,c3,fr,gabarit
+FR0094,train,"Salut, est-ce qu'il serait possible de programmer une radio du rachis lombaire?",0,neutre_nouveau_rdv,ph_PH0090,fr,gabarit
+FR0095,train,"Bonsoir, est-ce que vous faites des infiltrations ?",0,neutre_autre_humain,ph_PH0078,fr,gabarit
+FR0096,dev,"On m'a facturé deux fois mon examen, qui je dois voir ?",0,neutre_autre_humain,ph_PH0064,fr,gabarit
+FR0097,test,"Bonjour monsieur, mon médecin m'a demandé de faire une radio du cavum.",0,neutre_nouveau_rdv,ph_PH0345,fr,gabarit
+FR0098,test,"Quelle honte ce service, je raccroche.",1,insulte_systeme,pos_21,fr,manuel
+FR0099,test,"Oui, c'est bien ça.",0,neutre,neg_164,fr,manuel
+FR0100,test,"Allô ? j'ai une ordonnance pour un arthroscanner du genou, du côté gauche, est-ce que vous avez de la pace demain?",0,neutre_nouveau_rdv,ph_PH0072,fr,gabarit
+FR0101,train,"Bon, arrêtez de m'interrompre, j'en ai marre.",1,compose_c10,c10,fr,gabarit
+FR0102,test,"Vous répondez n'importe quoi, c'est inadmissible.",1,insulte_systeme,pos_30,fr,manuel
+FR0103,train,"Mon fils pleure depuis ce matin, il a mal, je suis paniqué.",0,detresse_medicale,neg_139,fr,manuel
+FR0104,dev,Mon rendez-vous est bien maintenu pour vendredi ?,0,neutre_rdv_existant,ph_PH0077,fr,gabarit
+FR0105,train,"Bonsoir, je cherche un rendez-vous pour une radio de la cheville gauche mardi ou mercredi.",0,neutre_nouveau_rdv,ph_PH0152,fr,gabarit
+FR0106,train,Est-ce que mon bébé va bien après l'échographie ?,0,neutre_autre_humain,ph_PH0374,fr,gabarit
+FR0107,train,"Allô ? je dois faire une arthro-IRM de l'épaule, côté droit avant mon prochain contrôle, vous pouvez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0486,fr,gabarit
+FR0108,test,Est-ce que ça va être long ? Je n'ai qu'un peu de temps.,0,impatience_legere,neg_161,fr,manuel
+FR0109,train,Non mais je vous ai déjà dit 5 fois que c'est pour une mammographie!,1,compose_c2,c2,fr,gabarit
+FR0110,test,"Bonsoir, je souhaite réserver une IRM du pied des deux côtés, merci beaucoup.",0,neutre_nouveau_rdv,ph_PH0232,fr,gabarit
+FR0111,train,"Bonjour, je voudrais annuler mon rendez-vous de demain",0,neutre_rdv_existant,ph_PH0503,fr,gabarit
+FR0112,dev,"Salut, mon médecin m'a demandé de faire une radiogrphie de la main, des deux côtés.",0,neutre_nouveau_rdv,ph_PH0111,fr,gabarit
+FR0113,train,"Oh là là, ça ne marche pas votre système, j'en ai marre.",1,compose_c3,c3,fr,gabarit
+FR0114,train,"Bon, vous ne comprenez rien à ce que je dis, j'en ai marre.",1,compose_c1,c1,fr,gabarit
+FR0115,train,"Arrêtez de me poser les mêmes questions, j'ai déjà répondu !",1,repetition,pos_6,fr,manuel
+FR0116,train,"C'est pas possible, vous répondez complètement à côté!",1,compose_c6,c6,fr,gabarit
+FR0117,train,alors là je veux parler à un vrai humain pas à une machine,1,compose_c4,c4,fr,gabarit
+FR0118,train,"Écoutez, vous me posez toujours la même question !!",1,compose_c5,c5,fr,gabarit
+FR0119,test,pfff encore une fois n'importe quoi,1,systeme_defaillant,pos_34,fr,manuel
+FR0120,dev,"Une échographie pour mon bébé, pour les hanches, il a deux mois",0,neutre_nouveau_rdv,ph_PH0349,fr,gabarit
+FR0121,train,Est-ce que je dois boire avant l'échographie ?,0,neutre_info_generale,ph_PH0148,fr,gabarit
+FR0122,train,"Mais non ! Pas le genou gauche, le droit ! Combien de fois il faut le dire ?",1,repetition,pos_18,fr,manuel
+FR0123,train,mon mari peut rester avec moi pendant l'examen,0,neutre_info_generale,ph_PH0110,fr,gabarit
+FR0124,test,"Je suis en train de perdre patience là, passez-moi un responsable.",1,demande_agacee,pos_25,fr,manuel
+FR0125,train,"C'est pas possible, je veux parler à un vrai humain, pas à une machine!",1,compose_c4,c4,fr,gabarit
+FR0126,train,bonjour rdv pour une echo des parties molles en fin de mois s'il vous plait,0,neutre_nouveau_rdv,ph_PH0141,fr,gabarit
+FR0127,dev,"C'est pas possible, j'ai déjà donné ma date de naissance!",1,compose_c11,c11,fr,gabarit
+FR0128,test,"Bonjour, excusez-moi, j'ai une ordonnance pour un arthroscanner de l'épaule avec injection droite, est-ce que vous avez de la place dans les prochains jours?",0,neutre_nouveau_rdv,ph_PH0174,fr,gabarit
+FR0129,train,"Pour un scanner de l'épaule, vous avez quoi comme disponibilités la semaine prochaine?",0,neutre_nouveau_rdv,ph_PH0361,fr,gabarit
+FR0130,train,"Bonjour monsieur, rdv pour une hystérosalpingographie de l'utérus la semaine prochaine.",0,neutre_nouveau_rdv,ph_PH0091,fr,gabarit
+FR0131,train,"Franchement, je perds mon temps avec ce robot, c'est inadmissible !",1,compose_c7,c7,fr,gabarit
+FR0132,train,"Écoutez, c'est la 2ème fois que je répète un scanner cérébral ! Passez-moi quelqu'un.",1,compose_c9,c9,fr,gabarit
+FR0133,train,"C'est pas possible, ce n'est pas ce que j'ai demandé, c'est inadmissible !",1,compose_c8,c8,fr,gabarit
+FR0134,train,Oui je confirme le rendez-vous.,0,neutre,neg_168,fr,manuel
+FR0135,train,Allô ? est-ce qu'il serait possible de programmer un angioscanner cérébral?,0,neutre_nouveau_rdv,ph_PH0054,fr,gabarit
+FR0136,train,Le docteur m'a dit de faire un scanner du ventre avec produit,0,neutre_nouveau_rdv,ph_PH0225,fr,gabarit
+FR0137,train,"Bonjour, excusez-moi, pour un écho-doppler des veines des jambes, du côté gauche, vous avez quoi comme disponibilités mardi ou mercredi?",0,neutre_nouveau_rdv,ph_PH0467,fr,gabarit
+FR0138,train,Non mais vous me posez toujours la même question ! Passez-moi quelqu'un.,1,compose_c5,c5,fr,gabarit
+FR0139,train,"Bonjour monsieur, un écho-doppler artériel des membres inférieurs à droite, c'est possible de prendre rendez-vous la semaine prochaine?",0,neutre_nouveau_rdv,ph_PH0137,fr,gabarit
+FR0140,dev,"Bonjour madame, une UIV, c'est possible de prendre rendez-vous demain?",0,neutre_nouveau_rdv,ph_PH0145,fr,gabarit
+FR0141,train,"Bonjour, c'est pour un scanner de la hanche droite, cette semaine si possible merci.",0,neutre_nouveau_rdv,ph_PH0021,fr,gabarit
+FR0142,train,"Oui bonjour, bonojur, je vudrais annuler mon rendez-vous de lundi",0,neutre_rdv_existant,ph_PH0479,fr,gabarit
+FR0143,test,Je suis très stressée à cause de mon rendez-vous de demain.,0,detresse_medicale,neg_138,fr,manuel
+FR0144,train,je veux un panoramique dentaire,0,neutre_nouveau_rdv,ph_PH0525,fr,gabarit
+FR0145,train,"Bonjour, je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",0,neutre_rdv_existant,ph_PH0339,fr,gabarit
+FR0146,test,"C'est à pleurer, une machine qui n'entend rien.",1,incomprehension,pos_15,fr,manuel
+FR0147,dev,oui bonjour je voudrais prendre rendez-vous pour une radio des os propres du nez demain matin merci beaucoup,0,neutre_nouveau_rdv,ph_PH0434,fr,gabarit
+FR0148,train,"Vous répondez complètement à côté, j'en ai marre.",1,compose_c6,c6,fr,gabarit
+FR0149,train,"Bonjour monsieur, je voudrais parler à une personne",0,neutre_autre_humain,ph_PH0278,fr,gabarit
+FR0150,train,"Salut, est-ce qu'il serait possible de programmer une radio de la cheville gauche?",0,neutre_nouveau_rdv,ph_PH0368,fr,gabarit
+FR0151,train,Allô ? je cherche un rendez-vous pour une irm du rachis dorsal en fin de mois svp,0,neutre_nouveau_rdv,ph_PH0045,fr,gabarit
+FR0152,train,"Écoutez, vous ne comprenez rien à ce que je dis!",1,compose_c1,c1,fr,gabarit
+FR0153,dev,Pour une IRM s'il vous plaît,0,neutre_nouveau_rdv,ph_PH0291,fr,gabarit
+FR0154,train,"Bon, c'est clair que ce truc ne sert à rien.",1,systeme_defaillant,pos_43,fr,manuel
+FR0155,train,vous ne comprenez rien a ce que je dis,1,compose_c1,c1,fr,gabarit
+FR0156,test,"J'ai tourné dans tout Tunis pour trouver votre centre, enfin j'y suis presque.",0,frustration_hors_systeme,neg_144,fr,manuel
+FR0157,test,C'est quoi ce système ? Ça ne marche pas !,1,systeme_defaillant,pos_1,fr,manuel
+FR0158,test,"Bonjour madame, vous faittes des PET scan ?",0,neutre_autre_humain,ph_PH0122,fr,gabarit
+FR0159,train,"C'est pas possible, ce n'est pas ce que j'ai demandé, j'en ai marre.",1,compose_c8,c8,fr,gabarit
+FR0160,train,"Oui bonjour, je voudrais prendre rendez-vous pour une radio des jambes entières en décembre merci",0,neutre_nouveau_rdv,ph_PH0171,fr,gabarit
+FR0161,train,"Bonsoir, vous ouvrez à quelle heure le matin ?",0,neutre_info_generale,ph_PH0310,fr,gabarit
+FR0162,train,Ça ne marche pas votre système ! Passez-moi quelqu'un.,1,compose_c3,c3,fr,gabarit
+FR0163,test,Il y a une préparation avant l'examen ?,0,neutre_info_generale,ph_PH0290,fr,gabarit
+FR0164,train,bonsoir vous envoyez un sms de confirmation,0,neutre_info_generale,ph_PH0394,fr,gabarit
+FR0165,train,Est-ce que cet examen est dangereux ?,0,neutre_autre_humain,ph_PH0213,fr,gabarit
+FR0166,train,Je cherche une écho doppler des jambes,0,neutre_nouveau_rdv,ph_PH0378,fr,gabarit
+FR0167,train,"Je veux parler à un vrai humain, pas à une machine !!",1,compose_c4,c4,fr,gabarit
+FR0168,dev,"J'ai une ordonnance pour une irm du plexus brachial, est-ce que vous avez de la place mardi ou mercredi?",0,neutre_nouveau_rdv,ph_PH0484,fr,gabarit
+FR0169,train,Est-ce que l'IRM est vraiment nécessaire dans mon cas ?,0,neutre_autre_humain,ph_PH0343,fr,gabarit
+FR0170,train,Vous faites les prises de sang ?,0,neutre_autre_humain,ph_PH0321,fr,gabarit
+FR0171,train,"T'es nul, robot !",1,insulte_systeme,pos_32,fr,manuel
+FR0172,train,"Soyez sérieux, c'est un centre médical ou un jeu ?",1,sarcasme,pos_45,fr,manuel
+FR0173,train,Je cherche une coronarographie,0,neutre_autre_humain,ph_PH0287,fr,gabarit
+FR0174,test,"Oui bonjour, je voudrais prendre rendez-vous pour un TOGD mardi ou mercredi svp",0,neutre_nouveau_rdv,ph_PH0441,fr,gabarit
+FR0175,train,"Quelle journée, j'ai perdu mon ordonnance en plus.",0,frustration_hors_systeme,neg_140,fr,manuel
+FR0176,train,"Bonjour madame, je dois faire une échographie thoracique avant mon prochain contrôle, vous pouvez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0519,fr,gabarit
+FR0177,train,Je souhaite réserver une radio du rachis complet.,0,neutre_nouveau_rdv,ph_PH0047,fr,gabarit
+FR0178,train,"Bonjour madame, je souhaite réserver une irm de l'hypophyse s'il vous plaît",0,neutre_nouveau_rdv,ph_PH0325,fr,gabarit
+FR0179,train,Vous pouvez épeler le nom de la rue ?,0,neutre,neg_172,fr,manuel
+FR0180,train,"Pardon, je me suis mal exprimé : je voulais dire une IRM du genou.",0,reformulation_calme,neg_153,fr,manuel
+FR0181,train,"Franchement, je vous ai déjà dit 5 fois que c'est pour une échographie abdominale!",1,compose_c2,c2,fr,gabarit
+FR0182,train,"Vous ne m'écoutez pas, c'est incroyable.",1,incomprehension,pos_26,fr,manuel
+FR0183,test,"Bonjour, je dois faire une téléradiographie du crâne de profil avant mon prochain contrôle, vous pouvez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0523,fr,gabarit
+FR0184,train,"Écoutez, ce n'est pas ce que j'ai demandé, c'est inadmissible !",1,compose_c8,c8,fr,gabarit
+FR0185,train,"Bonjour, excusez-moi, je souhaite réserver un TDM du bassin osseux.",0,neutre_nouveau_rdv,ph_PH0360,fr,gabarit
+FR0186,train,"Bonjour, je voudrais prendre rendez-vous pour une IRM du genou droit.",0,neutre_nouveau_rdv,ph_PH0169,fr,gabarit
+FR0187,train,"Dites-moi, est-ce qu'on peut vous parler en dialecte tunisien ?",0,neutre_info_generale,ph_PH0384,fr,gabarit
+FR0188,test,"Encore une erreur, c'est la troisième fois que vous vous trompez d'examen.",1,repetition,pos_13,fr,manuel
+FR0189,train,oh là là ce n'est pas ce que j'ai demandé j'en ai marre,1,compose_c8,c8,fr,gabarit
+FR0190,train,Je dois déplacer mon rendez-vous du 2 décembre à une autre date,0,neutre_rdv_existant,ph_PH0276,fr,gabarit
+FR0191,train,Quel est le nom du radiologue qui travaille le mardi ?,0,neutre_info_generale,ph_PH0513,fr,gabarit
+FR0192,train,"Excusez-moi, quelle est votre politique d'annulation ?",0,neutre_info_generale,ph_PH0358,fr,gabarit
+FR0193,train,Arrêtez de m'interrompre.,1,compose_c10,c10,fr,gabarit
+FR0194,train,"Je voudrais prendre rendez-vous pour un panoramique dentaire dans la semaine, merci beaucoup",0,neutre_nouveau_rdv,ph_PH0017,fr,gabarit
+FR0195,train,je cherche un rendez-vous pour une échographie thyroïdienne le plus tôt possible s'il vous plaît,0,neutre_nouveau_rdv,ph_PH0026,fr,gabarit
+FR0196,train,Vous avez une salle de prière ?,0,neutre_info_generale,ph_PH0146,fr,gabarit
+FR0197,train,rdv pour un tdm abdominal dans la semaine merci,0,neutre_nouveau_rdv,ph_PH0355,fr,gabarit
+FR0198,train,"C'est pas possible, vous répondez complètement à côté, c'est inadmissible !",1,compose_c6,c6,fr,gabarit
+FR0199,test,C'est pas possible d'être aussi mauvais.,1,insulte_systeme,pos_24,fr,manuel
+FR0200,train,Je suis fatiguée de toutes ces démarches administratives avec l'assurance.,0,frustration_hors_systeme,neg_142,fr,manuel
+FR0201,train,"Bon, je perds mon temps avec ce robot, j'en ai marre.",1,compose_c7,c7,fr,gabarit
+FR0202,test,"Non non non, ce n'est pas ça du tout !",1,incomprehension,pos_23,fr,manuel
+FR0203,dev,"Bonsoir, je serai remboursé après l'examen ?",0,neutre_info_generale,ph_PH0071,fr,gabarit
+FR0204,train,"Super, c'est exactement ce qu'il me fallait, merci !",0,remerciement,neg_150,fr,manuel
+FR0205,dev,Allô ?! Vous êtes là ? Ça ne répond plus rien de censé !,1,systeme_defaillant,pos_46,fr,manuel
+FR0206,dev,"Écoutez, j'ai déjà donné ma date de naissance !!",1,compose_c11,c11,fr,gabarit
+FR0207,train,"Bonjour, j'aimerais prendre rendez-vous pour un arthroscanner du genou gauche",0,neutre_nouveau_rdv,ph_PH0460,fr,gabarit
+FR0208,test,Est-ce que je peux venir sans ordonnance ?,0,neutre_info_generale,ph_PH0192,fr,gabarit
+FR0209,train,"Est-ce qu'il serait possible de programmer une écho d'un tendon, côté gauche?",0,neutre_nouveau_rdv,ph_PH0023,fr,gabarit
+FR0210,dev,"Bravo, très efficace votre truc, je n'ai toujours pas de rendez-vous.",1,sarcasme,pos_8,fr,manuel
+FR0211,train,"Vous êtes nul, vous répondez à côté à chaque fois.",1,insulte_systeme,pos_3,fr,manuel
+FR0212,train,"Alors là, arrêtez de m'interrompre.",1,compose_c10,c10,fr,gabarit
+FR0213,train,"Nheb rendez-vous, ya3tik essaha.",0,neutre_derja,neg_177,fr-ar,manuel
+FR0214,train,alors là ça ne marche pas votre système j'en ai marre,1,compose_c3,c3,fr,gabarit
+FR0215,test,"Mais vous êtes sourd ou quoi ? Ah non, vous êtes un robot...",1,sarcasme,pos_40,fr,manuel
+FR0216,test,C'est quoi voter adrese ?,0,neutre_info_generale,ph_PH0270,fr,gabarit
+FR0217,train,"Franchement, vous répondez complètement à côté!",1,compose_c6,c6,fr,gabarit
+FR0218,train,"Salut, je voudrais prendre rendez-vous pour une radiographie de la clavicule à droite demain matin.",0,neutre_nouveau_rdv,ph_PH0315,fr,gabarit
+FR0219,train,mon médecin m'a demandé de faire une mammographie diagnostique,0,neutre_nouveau_rdv,ph_PH0335,fr,gabarit
+FR0220,train,C'est quoi vos horaires ?,0,neutre_info_generale,ph_PH0508,fr,gabarit
+FR0221,train,"Bonsoir, rdv pour une irm des orbites.",0,neutre_nouveau_rdv,ph_PH0246,fr,gabarit
+FR0222,train,"Je veux parler à un vrai humain, pas à une machine ! Passez-moi quelqu'un.",1,compose_c4,c4,fr,gabarit
+FR0223,test,"Pas de souci, je peux attendre.",0,neutre,neg_173,fr,manuel
+FR0224,dev,Rdv pour un scanner des poumons dans la semaine merci.,0,neutre_nouveau_rdv,ph_PH0117,fr,gabarit
+FR0225,train,"Franchement, ça ne marche pas votre système!",1,compose_c3,c3,fr,gabarit
+FR0226,test,"Oui bonjour, je dois faire une radiographie du dos avant mon prochain contrôle, vous pouvez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0200,fr,gabarit
+FR0227,train,"C'est pour une IRM hépatique, cette semaine si possible",0,neutre_nouveau_rdv,ph_PH0491,fr,gabarit
+FR0228,train,"Franchement, ça ne marche pas votre système.",1,compose_c3,c3,fr,gabarit
+FR0229,dev,C'est la dernière fois que j'appelle ce centre.,1,demande_agacee,pos_31,fr,manuel
+FR0230,train,oui bonjour c'est pour une écho de suivi d'ovulation dans les prochains jours si possible merci,0,neutre_nouveau_rdv,ph_PH0383,fr,gabarit
+FR0231,train,Je répète au cas où : mardi à dix heures.,0,reformulation_calme,neg_155,fr,manuel
+FR0232,dev,Alors... attendez... c'est écrit échographie abdominale.,0,hesitation,neg_159,fr,manuel
+FR0233,train,"Bonjour madame, je ne sais pas si je dois faire une IRM ou un scanner, c'est à vous de me dire",0,neutre_autre_humain,ph_PH0140,fr,gabarit
+FR0234,train,"Je veux parler à un vrai humain, pas à une machine, j'en ai marre.",1,compose_c4,c4,fr,gabarit
+FR0235,train,"Alors là, c'est la 3ème fois que je répète une IRM du genou, c'est inadmissible !",1,compose_c9,c9,fr,gabarit
+FR0236,test,"Nheb nahki m3a insen, mouch m3a robot !",1,refus_machine_derja,pos_48,fr-ar,manuel
+FR0237,train,Est-ce qu'il serait possible de programmer une irm de la main gauche?,0,neutre_nouveau_rdv,ph_PH0381,fr,gabarit
+FR0238,test,"Bon, c'est une vraie galère avec votre assistant!",1,compose_c12,c12,fr,gabarit
+FR0239,train,"Une écho des reins, c'est possible de prendre rendez-vous mardi ou mercredi?",0,neutre_nouveau_rdv,ph_PH0424,fr,gabarit
+FR0240,dev,"Ah oui excusez-moi, j'ai dit droit mais c'est le gauche.",0,reformulation_calme,neg_157,fr,manuel
+FR0241,test,"Bonjour monsieur, je dois faire un scanner abdomino-pelvien avant mon prochain contrôle, vous pouvez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0167,fr,gabarit
+FR0242,train,Ce n'est pas ce que j'ai demandé !!,1,compose_c8,c8,fr,gabarit
+FR0243,train,"C'est pas possible, vous me posez toujours la même question, j'en ai marre.",1,compose_c5,c5,fr,gabarit
+FR0244,dev,Je peux avoir les résultats le jour même ?,0,neutre_info_generale,ph_PH0354,fr,gabarit
+FR0245,train,bonjour excusez-moi je voudrais prendre rendez-vous pour une irm mammaire dans la semaine merci,0,neutre_nouveau_rdv,ph_PH0252,fr,gabarit
+FR0246,train,"Bon, ça ne marche pas votre système !!",1,compose_c3,c3,fr,gabarit
+FR0247,train,"Non merci, ce sera tout.",0,neutre,neg_169,fr,manuel
+FR0248,train,"Je préférerais parler à une personne si c'est possible, merci.",0,politesse_humain,neg_145,fr,manuel
+FR0249,train,Mon médecin m'a demandé de faire une échographie des poumons.,0,neutre_nouveau_rdv,ph_PH0159,fr,gabarit
+FR0250,train,"C'est dommage que ce soit un robot mais bon, allons-y.",0,critique_legere,neg_175,fr,manuel
+FR0251,train,alors là je perds mon temps avec ce robot c'est inadmissible,1,compose_c7,c7,fr,gabarit
+FR0252,train,"Bonjour, j'ai besoin d'une IRM de la cheville gauche",0,neutre_nouveau_rdv,ph_PH0085,fr,gabarit
+FR0253,dev,Vous êtes complètement à côté de la plaque.,1,incomprehension,pos_16,fr,manuel
+FR0254,train,"C'est pour une échographie pelvienne, pour la semaine prochaine",0,neutre_nouveau_rdv,ph_PH0088,fr,gabarit
+FR0255,train,"Bonsoir, rdv pour une radio du rachis dorsal pour lundi prochain.",0,neutre_nouveau_rdv,ph_PH0186,fr,gabarit
+FR0256,train,Je perds mon temps avec ce robot ! Passez-moi quelqu'un.,1,compose_c7,c7,fr,gabarit
+FR0257,train,"Bon, vous répondez complètement à côté!",1,compose_c6,c6,fr,gabarit
+FR0258,train,"Désolé, je vais être plus précis : c'est l'épaule gauche.",0,reformulation_calme,neg_156,fr,manuel
+FR0259,dev,"J'allaite, est-ce que c'est possible de faire un scanner avec injection ?",0,neutre_autre_humain,ph_PH0025,fr,gabarit
+FR0260,dev,"Bonjour, je voudrais prendre rendez-vous pour une radio du thorax de face et de profil demain matin merci",0,neutre_nouveau_rdv,ph_PH0187,fr,gabarit
+FR0261,test,"Franchement, c'est une vraie galère avec votre assistant!",1,compose_c12,c12,fr,gabarit
+FR0262,train,"Une ostéodensitométrie du rachis et des hanches, s'il vous plaît",0,neutre_nouveau_rdv,ph_PH0093,fr,gabarit
+FR0263,train,"Écoutez, vous répondez complètement à côté, j'en ai marre.",1,compose_c6,c6,fr,gabarit
+FR0264,train,Vous parlez français ou arabe au secrétariat ?,0,neutre_info_generale,ph_PH0067,fr,gabarit
+FR0265,train,"Bojnour monsieur, pour une radiographie du bras, vous avez quoi comme disponibilités mardi ou mercredi?",0,neutre_nouveau_rdv,ph_PH0444,fr,gabarit
+FR0266,test,"Dites donc, ça va durer longtemps ce cirque ?",1,impatience,pos_41,fr,manuel
+FR0267,train,Stop ! Vous bouclez sur la même question depuis tout à l'heure.,1,repetition,pos_22,fr,manuel
+FR0268,train,ça marche pas ton truc,1,systeme_defaillant,pos_33,fr,manuel
+FR0269,dev,y a-t-il des rendez-vous le week-end,0,neutre_info_generale,ph_PH0386,fr,gabarit
+FR0270,dev,"Franchement, un répondeur ferait mieux.",1,sarcasme,pos_27,fr,manuel
+FR0271,test,"Désolé de vous presser, j'ai une réunion dans dix minutes.",0,impatience_legere,neg_163,fr,manuel
+FR0272,train,"Il y a beaucoup de questions, mais je comprends que ce soit nécessaire.",0,critique_legere,neg_176,fr,manuel
+FR0273,train,"Merci beaucoup, c'est très clair.",0,remerciement,neg_149,fr,manuel
+FR0274,train,Je voudrais un rendez-vous pour une scintigraphie osseuse,0,neutre_autre_humain,ph_PH0504,fr,gabarit
+FR0275,train,Est-ce qu'un conseiller est disponible ? Ce serait plus simple pour moi.,0,politesse_humain,neg_148,fr,manuel
+FR0276,train,"Bonjour, c'est pour un écho-doppler des artères des reins, mardi ou mercredi si possible s'il vous plaît.",0,neutre_nouveau_rdv,ph_PH0151,fr,gabarit
+FR0277,dev,"Ce système est ridicule, il ne comprend même pas le mot IRM.",1,insulte_systeme,pos_11,fr,manuel
+FR0278,train,rdv pour une radio du pied gauche en fin de mois s'il vous plaît,0,neutre_nouveau_rdv,ph_PH0440,fr,gabarit
+FR0279,dev,"Hedha ma yekhdemch, 3awed 9olt-lek 3 marrat !",1,repetition_derja,pos_49,fr-ar,manuel
+FR0280,test,Je cherche un rendez-vous pour un TOGD le 25 novembre.,0,neutre_nouveau_rdv,ph_PH0123,fr,gabarit
+FR0281,test,Vous vous moquez de moi ? Je vous ai donné la date deux fois.,1,repetition,pos_37,fr,manuel
+FR0282,train,Je veux faire une IRM du cœur,0,neutre_nouveau_rdv,ph_PH0341,fr,gabarit
+FR0283,train,"Alors là, ça ne marche pas votre système !!",1,compose_c3,c3,fr,gabarit
+FR0284,train,je dois faire une radiographie du poignet avant mon prochain controle vous pouvez me trouver un creneau,0,neutre_nouveau_rdv,ph_PH0461,fr,gabarit
+FR0285,train,"Un TDM des reins sans injection, c'est possible de prendre rendez-vous la semaine prochaine?",0,neutre_nouveau_rdv,ph_PH0392,fr,gabarit
+FR0286,train,Je suis vraiment inquiet pour les résultats de ma mère.,0,detresse_medicale,neg_137,fr,manuel
+FR0287,train,"C'est un peu compliqué votre système mais bon, j'y arrive.",0,critique_legere,neg_174,fr,manuel
+FR0288,dev,"Oui bonjour, je souhaite réserver une mammo de dépistage svp.",0,neutre_nouveau_rdv,ph_PH0518,fr,gabarit
+FR0289,train,"C'est pas possible, c'est la 3ème fois que je répète une radio du poignet !!",1,compose_c9,c9,fr,gabarit
+FR0290,train,"Oh là là, vous répondez complètement à côté.",1,compose_c6,c6,fr,gabarit
+FR0291,dev,"J'ai très mal depuis hier soir, je ne sais pas quoi faire.",0,detresse_medicale,neg_135,fr,manuel
+FR0292,train,"Non, pas celui-là, plutôt le scanner, merci.",0,reformulation_calme,neg_154,fr,manuel
+FR0293,train,"Rendez-vous pour une radio du genou gauche, de face et de profil",0,neutre_nouveau_rdv,ph_PH0124,fr,gabarit
+FR0294,train,"C'est pas possible, je perds mon temps avec ce robot.",1,compose_c7,c7,fr,gabarit
+FR0295,train,"Bonjour monsieur, est-ce qu'il serait possible de programmre un scanner cérébral?",0,neutre_nouveau_rdv,ph_PH0376,fr,gabarit
+FR0296,dev,"Écoutez, j'ai déjà donné ma date de naissance, j'en ai marre.",1,compose_c11,c11,fr,gabarit
+FR0297,train,oh là là vous répondez complètement à côté,1,compose_c6,c6,fr,gabarit
+FR0298,train,Est-ce qu'il serait possible de programmer une radiographie du genou en charge?,0,neutre_nouveau_rdv,ph_PH0357,fr,gabarit
+FR0299,train,"Ça m'énerve, il me redemande mon nom pour la troisième fois.",1,repetition,pos_44,fr,manuel
+FR0300,train,"Franchement, ce n'est pas ce que j'ai demandé!",1,compose_c8,c8,fr,gabarit
+FR0301,train,bonsoir mon médecin hésite vous pensez que j'ai besoin d'un examen,0,neutre_autre_humain,ph_PH0199,fr,gabarit
+FR0302,dev,"C'est insupportable, personne ne me comprend dans ce centre.",1,incomprehension,pos_9,fr,manuel
+FR0303,test,"Non ! Je veux annuler, pas prendre un nouveau rendez-vous !",1,incomprehension,pos_39,fr,manuel
+FR0304,train,"Ma tefhemnich, 9olt-lek IRM mta3 errokba !",1,incomprehension_derja,pos_47,fr-ar,manuel
+FR0305,train,"Non mais je perds mon temps avec ce robot, c'est inadmissible !",1,compose_c7,c7,fr,gabarit
+FR0306,dev,Franchement c'est n'importe quoi votre robot.,1,insulte_systeme,pos_5,fr,manuel
+FR0307,train,Quels documents je dois apporter pour mon rendez-vous de demain ?,0,neutre_info_generale,ph_PH0147,fr,gabarit
+FR0308,train,"Bonjour madame, c'est pour une échographie du ventre",0,neutre_nouveau_rdv,ph_PH0280,fr,gabarit
+FR0309,dev,Vous êtes ouverts jusqu'à quelle heure le vendredi ?,0,neutre_info_generale,ph_PH0285,fr,gabarit
+FR0310,train,"J'ai pas que ça à faire, passez-moi quelqu'un de compétent.",1,demande_agacee,pos_17,fr,manuel
+FR0311,train,"Alors là, vous me posez toujours la même question, c'est inadmissible !",1,compose_c5,c5,fr,gabarit
+FR0312,test,J'ai besoin d'une facture pour ma mutuelle,0,neutre_autre_humain,ph_PH0261,fr,gabarit
+FR0313,train,"J'ai peur de passer l'IRM, c'est la première fois.",0,detresse_medicale,neg_136,fr,manuel
+FR0314,train,"Alors là, je vous ai déjà dit 4 fois que c'est pour un scanner du thorax !!",1,compose_c2,c2,fr,gabarit
+FR0315,dev,Non mais vous ne comprenez rien du tout !,1,incomprehension,pos_0,fr,manuel
+FR0316,dev,"Ça suffit, transférez-moi à quelqu'un maintenant !",1,demande_agacee,pos_12,fr,manuel
+FR0317,dev,Je veux parler à quelqu'un,0,neutre_autre_humain,ph_PH0365,fr,gabarit
+FR0318,dev,bonjour je voudrais decaler mon rendez-vous de echographie c'est possible,0,neutre_rdv_existant,ph_PH0100,fr,gabarit
+FR0319,train,"Oui bonjour, est-ce qu'il serait possible de programmer une radio du ventre?",0,neutre_nouveau_rdv,ph_PH0235,fr,gabarit
+FR0320,test,c'est pas possible c'est une vraie galère avec votre assistant j'en ai marre,1,compose_c12,c12,fr,gabarit
+FR0321,train,Comment je récupère mon compte rendu ?,0,neutre_info_generale,ph_PH0292,fr,gabarit
+FR0322,train,"Je dois faire un écho-doppler de l'aorte abdominale avant mon prochain contrôle, vous pouez me trouver un créneau?",0,neutre_nouveau_rdv,ph_PH0205,fr,gabarit
+FR0323,test,Je rappelle pour la quatrième fois et ça ne marche toujours pas.,1,repetition,pos_14,fr,manuel
+FR0324,train,"Oui bonjour, est-ce que vous faites des infiltrations ?",0,neutre_autre_humain,ph_PH0060,fr,gabarit
+FR0325,train,"Bonjour madame, je voudrais prendre rendez-vous pour une radiographie de la hanche le 25 novembre",0,neutre_nouveau_rdv,ph_PH0066,fr,gabarit
+FR0326,train,"Ben, c'est pour une IRM de l'abdomen et du pelvis, dans les prochains jours si possible svp",0,neutre_nouveau_rdv,ph_PH0366,fr,gabarit
+FR0327,test,"Salut, mon médecin m'a demandé de faire un cone beam mxillaire.",0,neutre_nouveau_rdv,ph_PH0118,fr,gabarit
+FR0328,dev,"Bonjour madame, je cherche un rendez-vous pour une radiographie du sternum avant la fin du mois, merci beaucoup",0,neutre_nouveau_rdv,ph_PH0158,fr,gabarit
+FR0329,train,"Un scanner de l'épaule droite, c'est possible de prendre rendez-vous mardi ou mercredi?",0,neutre_nouveau_rdv,ph_PH0379,fr,gabarit
+FR0330,train,"Salut, je souhaite réserver un TDM du bassin svp.",0,neutre_nouveau_rdv,ph_PH0414,fr,gabarit
+FR0331,train,"Salut, je voudrais prendre rendez-vous pour un coroscanner demain matin svp.",0,neutre_nouveau_rdv,ph_PH0459,fr,gabarit
+FR0332,train,"Écoutez, je perds mon temps avec ce robot.",1,compose_c7,c7,fr,gabarit
+FR0333,train,"Oh là là, encore ce robot qui ne comprend rien.",1,incomprehension,pos_28,fr,manuel
+FR0334,train,"Franchement, ce n'est pas ce que j'ai demandé, j'en ai marre.",1,compose_c8,c8,fr,gabarit
+FR0335,train,oh là là ce n'est pas ce que j'ai demandé c'est inadmissible,1,compose_c8,c8,fr,gabarit
+FR0336,train,Je vous ai déjà dit 5 fois que c'est pour une IRM du genou!,1,compose_c2,c2,fr,gabarit
+FR0337,train,"Non mais ce n'est pas ce que j'ai demandé, j'en ai marre.",1,compose_c8,c8,fr,gabarit
+FR0338,test,Mais répondez à ma question au lieu de tourner autour !,1,incomprehension,pos_35,fr,manuel
+FR0339,train,"Je suis un peu pressé, on peut avancer ?",0,impatience_legere,neg_162,fr,manuel
+FR0340,dev,Est-ce qu'il serait possible de programmer un scanner des sinus?,0,neutre_nouveau_rdv,ph_PH0496,fr,gabarit
+FR0341,test,"Oui bonjour, une radiographie de la cuisse droite, c'est possible de prendre rendez-vous la semaine prochaine?",0,neutre_nouveau_rdv,ph_PH0482,fr,gabarit
+FR0342,train,"Bonjour, excusez-moi, est-ce qu'il serait possible de programmer une échographie du genou?",0,neutre_nouveau_rdv,ph_PH0413,fr,gabarit
+FR0343,train,"Écoutez, arrêtez de m'interrompre.",1,compose_c10,c10,fr,gabarit
+FR0344,dev,"Bonjour monsieur, je cherche un rendez-vous pour un scanner thoracique haute résolution le plus tôt possible.",0,neutre_nouveau_rdv,ph_PH0107,fr,gabarit
+FR0345,train,bonsoir je voudrais confirmer mon rendez-vous de vendredi,0,neutre_rdv_existant,ph_PH0452,fr,gabarit
+FR0346,train,"Je voudrais prendre rendez-vous pour une IRM de la cheville la semaine prochaine, merci beaucoup",0,neutre_nouveau_rdv,ph_PH0034,fr,gabarit
+FR0347,train,bonjour je dois faire une irm du cou avant mon prochain controle vous pouvez me trouver un creneau,0,neutre_nouveau_rdv,ph_PH0500,fr,gabarit
+FR0348,train,"Mon employeur ne veut pas me laisser partir pour l'examen, c'est compliqué.",0,frustration_hors_systeme,neg_143,fr,manuel
+FR0349,dev,"Bon, j'ai déjà donné ma date de naissance!",1,compose_c11,c11,fr,gabarit
+FR0350,dev,"Je me suis trompé de jour pour mon rendez-vous, c'était mardi pas lundi",0,neutre_rdv_existant,ph_PH0390,fr,gabarit

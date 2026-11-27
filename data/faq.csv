@@ -1,0 +1,24 @@
+id,theme,question,reponse,transfert_si_doute
+FAQ01,horaires,Quels sont vos horaires d'ouverture ?,Le centre est ouvert du lundi au vendredi de 8 h à 17 h et le samedi de 8 h à 12 h.,0
+FAQ02,jours_ouverture,Vous êtes ouverts le samedi ?,Le centre est ouvert le samedi matin. Il est fermé le dimanche et les jours fériés.,0
+FAQ03,adresse,Où se trouve le centre exactement ?,"Le centre se situe avenue de l'Exemple, à Tunis (adresse fictive), près de la station de métro Exemple.",0
+FAQ04,parking,Est-ce qu'il y a un parking ?,Un parking gratuit réservé aux patients est disponible devant le centre.,0
+FAQ05,documents_a_apporter,Quels documents je dois apporter ?,"Merci d'apporter votre ordonnance, votre pièce d'identité, votre carte d'assurance maladie ou bon de prise en charge, et vos anciens examens d'imagerie s'il y en a.",0
+FAQ06,ordonnance,Faut-il une ordonnance pour faire une écho ?,Une ordonnance du médecin est demandée pour la plupart des examens. Le secrétariat peut vous confirmer le cas particulier de votre examen.,0
+FAQ07,prise_en_charge,Est-ce que la CNAM prend en charge l'IRM ?,Le centre est conventionné (information fictive). Le montant pris en charge dépend de votre dossier : le secrétariat vous renseigne au moment du rendez-vous.,0
+FAQ08,tarifs,Quels sont vos tarifs pour une IRM ?,Le tarif dépend de l'examen et de votre prise en charge. Il vous est communiqué par le secrétariat au moment de la prise de rendez-vous.,0
+FAQ09,delai_resultats,Combien de temps pour avoir les résultats ?,Les comptes rendus sont en général disponibles sous 48 à 72 heures ouvrables (délai indicatif fictif). Le centre ne commente pas les résultats par téléphone.,0
+FAQ10,recuperation_resultats,Je peux récupérer mes résultats en ligne ?,Les résultats se récupèrent sur place avec une pièce d'identité ou sur le portail patient du centre (fictif). Une autre personne peut les retirer avec une autorisation écrite.,0
+FAQ11,preparation,Je dois venir à jeun pour mon scanner ?,"La préparation dépend de l'examen : elle est indiquée sur votre convocation. En cas de doute, je peux vous mettre en relation avec le secrétariat.",1
+FAQ12,accompagnant,Est-ce que je peux venir accompagné ?,"Oui, un accompagnant peut patienter en salle d'attente. L'accès à la salle d'examen est décidé par le technicien selon l'examen.",0
+FAQ13,enfants,Vous faites les examens pour les enfants ?,"Oui, le centre reçoit les enfants pour la plupart des examens. Merci de préciser l'âge de l'enfant au secrétariat lors de la prise de rendez-vous.",0
+FAQ14,duree_examen,Quelle est la durée d'une IRM ?,"À titre indicatif : radiographie environ 10 minutes, échographie environ 20 minutes, scanner de 15 à 25 minutes, IRM de 30 à 45 minutes. La durée exacte figure sur la convocation.",0
+FAQ15,retard,Que se passe-t-il si j'arrive en retard ?,"Merci de prévenir le secrétariat. Au-delà de 15 minutes de retard, le rendez-vous peut être reporté selon le planning.",0
+FAQ16,delai_annulation,Combien de temps à l'avance je dois annuler un rendez-vous ?,Merci d'annuler au moins 24 heures à l'avance pour libérer le créneau. Aucun frais n'est demandé (information fictive).,0
+FAQ17,rappel_sms,Est-ce que je recevrai un rappel de mon rendez-vous ?,Un SMS de confirmation est envoyé à la prise de rendez-vous et un rappel la veille.,0
+FAQ18,urgences,Vous faites les urgences ?,"Le centre ne prend pas les urgences et fonctionne sur rendez-vous. En cas d'urgence, contactez le 190 (SAMU) ou rendez-vous aux urgences de l'hôpital le plus proche.",0
+FAQ19,accessibilite,Le centre est accessible aux personnes à mobilité réduite ?,Le centre est de plain-pied et dispose d'un ascenseur ; l'accès en fauteuil roulant est possible.,0
+FAQ20,paiement,Quels sont vos moyens de paiement ?,"Le paiement se fait en espèces, par carte bancaire ou par chèque au secrétariat.",0
+FAQ21,langues,Le personnel parle arabe ?,Le secrétariat vous accueille en français et en arabe. Cet assistant vocal fonctionne en français ; je peux vous transférer à un humain si vous préférez.,0
+FAQ22,vetements_objets,Qu'est-ce que je dois porter pour l'examen ?,Nous vous conseillons des vêtements confortables sans parties métalliques et de laisser bijoux et objets de valeur à la maison. Les consignes précises figurent sur la convocation.,0
+FAQ23,contact,Quel est votre numéro de téléphone ?,Vous pouvez joindre le secrétariat au 71 000 000 (numéro fictif) ou écrire à contact@exemple.tn (adresse fictive).,0
