@@ -17,3 +17,5 @@ scikit-learn
 
 # Tests
 pytest
+
+ollama>=0.3   # WP4 : LLM de secours local

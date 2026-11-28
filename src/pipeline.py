@@ -12,6 +12,8 @@ import json
 import time
 from dataclasses import dataclass, asdict, field
 from pathlib import Path
+from src.bot.bot_niveau1 import BotNiveau1
+from src.bot.llm_fallback import OllamaFallback
 
 from src.audio.quality import assess_quality
 from src.nlu.router import (CLARIFIER, CONTINUER_AGENT, REPONSE_DIRECTE, TRANSFERT_HUMAIN,
@@ -48,13 +50,15 @@ class TurnResult:
     reply_text: str
     quality: dict
     timings: dict = field(default_factory=dict)
+    examen_id: str | None = None        # WP4 : examen identifié
+    bot: dict | None = None             # WP4 : sortie complète du bot niveau 1
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
 class Pipeline:
-    def __init__(self, voice_path: str = DEFAULT_VOICE, stt=None, tts=None, router: Router | None = None):
+    def __init__(self, voice_path: str = DEFAULT_VOICE, stt=None, tts=None, router: Router | None = None, bot=None):
         # stt / tts injectables : permet de tester la logique sans GPU ni voix Piper
         if stt is None:
             from src.audio.stt import Transcriber
@@ -64,6 +68,8 @@ class Pipeline:
             tts = Synthesizer(voice_path)
         self.stt, self.tts = stt, tts
         self.router = router or Router()
+        self.bot = bot              # BotNiveau1 (WP4) ; None = comportement WP3 inchangé
+        self.contexte = None        # état du bot entre deux tours
 
     @staticmethod
     def _reponse(decision: Decision) -> tuple[str, str]:
@@ -96,6 +102,7 @@ class Pipeline:
         # 3) Routage WP3 (règles + RAG FAQ) puis choix de la réponse
         t0 = time.perf_counter()
         decision: Decision | None = None
+        bot_out: dict | None = None
         if quality.status == "unusable" or not text:
             action, reply = "repeter", MSG_REPETER
         else:
@@ -107,6 +114,15 @@ class Pipeline:
                 action, reply = "confirmer", MSG_CONFIRMER.format(text=text)
             else:
                 action, reply = self._reponse(decision)
+                if (self.bot is not None and action == CONTINUER_AGENT
+                        and decision.branche == "nouveau_rdv"):
+                    bot_res = self.bot.identifier(text, self.contexte)
+                    self.contexte = bot_res.contexte() if bot_res.statut == "clarifier" else None
+                    bot_out = bot_res.to_dict()
+                    if bot_res.statut == "clarifier":
+                        action, reply = CLARIFIER, bot_res.question
+                    else:
+                        reply = f"Très bien, {bot_res.libelle}. À quelle date souhaitez-vous le rendez-vous ?"
         t_route = time.perf_counter() - t0
 
         # 4) TTS
@@ -118,7 +134,8 @@ class Pipeline:
         return TurnResult(audio_in, out_path, action,
                           decision.branche if decision else None, decision.motif if decision else None,
                           decision.faq_id if decision else None,
-                          text, conf, reply, quality.to_dict(), timings)
+                          text, conf, reply, quality.to_dict(), timings,
+                          (bot_out or {}).get("examen_id"), bot_out)
 
 
 def log_turn(result: TurnResult) -> None:
@@ -143,7 +160,10 @@ def main() -> None:
     ap.add_argument("--repeat", type=int, default=1, help="nb d'exécutions (la 1re inclut le warm-up)")
     args = ap.parse_args()
 
-    pipe = Pipeline(args.voice)
+    llm = OllamaFallback()          # modèle par défaut : qwen2.5:3b-instruct
+    bot = BotNiveau1(llm=llm)
+    pipe = Pipeline(args.voice, bot=bot)
+
     print(f"[chargement] STT {pipe.stt.load_time_s:.1f}s ({pipe.stt.device}) | TTS {pipe.tts.load_time_s:.1f}s")
 
     for i in range(args.repeat):
