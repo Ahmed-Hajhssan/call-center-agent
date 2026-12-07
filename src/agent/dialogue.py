@@ -17,6 +17,7 @@ from src.agent.extracteur import completer, extraire
 from src.agent.schema import SortieLLM
 from src.bot.bot_niveau1 import BotNiveau1, QUESTION_LATERALITE
 from src.nlu.qualification import RE_DEMANDE_HUMAIN, RE_MEDICAL, normaliser
+from src.nlu.frustration import RE_MOT_DE_COLERE
 
 EXAMEN, COTE, SECURITE, JOUR, CRENEAU, IDENTITE, CONFIRMATION, FIN, TRANSFERT = (
     "examen", "cote", "securite", "jour", "creneau", "identite", "confirmation", "fin", "transfert")
@@ -201,6 +202,31 @@ class AgentVirtuel:
         a = self.bot.gaz.analyser(t) if t else None                      # le gazetteer reconnaît-il un examen ?
         return bool(a and (a.modalites or a.contenu or a.lateralite))
 
+    def _est_une_reponse(self, s: SortieLLM, t: str) -> bool:
+        """La phrase apporte une vraie information à la fiche. Nom/prénom comptent seulement à l'étape identité
+        (l'extracteur à règles en « trouve » dans n'importe quelle phrase)."""
+        if any(getattr(s, k, None) is not None for k in
+               ("examen", "lateralite", "oui_non", "jour", "plage", "heure", "choix", "telephone")):
+            return True
+        if self.fiche.etape == IDENTITE and (s.nom or s.prenom):
+            return True
+        a = self.bot.gaz.analyser(t) if t else None
+        return bool(a and (a.modalites or a.contenu or a.lateralite))
+
+    def _niveau_frustration(self, texte: str, s: SortieLLM | None = None, t: str = "") -> int:
+        """0 calme | 1 signal faible | 2 frustration nette. Accepte un simple callable(texte) -> bool (niveau 0 ou 2).
+
+        Le détecteur a été entraîné sur des phrases de plainte, pas sur des réponses à une question fermée : une réponse
+        courte qui apporte une information (« Non, je n'ai rien de tout ça », « Le genou gauche ») n'est pas jugée,
+        sauf mot de colère. Une longue phrase de plainte, même avec un examen dedans, reste jugée."""
+        d = self.detecteur
+        if d is None:
+            return 0
+        if s is not None and self._est_une_reponse(s, t) and (len(t.split()) <= 8 or self.fiche.attente) \
+                and not RE_MOT_DE_COLERE.search(t):
+            return 0
+        return d.niveau(texte) if hasattr(d, "niveau") else (2 if d(texte) else 0)
+
     def _escalade(self, s: SortieLLM, t: str, texte: str = "") -> str | None:
         f = self.fiche
         # Un label « humain/medical » du LLM seul ne suffit pas (le 3B l'abuse) : on l'accepte seulement
@@ -213,9 +239,11 @@ class AgentVirtuel:
             return "hors_perimetre_medical"
         if s.sentiment == "frustre":
             return "frustration"
-        if self.detecteur is not None and self.detecteur(texte or t):                              #WP5
+        
+        niveau = self._niveau_frustration(texte or t, s, t)                     # WP5 : texte brut, comme à l'entraînement
+        if niveau >= 2:
             return "frustration"
-        if s.sentiment == "mecontent":
+        if s.sentiment == "mecontent" or niveau == 1:                           # signal faible : le 2e transfère
             f.mecontent += 1
             if f.mecontent >= 2:
                 return "frustration"

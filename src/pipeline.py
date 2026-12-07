@@ -63,7 +63,7 @@ class TurnResult:
 
 class Pipeline:
     def __init__(self, voice_path: str = DEFAULT_VOICE, stt=None, tts=None, router: Router | None = None,
-                 bot=None, agent=None):
+                 bot=None, agent=None, detecteur_frustration=None):
         # stt / tts injectables : permet de tester la logique sans GPU ni voix Piper
         if stt is None:
             from src.audio.stt import Transcriber
@@ -76,9 +76,19 @@ class Pipeline:
         self.bot = bot              # BotNiveau1 (WP4) ; None = comportement WP3 inchangé
         self.contexte = None        # état du bot d'un tour à l'autre (question posée au tour précédent)
         self.agent = agent          # AgentVirtuel (WP6) ; prend le relais du bot WP4 sur la branche nouveau_rdv
+        # WP5 : détecteur de frustration. Pendant un rendez-vous, c'est l'agent qui l'utilise (2 niveaux) ;
+        # ici il ne sert qu'HORS dialogue (premier tour, après une réponse FAQ), en niveau « frustration nette » seulement.
+        self.detecteur = detecteur_frustration or getattr(agent, "detecteur", None)
         if self.agent is not None and self.agent.faq is None:
             self.agent.faq = self._faq               # question pratique en cours de dialogue -> RAG FAQ (WP3)
 
+    def _frustre(self, texte: str) -> bool:
+        """Frustration nette (niveau 2) selon le détecteur WP5 ; accepte aussi un simple callable(texte) -> bool."""
+        det = self.detecteur
+        if det is None:
+            return False
+        return det.niveau(texte) >= 2 if hasattr(det, "niveau") else bool(det(texte))
+    
     def _faq(self, texte: str) -> str | None:
         d = self.router.decider(texte)
         return d.reponse if d.action == REPONSE_DIRECTE else None
@@ -125,6 +135,7 @@ class Pipeline:
         decision: Decision | None = None
         bot_out: dict | None = None
         agent_out: dict | None = None
+        motif_force: str | None = None
         if quality.status == "unusable" or not text:
             action, reply = "repeter", MSG_REPETER
         else:
@@ -141,6 +152,9 @@ class Pipeline:
                                 and bool(RE_REPONSE_NEGATIVE.match(text.strip().lower())) and "?" not in text)
             if decision.motif == "audio_inexploitable" and not mot_court:
                 action, reply = "repeter", MSG_REPETER
+            elif (not agent_en_cours and decision.action != TRANSFERT_HUMAIN and conf >= STT_CONF_MOYEN
+                  and self._frustre(text)):
+                action, reply, motif_force = TRANSFERT_HUMAIN, MSG_TRANSFERT, "frustration"   # WP5 hors dialogue
             elif ((quality.status == "degraded" or decision.a_confirmer or (mot_court and conf < STT_CONF_MOYEN))
                   and decision.motif not in MOTIFS_PRIORITAIRES
                   and (not agent_en_cours or self.agent.fiche.attente in ATTENTES_SENSIBLES)):
@@ -178,7 +192,7 @@ class Pipeline:
         timings = {"quality_s": round(t_quality, 3), "stt_s": round(t_stt, 3),
                    "route_s": round(t_route, 3), "tts_s": round(t_tts, 3), "total_s": round(total, 3)}
         return TurnResult(audio_in, out_path, action,
-                          decision.branche if decision else None, decision.motif if decision else None,
+                          decision.branche if decision else None, motif_force or (decision.motif if decision else None),
                           decision.faq_id if decision else None,
                           text, conf, reply, quality.to_dict(), timings,
                           (bot_out or {}).get("examen_id") or ((agent_out or {}).get("fiche") or {}).get("examen_id"),
@@ -206,6 +220,7 @@ def main() -> None:
     ap.add_argument("--voice", default=DEFAULT_VOICE)
     ap.add_argument("--repeat", type=int, default=1, help="nb d'exécutions (la 1re inclut le warm-up)")
     ap.add_argument("--agent", action="store_true", help="WP6 : agent virtuel complet à la place du bot WP4 seul")
+    ap.add_argument("--frustration", action="store_true", help="WP5 : détecteur de frustration (models/frustration.pt)")
     args = ap.parse_args()
 
     from src.bot.bot_niveau1 import BotNiveau1
@@ -218,7 +233,11 @@ def main() -> None:
         err = llm.chauffer()
         print("[agent] LLM prêt" if not err else f"[agent] LLM indisponible ({err}) : règles seules")
         Path("logs").mkdir(exist_ok=True)
-        agent = AgentVirtuel(llm, Agenda("logs/agenda.db"), bot=BotNiveau1())
+        detecteur = None
+        if args.frustration:
+            from src.nlu.frustration import DetecteurFrustration
+            detecteur = DetecteurFrustration.charger(seuil_transfert=0.60, seuil_alerte=0.28)   # seuils choisis sur dev
+        agent = AgentVirtuel(llm, Agenda("logs/agenda.db"), bot=BotNiveau1(), detecteur_frustration=detecteur)
     else:                                           # WP4 seul, comme avant : bot + LLM de secours local
         from src.bot.llm_fallback import OllamaFallback
         llm = OllamaFallback()                      # modèle par défaut : qwen2.5:3b-instruct

@@ -645,3 +645,107 @@ def test_pipeline_annulation_par_humain_audio(tmp_path):
         stt.texte = phrase
         res.append(pipe.run_turn(wav, str(tmp_path / "o.wav")))
     assert res[-1].action == "transfert_humain" and len(ag.agenda.liste_rdv()) == 1
+
+# --- WP5 : deux niveaux (signal faible compté, frustration nette immédiate) et veto des demandes de répétition ---
+def _detecteur_deux_niveaux():
+    import numpy as np
+    from src.nlu.frustration import DetecteurFrustration
+
+    class Enc:                                                     # « machine » -> 1.0 (fort) ; « lent » -> 0.5 (faible)
+        def encode(self, textes, **kw):
+            return np.array([[1.0 if "machine" in t.lower() else 0.5 if "lent" in t.lower() else 0.0, 0.0]
+                             for t in textes], dtype=np.float32)
+
+    etat = {"net.0.weight": [[4.0, 0.0]], "net.0.bias": [0.0], "net.3.weight": [[1.0]], "net.3.bias": [-2.0]}
+    return DetecteurFrustration(Enc(), [etat], seuil=0.3, seuil_transfert=0.8, seuil_alerte=0.3)
+
+
+def test_detecteur_niveaux():
+    det = _detecteur_deux_niveaux()
+    assert det.niveau("quelle machine") == 2 and det.niveau("c'est lent") == 1 and det.niveau("bonjour") == 0
+
+
+def test_signal_faible_transfere_au_deuxieme_seulement():
+    ag = nouvel_agent(detecteur_frustration=_detecteur_deux_niveaux())
+    r = ag.tour("Bonjour, je voudrais une IRM du genou, c'est un peu lent")
+    assert r.action == "continuer"
+    r = ag.tour("C'est vraiment lent")
+    assert r.action == "transfert_humain" and r.motif == "frustration"
+
+
+def test_frustration_nette_transfere_tout_de_suite():
+    ag = nouvel_agent(detecteur_frustration=_detecteur_deux_niveaux())
+    assert ag.tour("Cette machine ne comprend rien").motif == "frustration"
+
+
+def test_demande_polie_de_repetition_n_est_pas_une_frustration():
+    import numpy as np
+    from src.nlu.frustration import DetecteurFrustration
+
+    class Enc:                                                     # le modèle se trompe : tout lui semble frustré
+        def encode(self, textes, **kw):
+            return np.ones((len(textes), 2), dtype=np.float32)
+
+    etat = {"net.0.weight": [[4.0, 0.0]], "net.0.bias": [0.0], "net.3.weight": [[1.0]], "net.3.bias": [-2.0]}
+    det = DetecteurFrustration(Enc(), [etat], seuil=0.3)
+    assert det("Vous ne comprenez rien, c'est nul")                                             # sans veto : déclenché
+    assert not det("Pouvez-vous répéter, je n'ai pas bien entendu ?")                           # veto
+    assert not det("Je n'ai pas compris la question, pouvez-vous la reformuler ?")
+    assert det("Je n'ai pas compris, vous êtes nul !")  
+    
+# --- WP5 dans le pipeline : frustration nette hors dialogue -> transfert ; un appel calme n'est pas touché ---
+def test_pipeline_frustration_hors_dialogue_transfere(tmp_path):
+    from src.pipeline import Pipeline
+    stt = _STT()
+    pipe = Pipeline(stt=stt, tts=_TTS(), agent=nouvel_agent(), detecteur_frustration=_detecteur_deux_niveaux())
+    stt.texte = "Cette machine ne comprend rien à ce que je dis"
+    r = pipe.run_turn(_audio(tmp_path), str(tmp_path / "o.wav"))
+    assert r.action == "transfert_humain" and r.motif == "frustration"
+
+
+def test_pipeline_avec_detecteur_ne_touche_pas_un_appel_calme(tmp_path):
+    from src.pipeline import Pipeline
+    stt = _STT()
+    pipe = Pipeline(stt=stt, tts=_TTS(), agent=nouvel_agent(), detecteur_frustration=_detecteur_deux_niveaux())
+    wav, res = _audio(tmp_path), []
+    for phrase in NORMAL:
+        stt.texte = phrase
+        res.append(pipe.run_turn(wav, str(tmp_path / "o.wav")))
+    assert res[-1].action == "rdv_confirme"                                        # mot de colère : pas de veto
+
+# --- WP5 : le détecteur ne doit pas casser un appel normal (défaut constaté : « Non, je n'ai rien de tout ça » transféré) ---
+def _detecteur_toujours_frustre():
+    import numpy as np
+    from src.nlu.frustration import DetecteurFrustration
+
+    class Enc:                                                     # pire cas : tout est jugé frustré
+        def encode(self, textes, **kw):
+            return np.ones((len(textes), 2), dtype=np.float32)
+
+    etat = {"net.0.weight": [[4.0, 0.0]], "net.0.bias": [0.0], "net.3.weight": [[1.0]], "net.3.bias": [-2.0]}
+    return DetecteurFrustration(Enc(), [etat], seuil=0.3, seuil_transfert=0.6, seuil_alerte=0.3)
+
+
+def test_reponses_courtes_aux_questions_ne_sont_pas_jugees_frustrees():
+    ag = nouvel_agent(detecteur_frustration=_detecteur_toujours_frustre())
+    rep = dialogue(ag, NORMAL)
+    assert rep[-1].action == "fin" and all(r.action != "transfert_humain" for r in rep)
+
+
+def test_je_n_ai_rien_de_tout_ca_n_est_pas_de_la_colere():
+    ag = nouvel_agent(detecteur_frustration=_detecteur_toujours_frustre())
+    dialogue(ag, NORMAL[:2])
+    r = ag.tour("Non, je n'ai rien de tout ça.")
+    assert r.action == "continuer" and r.etape == "jour"
+
+
+def test_longue_plainte_avec_un_examen_reste_jugee():
+    ag = nouvel_agent(detecteur_frustration=_detecteur_toujours_frustre())
+    r = ag.tour("Je vous ai déjà dit plusieurs fois que c'est pour une IRM du genou et vous me reposez toujours la même chose")
+    assert r.action == "transfert_humain" and r.motif == "frustration"
+
+
+def test_mot_de_colere_dans_une_reponse_courte_transfere():
+    ag = nouvel_agent(detecteur_frustration=_detecteur_toujours_frustre())
+    dialogue(ag, NORMAL[:2])
+    assert ag.tour("Non, vous ne comprenez rien !").motif == "frustration"

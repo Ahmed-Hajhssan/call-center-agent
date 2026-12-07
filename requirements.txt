@@ -20,5 +20,10 @@ pytest
 
 ollama>=0.3   # WP4 : LLM de secours local
 
+
 # Démo (WP7)
 gradio>=5,<6
+
+torch>=2.2
+sentence-transformers>=3.0
+

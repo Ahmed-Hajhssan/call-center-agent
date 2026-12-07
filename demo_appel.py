@@ -93,6 +93,15 @@ SCENARIOS = {
         ],
         "attendu": "rdv_confirme",
     },
+    # patient frustré : le détecteur (WP5) fait transférer à un conseiller
+    "frustration": {
+        "tours": [
+            "Bonjour, je voudrais prendre rendez-vous pour une IRM du genou.",
+            "Le genou gauche.",
+            "Vous ne comprenez rien à ce que je dis, je perds mon temps avec ce robot.",
+        ],
+        "attendu": "transfert_humain",
+    },
     # sécurité : un stimulateur cardiaque exclut l'IRM -> conseiller humain
     "securite": {
         "tours": [
@@ -222,6 +231,7 @@ def main() -> None:
     ap.add_argument("--sortie", default="outputs/appel", help="dossier des audios générés")
     ap.add_argument("--voice", default=None, help="voix Piper (par défaut celle du pipeline)")
     ap.add_argument("--sans-chauffe", action="store_true", help="ne pas préchauffer STT/TTS (mesure à froid)")
+    ap.add_argument("--sans-frustration", action="store_true", help="n'utilise pas le détecteur de frustration (WP5)")
     args = ap.parse_args()
 
     from src.agent.agenda import Agenda
@@ -239,7 +249,12 @@ def main() -> None:
         db.unlink()                                  # agenda vide à chaque essai : le scénario est reproductible
     agenda = Agenda(str(db))
     bot = BotNiveau1()
-    pipe = Pipeline(args.voice or DEFAULT_VOICE, agent=AgentVirtuel(llm, agenda, bot=bot))
+    detecteur = None
+    if not args.sans_frustration and Path("models/frustration.pt").exists():
+        from src.nlu.frustration import DetecteurFrustration
+        detecteur = DetecteurFrustration.charger(seuil_transfert=0.60, seuil_alerte=0.28)   # seuils choisis sur dev
+    print("[agent] détecteur de frustration " + ("actif" if detecteur else "absent"))
+    pipe = Pipeline(args.voice or DEFAULT_VOICE, agent=AgentVirtuel(llm, agenda, bot=bot, detecteur_frustration=detecteur))
     print(f"[chargement] STT {pipe.stt.load_time_s:.1f}s ({pipe.stt.device}) | TTS {pipe.tts.load_time_s:.1f}s")
 
     sortie = Path(args.sortie) / (args.scenario if not args.dossier else "perso")      # un dossier par scénario
