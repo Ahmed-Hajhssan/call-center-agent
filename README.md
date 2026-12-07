@@ -8,12 +8,13 @@ dans un centre d'imagerie médicale. **Toutes les données sont simulées** (auc
 | Étape | Contenu | État |
 |---|---|---|
 | Environnement | Python + `.venv`, GPU local (CUDA 12), dépôt Git | fait |
-| Pipeline minimal | audio → qualité (SNR) → STT → réponse fixe → TTS, latence mesurée | fait |
+| **WP1** | Données simulées : catalogue de 175 examens, 526 phrases de patients annotées, 60 audios synthétiques | **fait** |
+| **WP2** | Parole : STT Whisper avec score de confiance et WER, qualité audio (SNR), TTS Piper, latence mesurée | **fait** |
 | **WP3** | Qualification 4 branches, filtrage par règles, RAG sur la FAQ, transfert humain | **fait** |
 | **WP4** | Bot niveau 1 : identification de l'examen (gazetteer + recherche floue, LLM local de secours, faisabilité) | **fait** |
-| WP5 | Détecteur de frustration | à faire |
+| **WP5** | Détecteur de frustration : embeddings MiniLM figés + MLP, deux seuils, intégré à l'agent et au pipeline | **fait** |
 | **WP6** | Agent virtuel niveau 2 : prise de rendez-vous (1 appel LLM par tour), agenda SQLite, annulation préparée par le bot et validée par un humain | **fait** |
-| WP7 | Escalade, journaux anonymisés, démo Gradio | à faire |
+| WP7 | Escalade, journaux anonymisés, démo Gradio | **fait** |
 
 ## Principe
 
@@ -36,6 +37,104 @@ Règles de sécurité :
 - Une réponse de sécurité positive (pacemaker, implant, grossesse possible…) → transfert humain, sans proposer de créneau.
 - **L'annulation d'un rendez-vous est décidée par un humain** : le bot identifie le patient et le rendez-vous,
   mais n'écrit jamais dans l'agenda pour supprimer.
+
+## Données simulées (WP1)
+
+Toutes les données sont fictives (aucune donnée réelle de patient).
+
+| Jeu de données | Fichier | Volume |
+|---|---|---|
+| Catalogue d'examens | `data/catalogue.csv` | **175 examens** (radiographie, scanner, IRM, échographie, mammographie, ostéodensitométrie) |
+| Confusions fréquentes | `data/confusions.csv` | **386 paires** d'examens faciles à confondre |
+| Phrases de patients annotées | `data/phrases_patient.csv` | **526 phrases** : 341 train, 80 dev, 105 test |
+| FAQ | `data/faq*.csv` | questions, réponses, synonymes, questions sans réponse |
+| Phrases de frustration | `data/frustration.csv` | voir WP5 |
+| Audios de test | `data/audios/` + `data/audios.csv` | **60 audios** (voix Piper synthétique), 26 phrases |
+
+Les phrases couvrent les 4 branches : 325 nouveau rendez-vous, 79 transfert humain, 72 information générale, 50 rendez-vous existant.
+
+**Audios de test :** chaque phrase est lue, puis dégradée par un bruit contrôlé pour tester la qualité audio (3 à 7 s, 5 min au total).
+
+| Variante | Audios | Qualité attendue | Décision attendue |
+|---|---|---|---|
+| propre (16 kHz) | 26 | bonne | transcrire |
+| téléphone (8 kHz) | 12 | bonne | transcrire |
+| bruit rose, SNR 15 dB | 12 | bonne | transcrire |
+| brouhaha, SNR 5 dB | 6 | moyenne | transcrire puis confirmer |
+| brouhaha, SNR 0 dB | 4 | mauvaise | redemander puis transférer |
+
+Le fichier `audios.csv` donne pour chaque audio le texte de référence (pour calculer le WER), la branche, l'examen attendu,la variante, le SNR cible et la décision attendue.
+
+## Parole : STT et TTS (WP2)
+
+```
+audio patient → qualité (SNR) → STT Whisper (+ score de confiance) → … → TTS Piper → audio
+```
+### Qualité audio (`src/audio/quality.py`)
+
+Le SNR (rapport voix/bruit) est estimé sans référence propre : les trames les plus calmes donnent le bruit, les plus fortes la parole.
+
+| SNR estimé | Statut | Décision |
+|---|---|---|
+| ≥ 15 dB | ok | transcrire |
+| 5 à 15 dB (ou saturation > 1 %) | dégradé | transcrire puis confirmer (« Avez-vous dit… ? ») |
+| < 5 dB, audio trop court ou silencieux | inexploitable | redemander, puis transférer |
+
+### STT (`src/audio/stt.py`)
+
+Whisper `large-v3-turbo` via `faster-whisper`, quantifié `int8_float16`. Le **score de confiance** (0 à 1) est la probabilité moyenne des segments, pondérée par la durée et réduite par la probabilité de non-parole. Seuils : < 0,40 inexploitable, 0,40 à 0,65 à confirmer, ≥ 0,65 bon.
+
+**Choix du modèle** (notebook `stt-call-center.ipynb`, WER, `beam_size=5`, 10 audios par moteur) :
+
+| Moteur | WER global | propre | téléphone | bruit 15 dB | brouhaha 5 dB | brouhaha 0 dB | Latence moyenne |
+|---|---|---|---|---|---|---|---|
+| whisper-small | 0,485 | 0,00 | 0,03 | 0,00 | 0,47 | 1,72 | 0,2 à 0,9 s |
+| whisper-medium | 0,418 | 0,00 | 0,36 | 0,09 | 0,47 | 1,00 | 0,4 à 0,6 s |
+| **whisper-large-v3-turbo** | **0,216** | 0,00 | 0,07 | 0,09 | **0,27** | **0,59** | 0,4 s |
+
+`large-v3-turbo` est retenu : c'est le plus robuste au bruit (WER 0,27 à 5 dB), il garde la meilleure lecture des termes médicaux et sa latence reste sous 0,5 s sur GPU.
+
+### TTS (`src/audio/tts.py`)
+
+Trois moteurs comparés sur 10 phrases de l'agent (notebook `tts-call-center.ipynb`). la voix générée est retranscrite par Whisper, puis comparée au texte d'origine (WER).
+
+| Moteur | Type | Latence | RTF | WER aller-retour | MOS (≥ 5 auditeurs) |
+|---|---|---|---|---|---|
+| **Piper `fr_FR-siwis-medium`** | local, hors ligne, CPU | 0,25 s | 0,062 | 0,058 | à compléter |
+| Coqui TTS (`css10/vits`) | local, réseau de neurones | 0,11 s | 0,023 | 0,102 | à compléter |
+| gTTS | service Google, Internet requis | 0,37 s | 0,076 | 0,028 | à compléter |
+
+`Piper` est retenu : il tourne **hors ligne et sur CPU**, avec une intelligibilité correcte (WER 0,058). Le RTF (temps de synthèse divisé par la durée de l'audio) reste très inférieur à 1.
+
+### Latence mesurée
+
+Sur un enregistrement propre de 6,2 s : qualité 0,67 s, STT 2,09 s, TTS 0,39 s, total 3,15 s (premier tour, avec les chargements).
+À chaud, un appel complet reste autour de 2 s par tour. Cible : < 5 s.
+
+## Qualification et FAQ (WP3)
+
+Sans LLM : des règles et une recherche de texte, pour décider vite (quelques millisecondes) et de façon prévisible.
+
+```
+texte → normalisation → garde-fous (urgence, langue, humain, médical, administratif, hors périmètre, examen hors catalogue)
+      → 4 branches : nouveau_rdv | rdv_existant | info_generale | autre_humain
+      → info_generale : recherche dans la FAQ (TF-IDF) → réponse lue, ou transfert humain
+      → doute : une seule question fermée, puis transfert
+```
+
+| Fichier | Méthode | Rôle |
+|---|---|---|
+| `src/nlu/qualification.py` | Expressions régulières, ordre de priorité de sécurité | Classe la phrase dans une des 4 branches |
+| `src/nlu/faq_rag.py` | TF-IDF sur n-grammes de 3 à 5 lettres, similarité cosinus | Retrouve la réponse dans `data/faq.csv`, sans rien générer |
+| `src/nlu/router.py` | Assemble les deux | Décide : réponse directe, agent, clarification ou transfert humain |
+
+**Seuils** (choisis sur train et dev, le test n'est pas utilisé pour les régler)
+
+| Seuil | Valeur | Effet |
+|---|---|---|
+| Confiance STT basse | 0,40 | Audio inexploitable : on fait répéter |
+| Confiance STT moyenne | 0,65 | On demande confirmation |
+| Score FAQ minimal | 0,20 | En dessous : pas de réponse, transfert |
 
 ## Bot niveau 1 (WP4)
 
@@ -87,6 +186,41 @@ Cible du cahier des charges : top-1 ≥ 85 %.
 Le LLM n'est sollicité que sur 2 à 3 % des phrases (~0,6 s et ~330 jetons par appel) pour un gain modeste
 (+0,8 point) et un mauvais accept de plus par graine : c'est un filet de sécurité, pas le moteur.
 Latence audio → audio mesurée avec le bot : ~2 s à chaud (le 1er tour paie les chargements).
+
+## Détecteur de frustration (WP5)
+
+Objectif : repérer un patient qui s'énerve contre le système et le passer à un conseiller. 
+
+```
+phrase → embedding MiniLM (384 nombres) → MLP × 5 graines → score moyen → veto (demande de répétition)
+       → score ≥ 0,60 : transfert immédiat | score ≥ 0,28 : signal faible (le 2e déclenche le transfert)
+```
+
+### Données (`data/frustration.csv`)
+
+| Élément | Valeur |
+|---|---|
+| Phrases | **397** : 263 train, 67 dev, 67 test |
+| Frustrées (label 1) | 88 train, 19 dev, **19 test** |
+| Phrases difficiles | calmes mais piégeuses : « je répète pour être sûr », « c'est la première fois que j'appelle », « je prefère parler à une personne », colère hors système (« mon employeur m'a refusé un congé ») |
+
+### Modèle (notebook `frustration-call-center.ipynb`)
+
+| Élément | Choix |
+|---|---|
+| Encodeur | `paraphrase-multilingual-MiniLM-L12-v2`, **figé** (pas de fine-tuning) |
+| Classifieur | MLP : 384 → 64 → ReLU → Dropout 0,3 → 1 (PyTorch) |
+| Entraînement | AdamW (lr 1e-3, weight decay 1e-3), perte pondérée contre le déséquilibre, 200 époques |
+| Sélection | époque choisie sur dev (perte minimale), seuil choisi sur dev (meilleur F1) |
+
+### Décision : deux niveaux et un veto
+
+| Niveau | Condition | Action |
+|---|---|---|
+| 2 | score ≥ **0,60** (premier seuil sans faux positif sur dev) | transfert humain immédiat |
+| 1 | score ≥ **0,28** (meilleur F1 sur dev) | signal faible compté ; le 2e transfère |
+| veto | « pouvez-vous répéter ? », « je n'ai pas compris » sans mot de colère | score ramené à 0 |
+| garde | réponse courte qui donne une information (« le genou gauche ») sans mot de colère | non jugée |
 
 ## Agent virtuel niveau 2 (WP6)
 
@@ -155,6 +289,36 @@ Cible du cahier des charges : < 5 s par tour (tenue sur tous les tours mesurés 
   corrigé dans `pipeline.py`, avec des tests de non-régression ; « Oui, j'ai un pacemaker » et les vraies
   questions médicales sont toujours transférées. Défaut trouvé en testant un autre examen que celui des scénarios d'origine.
 
+## Journaux anonymisés (WP7)
+
+Chaque tour d'appel est enregistré dans `logs/journal_anonymise.csv` (une ligne par tour) pour évaluer l'agent
+sans conserver de donnée personnelle. Aucune donnée réelle : tous les appels sont simulés.
+
+### Ce qui est enregistré
+- **Dialogue** : action, étape, motif, issue de l'appel, source de la réponse, texte du patient et réponse de l'agent (masqués).
+- **Qualité** : confiance STT, qualité audio, SNR, sentiment LLM, score et niveau de frustration (WP5), appels LLM.
+- **Latence** : qualité, STT, routage, TTS, total, indicateur `sous_5s` (cible < 5 s).
+
+### Ce qui n'est jamais enregistré
+L'audio, le nom, le prénom et le numéro de téléphone.
+
+### Anonymisation (`src/service/anonymisation.py`)
+| Donnée | Remplacée par | Exemple |
+|---|---|---|
+| Téléphone en chiffres ou dicté en mots | `<TEL>` | « 55 14 36 27 » |
+| Nom / prénom (connus de la fiche, ou après « je m'appelle », « au nom de ») | `<NOM>` | « Balti Amal » |
+| Date de naissance | `<DATE>` | « 12/03/1990 » |
+| Identifiant de type dossier | `<ID>` | « H102197 » |
+| E-mail | `<EMAIL>` | |
+
+### Fichiers
+| Fichier | Rôle |
+|---|---|
+| `src/service/anonymisation.py` | règles de masquage |
+| `src/service/journal.py` | écriture du CSV, thread-safe, tolère un fichier ouvert dans Excel |
+| `eval/eval_journal.py` | statistiques (escalade, clarification, latence, frustration) et vérification |
+
+
 ## Structure du projet
 
 ```
@@ -208,8 +372,6 @@ Sur une carte de 4 Go, Whisper et le LLM se partagent la VRAM : le premier appel
 ## Utilisation
 
 ```bash
-python -m src.pipeline --audio data/audios/appel_01.wav            # un tour audio -> audio
-python -m src.pipeline --audio data/audios/appel_01.wav --repeat 5 # latence à chaud
 python -m src.pipeline --audio data/audios/appel_01.wav --agent    # avec l'agent virtuel (WP6)
 python -m src.audio.quality data/audios/appel_01.wav               # SNR seul
 python -m src.nlu.faq_rag                                          # démo du RAG
@@ -217,23 +379,24 @@ python -m src.nlu.router                                           # démo du ro
 python -m src.bot.bot_niveau1                                      # démo du bot (texte)
 python -m src.agent.chat                                           # dialogue de rendez-vous au clavier (WP6)
 python demo_appel.py                                               # appel complet audio -> audio (scénario par défaut)
-python demo_appel.py --scenario annulation                         # rendez-vous existant : identifié, puis transfert
-python demo_appel.py --scenario securite                           # pacemaker -> transfert humain
-python demo_appel.py --dossier mes_audios                          # tes propres enregistrements tour_01.wav, tour_02.wav…
 ```
 
 La réponse vocale est écrite dans `outputs/reponse.wav` (pipeline) ou `outputs/appel/<scénario>/` (démo d'appel).
-Cible : **< 5 s par tour**.
-Mesure sur un enregistrement propre de 6,2 s : qualité 0,67 s, STT 2,09 s, routage 0,00 s, TTS 0,39 s,
-**total 3,15 s**.
+
+
+## Évaluation WP2
+
+```bash
+python -m src.pipeline --audio data/audios/AU001_PH0196_propre.wav           # un tour audio -> audio avec les temps
+python -m src.pipeline --audio data/audios/AU001_PH0196_propre.wav --repeat 5  # latence à chaud
+```
+Les comparaisons des moteurs sont dans les notebooks `stt-call-center.ipynb` (WER des modèles Whisper) et `tts-call-center.ipynb` (latence, RTF, WER aller-retour des voix).
 
 ## Évaluation WP3
 
 ```bash
-python -m pytest -q tests                                        # tests, sans GPU ni Ollama
 python eval/eval_faq.py                                          # RAG : bonne entrée FAQ par split
 python eval/eval_route.py                                        # routage final et escalades manquées
-python eval/eval_route.py --fichier eval/phrases_test.csv --details   # décision phrase par phrase
 ```
 
 ## Évaluation WP4
@@ -250,6 +413,17 @@ python eval/eval_bot.py --split all --bruit 0.30 --graine 0 --llm ollama   # + L
   (même graine = mêmes phrases abîmées, ce qui rend les comparaisons valides).
 - Supprimer `logs/llm_cache.json` entre deux comparaisons de modèles, sinon les latences mesurées sont celles du cache.
 - Ne lancer `--split test` qu'une fois, avec les seuils figés.
+
+## Évaluation WP5
+
+```bash
+python -m src.nlu.frustration --evaluer                                    # F1, précision, rappel par split et par seuil
+python -m src.nlu.frustration --evaluer --details                          # liste des erreurs
+python -m src.nlu.frustration "Vous ne comprenez rien à ce que je dis !"   # score et niveau d'une phrase
+python demo_appel.py --scenario frustration                                # patient énervé -> transfert humain
+```
+
+L'entraînement du classifieur est dans le notebook `frustration-call-center.ipynb`.
 
 ## Évaluation WP6
 
@@ -271,44 +445,10 @@ python diagnostic_ollama.py                                      # vérifie qu'O
 `demo_appel.py` écrit un dossier par scénario (`outputs/appel/<scénario>/`) et affiche, pour chaque tour, ce que le patient a dit,
 ce que le STT a compris (WER, confiance), la réponse, l'étape, le nombre d'appels LLM et les temps.
 
-## WP7 — Journaux anonymisés
+## Évaluation WP7
 
-Chaque tour d'appel est enregistré dans `logs/journal_anonymise.csv` (une ligne par tour) pour évaluer l'agent
-sans conserver de donnée personnelle. Aucune donnée réelle : tous les appels sont simulés.
-
-### Ce qui est enregistré
-- **Dialogue** : action, étape, motif, issue de l'appel, source de la réponse, texte du patient et réponse de l'agent (masqués).
-- **Qualité** : confiance STT, qualité audio, SNR, sentiment LLM, score et niveau de frustration (WP5), appels LLM.
-- **Latence** : qualité, STT, routage, TTS, total, indicateur `sous_5s` (cible < 5 s).
-
-### Ce qui n'est jamais enregistré
-L'audio, le nom, le prénom et le numéro de téléphone.
-
-### Anonymisation (`src/service/anonymisation.py`)
-| Donnée | Remplacée par | Exemple |
-|---|---|---|
-| Téléphone en chiffres ou dicté en mots | `<TEL>` | « 55 14 36 27 » |
-| Nom / prénom (connus de la fiche, ou après « je m'appelle », « au nom de ») | `<NOM>` | « Balti Amal » |
-| Date de naissance | `<DATE>` | « 12/03/1990 » |
-| Identifiant de type dossier | `<ID>` | « H102197 » |
-| E-mail | `<EMAIL>` | |
-
-### Fichiers
-| Fichier | Rôle |
-|---|---|
-| `src/service/anonymisation.py` | règles de masquage |
-| `src/service/journal.py` | écriture du CSV, thread-safe, tolère un fichier ouvert dans Excel |
-| `eval/eval_journal.py` | statistiques (escalade, clarification, latence, frustration) et vérification |
-
-### Commandes de test
-```powershell
-
-# 1. Générer le journal : lancer l'application et faire quelques appels (rendez-vous, annulation, frustration)
-python app.py
-
-# 2. Statistiques : escalade, clarification, latence, frustration
-python eval/eval_journal.py
-
-# 3. Vérifier qu'aucune donnée personnelle ne reste dans le journal
-python eval/eval_journal.py --verifier
+```bash
+python app.py                           # lancer l'application et faire quelques appels (remplit le journal)
+python eval/eval_journal.py             # escalade, clarification, latence, frustration
+python eval/eval_journal.py --verifier  # aucune donnée personnelle ne doit rester dans le journal
 ```
