@@ -30,6 +30,15 @@ SECURITE_TEXTES = {
 }
 MSG_TRANSFERT = "Je vous mets en relation avec un conseiller qui va poursuivre avec vous. Ne quittez pas."
 MSG_OUI_NON = "Pouvez-vous répondre par oui ou par non ?"
+_RE_NEG = re.compile(r"\b(non|pas|aucun|aucune|jamais|rien)\b")
+_RE_DOUTE = re.compile(r"\b(oui|mais|peut|sais|sûr|sûre|sure|doute|j'ai)\b")
+
+
+def est_negation_claire(texte: str) -> bool:
+    """« Pas de grossesse », « Non, tout est bon » : négation courte et sans doute (réponse à une question de sécurité)."""
+    t = (texte or "").lower().replace("’", "'")
+    return 2 <= len(t.split()) <= 6 and "?" not in t and bool(_RE_NEG.search(t)) and not _RE_DOUTE.search(t)
+
 MSG_HORS_SUJET = "Je ne peux pas vous renseigner là-dessus ici."
 MSG_MODIFICATION = "Pour déplacer ou modifier un rendez-vous, je vous mets en relation avec un conseiller. Ne quittez pas."
 RE_ANNULER = re.compile(r"\b(annul\w*|supprim\w*|retir\w*)")
@@ -222,6 +231,10 @@ class AgentVirtuel:
         d = self.detecteur
         if d is None:
             return 0
+        ref = t or texte
+        if self.fiche.attente in ("securite", "confirmation", "annulation") and len(ref.split()) <= 8 \
+                and not RE_MOT_DE_COLERE.search(ref):
+            return 0        # réponse courte à une question fermée : jamais jugée ; un échec de lecture passe par SEUIL_ECHECS
         if s is not None and self._est_une_reponse(s, t) and (len(t.split()) <= 8 or self.fiche.attente) \
                 and not RE_MOT_DE_COLERE.search(t):
             return 0
@@ -403,9 +416,10 @@ class AgentVirtuel:
             f.lateralite = lat
         # 3) sécurité : la réponse n'est lue que si la question vient d'être posée
         if f.attente == "securite":
-            if s.oui_non == "oui":
+            oui_non = s.oui_non or ("non" if est_negation_claire(texte) else None)   # filet si le LLM n'a pas extrait le « non »
+            if oui_non == "oui":
                 return MSG_TRANSFERT, "transfert_humain", "code_wp6", "securite_positive"
-            if s.oui_non == "non":
+            if oui_non == "non":
                 f.securite_ok.append(self._securite_courante())
                 f.attente = None
         # 4) jour, plage, créneau

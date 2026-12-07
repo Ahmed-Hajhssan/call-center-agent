@@ -18,6 +18,8 @@ from datetime import datetime
 from pathlib import Path
 
 from src.pipeline import DEFAULT_VOICE, Pipeline
+from src.service.anonymisation import mots_de_nom
+from src.service.journal import Journal
 
 FIN_APPEL = {"rdv_confirme", "rdv_annule", "fin_appel", "transfert_humain"}
 SEUIL_LATENCE_S = 5.0                               # cible du cahier des charges
@@ -109,6 +111,7 @@ class Moteur:
         self.bot = BotNiveau1()
         self.stt, self.tts, self.router = Transcriber(), Synthesizer(voice), Router()
         self.detecteur, self.info_frustration = self._charger_detecteur() if avec_frustration else (None, "désactivé")
+        self.journal = Journal(detecteur=self.detecteur, verrou=self.verrou)    # WP7 : journal anonymisé
         self._chauffer()
 
     @staticmethod
@@ -314,6 +317,7 @@ class Appel:
         self.agent.reinitialiser()
         self.agent.demande_annulation = None
         self.termine = False
+        self.noms_connus: set[str] = set()              # WP7 : noms entendus pendant cet appel (pour masquer le journal)
         (DOSSIER_AUDIO / self.id).mkdir(parents=True, exist_ok=True)
 
     def tour(self, audio_in: str, dit: str | None = None) -> ResultatTour:
@@ -327,6 +331,8 @@ class Appel:
             self.clarifications += 1
         res = ResultatTour.depuis(self.numero, r, dit)
         self.tours.append(res)
+        self._retenir_noms()
+        self.m.journal.enregistrer(self.id, res, self.noms_connus)           # WP7 : une ligne anonymisée par tour
         if res.fin:
             self.termine = True
             if res.action == "rdv_confirme" and res.rdv_id:
@@ -334,6 +340,11 @@ class Appel:
             elif res.motif == "annulation_a_valider" and self.agent.demande_annulation:
                 self.m.demander_annulation(dict(self.agent.demande_annulation))
         return res
+
+    def _retenir_noms(self) -> None:
+        """Les noms entendus servent à masquer le journal (la fiche est vidée à la fin du dialogue)."""
+        f, d = self.agent.fiche, (self.agent.demande_annulation or {})
+        self.noms_connus |= mots_de_nom(f.nom, f.prenom, d.get("nom"), d.get("prenom"))
 
     def tour_texte(self, texte: str) -> ResultatTour:
         """Voix du patient simulée : le texte tapé est synthétisé (Piper) puis suit le même chemin qu'un vrai appel."""

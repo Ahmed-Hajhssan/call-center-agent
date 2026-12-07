@@ -270,3 +270,45 @@ python diagnostic_ollama.py                                      # vérifie qu'O
 
 `demo_appel.py` écrit un dossier par scénario (`outputs/appel/<scénario>/`) et affiche, pour chaque tour, ce que le patient a dit,
 ce que le STT a compris (WER, confiance), la réponse, l'étape, le nombre d'appels LLM et les temps.
+
+## WP7 — Journaux anonymisés
+
+Chaque tour d'appel est enregistré dans `logs/journal_anonymise.csv` (une ligne par tour) pour évaluer l'agent
+sans conserver de donnée personnelle. Aucune donnée réelle : tous les appels sont simulés.
+
+### Ce qui est enregistré
+- **Dialogue** : action, étape, motif, issue de l'appel, source de la réponse, texte du patient et réponse de l'agent (masqués).
+- **Qualité** : confiance STT, qualité audio, SNR, sentiment LLM, score et niveau de frustration (WP5), appels LLM.
+- **Latence** : qualité, STT, routage, TTS, total, indicateur `sous_5s` (cible < 5 s).
+
+### Ce qui n'est jamais enregistré
+L'audio, le nom, le prénom et le numéro de téléphone.
+
+### Anonymisation (`src/service/anonymisation.py`)
+| Donnée | Remplacée par | Exemple |
+|---|---|---|
+| Téléphone en chiffres ou dicté en mots | `<TEL>` | « 55 14 36 27 » |
+| Nom / prénom (connus de la fiche, ou après « je m'appelle », « au nom de ») | `<NOM>` | « Balti Amal » |
+| Date de naissance | `<DATE>` | « 12/03/1990 » |
+| Identifiant de type dossier | `<ID>` | « H102197 » |
+| E-mail | `<EMAIL>` | |
+
+### Fichiers
+| Fichier | Rôle |
+|---|---|
+| `src/service/anonymisation.py` | règles de masquage |
+| `src/service/journal.py` | écriture du CSV, thread-safe, tolère un fichier ouvert dans Excel |
+| `eval/eval_journal.py` | statistiques (escalade, clarification, latence, frustration) et vérification |
+
+### Commandes de test
+```powershell
+
+# 1. Générer le journal : lancer l'application et faire quelques appels (rendez-vous, annulation, frustration)
+python app.py
+
+# 2. Statistiques : escalade, clarification, latence, frustration
+python eval/eval_journal.py
+
+# 3. Vérifier qu'aucune donnée personnelle ne reste dans le journal
+python eval/eval_journal.py --verifier
+```

@@ -18,6 +18,7 @@ from src.audio.quality import assess_quality
 from src.nlu.qualification import STT_CONF_MOYEN
 from src.nlu.router import (CLARIFIER, CONTINUER_AGENT, REPONSE_DIRECTE, TRANSFERT_HUMAIN,
                             Decision, Router)
+from src.agent.dialogue import est_negation_claire
 
 LOG_PATH = Path("logs/turns.csv")
 DEFAULT_VOICE = "models/piper/fr_FR-siwis-medium.onnx"
@@ -150,13 +151,17 @@ class Pipeline:
             reponse_securite = (agent_en_cours and self.agent.fiche.attente == "securite"
                                 and decision.motif == "hors_perimetre_medical"
                                 and bool(RE_REPONSE_NEGATIVE.match(text.strip().lower())) and "?" not in text)
+            # Négation claire à la question de sécurité (« Pas de grossesse », « Non, tout est bon ») : la confiance
+            # Whisper est naturellement basse sur les phrases très courtes ; l'agent la lit, il n'y a rien à répéter.
+            reponse_claire = (agent_en_cours and self.agent.fiche.attente == "securite"
+                              and len(text.split()) >= 3 and est_negation_claire(text))
             if decision.motif == "audio_inexploitable" and not mot_court:
                 action, reply = "repeter", MSG_REPETER
             elif (not agent_en_cours and decision.action != TRANSFERT_HUMAIN and conf >= STT_CONF_MOYEN
                   and self._frustre(text)):
                 action, reply, motif_force = TRANSFERT_HUMAIN, MSG_TRANSFERT, "frustration"   # WP5 hors dialogue
             elif ((quality.status == "degraded" or decision.a_confirmer or (mot_court and conf < STT_CONF_MOYEN))
-                  and decision.motif not in MOTIFS_PRIORITAIRES
+                  and not reponse_claire and decision.motif not in MOTIFS_PRIORITAIRES
                   and (not agent_en_cours or self.agent.fiche.attente in ATTENTES_SENSIBLES)):
                 # Audio douteux. Pendant un rendez-vous, « Avez-vous dit : … ? » casserait le dialogue (la réponse
                 # suivante ne serait plus reliée à la question) : on ne redemande que sur les questions où une
@@ -166,7 +171,7 @@ class Pipeline:
                     action, reply = "repeter", MSG_REPETER
                 else:
                     action, reply = "confirmer", MSG_CONFIRMER.format(text=text)
-            elif agent_en_cours and (decision.action != TRANSFERT_HUMAIN or mot_court or reponse_securite):
+            elif agent_en_cours and (decision.action != TRANSFERT_HUMAIN or mot_court or reponse_securite or reponse_claire):
                 action, reply, agent_out = self._tour_agent(text)           # conversation de RDV en cours (WP6)
             else:
                 action, reply = self._reponse(decision)
