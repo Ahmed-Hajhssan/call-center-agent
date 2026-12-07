@@ -163,7 +163,7 @@ class AgentVirtuel:
             self._verifier_champs(sortie, texte)
         t = normaliser(texte)
 
-        motif = self._escalade(sortie, t)
+        motif = self._escalade(sortie, t, texte)
         if motif:
             return self._transfert(motif, sortie, avant_appels)
         if f.mode != "rdv":
@@ -201,7 +201,7 @@ class AgentVirtuel:
         a = self.bot.gaz.analyser(t) if t else None                      # le gazetteer reconnaît-il un examen ?
         return bool(a and (a.modalites or a.contenu or a.lateralite))
 
-    def _escalade(self, s: SortieLLM, t: str) -> str | None:
+    def _escalade(self, s: SortieLLM, t: str, texte: str = "") -> str | None:
         f = self.fiche
         # Un label « humain/medical » du LLM seul ne suffit pas (le 3B l'abuse) : on l'accepte seulement
         # si la phrase n'a rien apporté à la fiche (examen, côté, oui/non, date, nom...). Les regex, elles, décident toujours.
@@ -213,7 +213,7 @@ class AgentVirtuel:
             return "hors_perimetre_medical"
         if s.sentiment == "frustre":
             return "frustration"
-        if self.detecteur is not None and self.detecteur(t):                    # hook WP5
+        if self.detecteur is not None and self.detecteur(texte or t):                              #WP5
             return "frustration"
         if s.sentiment == "mecontent":
             f.mecontent += 1

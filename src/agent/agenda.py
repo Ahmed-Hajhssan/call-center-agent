@@ -34,7 +34,7 @@ class Agenda:
     def __init__(self, chemin: str = ":memory:", aujourdhui: date | None = None, semaines: int = 4,
                  ouverture: int = 8, fermeture: int = 17):
         self.aujourdhui = aujourdhui or date.today()
-        self.db = sqlite3.connect(chemin)
+        self.db = sqlite3.connect(chemin, check_same_thread=False)
         self.db.execute("CREATE TABLE IF NOT EXISTS creneaux (debut TEXT PRIMARY KEY, libre INTEGER NOT NULL DEFAULT 1)")
         self.db.execute("""CREATE TABLE IF NOT EXISTS rdv (
             id INTEGER PRIMARY KEY AUTOINCREMENT, debut TEXT NOT NULL, nb_creneaux INTEGER NOT NULL,

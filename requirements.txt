@@ -19,3 +19,6 @@ scikit-learn
 pytest
 
 ollama>=0.3   # WP4 : LLM de secours local
+
+# Démo (WP7)
+gradio>=5,<6
