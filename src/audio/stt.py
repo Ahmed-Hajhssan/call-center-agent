@@ -31,6 +31,12 @@ _add_nvidia_dll_dirs()
 
 MODEL_NAME = "large-v3-turbo"
 
+# Vocabulaire du domaine donné à Whisper : il oriente le décodage vers « coccyx », « pacemaker », « IRM »...
+# (SANS_PROMPT=1 dans l'environnement le désactive, pour comparer le WER avant/après dans le rapport)
+PROMPT_DOMAINE = ("Centre d'imagerie médicale. Rendez-vous pour une IRM, un scanner, une échographie, "
+                  "une radiographie ou une mammographie : genou, coccyx, sacrum, thorax, poignet, hanche, rachis. "
+                  "J'ai un pacemaker, un stimulateur cardiaque, un implant. Je suis enceinte.")
+
 
 @dataclass
 class STTResult:
@@ -46,7 +52,8 @@ class STTResult:
 
 class Transcriber:
     def __init__(self, model_name: str = MODEL_NAME, language: str | None = "fr",
-                 device: str = "auto", compute_type: str | None = None):
+                 device: str = "auto", compute_type: str | None = None,
+                 initial_prompt: str | None = PROMPT_DOMAINE):
         from faster_whisper import WhisperModel
 
         if device == "auto":
@@ -59,6 +66,8 @@ class Transcriber:
             # int8_float16 : ~1,5 Go de VRAM, compatible avec 4 Go
             compute_type = "int8_float16" if device == "cuda" else "int8"
 
+        import os
+        self.initial_prompt = None if os.environ.get("SANS_PROMPT") == "1" else initial_prompt
         self.language = language
         self.device = device
         t0 = time.perf_counter()
@@ -75,6 +84,7 @@ class Transcriber:
             beam_size=1,                 # plus rapide ; passer à 5 pour comparer la qualité (WER)
             vad_filter=True,             # ignore les silences
             condition_on_previous_text=False,
+            initial_prompt=self.initial_prompt,   # vocabulaire du domaine (voir PROMPT_DOMAINE)
         )
         segments = list(segments)        # le générateur s'exécute ici
         latency = time.perf_counter() - t0

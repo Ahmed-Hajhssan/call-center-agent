@@ -114,7 +114,7 @@ class BotNiveau1:
         if not a.contenu:                                # rien d'exploitable dans la phrase
             if a.modalites:
                 return self._clarifier(a, "examen", [], 0.0, "faible",
-                                       f"Quel examen d'{self._nom_modalite(a.modalites[0])} souhaitez-vous ?")
+                                       f"Quel examen {self._de(self._nom_modalite(a.modalites[0]))} souhaitez-vous ?")
             return self._clarifier(a, "non_compris", [], 0.0, "faible", QUESTION_NON_COMPRIS)
 
         cands = self.gaz.noter(a, restreindre)
@@ -150,6 +150,11 @@ class BotNiveau1:
         return self._clarifier(a, "examen", v.proches, v.meilleur.score if v.meilleur else 0.0, v.zone)
 
     # ------------------------------------------------------------------ #
+    @staticmethod
+    def _de(nom: str) -> str:
+        """« de scanner », « d'IRM » (élision seulement devant une voyelle)."""
+        return ("d'" if nom[:1].lower() in "aeiouyéèê" else "de ") + nom
+
     @staticmethod
     def _nom_modalite(m: str) -> str:
         return {"IRM": "IRM", "Scanner": "scanner", "Radiographie": "radiographie",

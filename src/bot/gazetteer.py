@@ -91,6 +91,24 @@ def detecter_lateralite(texte_norm: str) -> str | None:
     return "G" if g else "D" if d else None
 
 
+_MOTS_LAT_CIBLES = ("gauche", "droite", "bilateral")
+
+
+def corriger_lateralite(texte_norm: str) -> str:
+    """Corrige les fautes de frappe sur les mots de latéralité (« gaucse » -> « gauche »).
+    Seuls les mots d'au moins 5 lettres, de même initiale et très proches sont corrigés."""
+    from rapidfuzz import fuzz
+    sortie = []
+    for w in texte_norm.split():
+        if len(w) >= 5 and w not in ("gauche", "droite", "droit", "droits", "droites"):
+            for cible in _MOTS_LAT_CIBLES:
+                if w[0] == cible[0] and abs(len(w) - len(cible)) <= 2 and fuzz.ratio(w, cible) >= 80:
+                    w = cible
+                    break
+        sortie.append(w)
+    return " ".join(sortie)
+
+
 def detecter_injection(texte_norm: str) -> bool | None:
     if RE_SANS_INJ.search(texte_norm):
         return False
@@ -281,7 +299,8 @@ class Gazetteer:
             return w
         cut = 88 if len(w) == 4 else 84 if len(w) <= 6 else 82
         m = process.extractOne(w, self._vocab_par_initiale.get(w[0], ()), scorer=fuzz.ratio, score_cutoff=cut)
-        return m[0] if m else w
+        # une faute de frappe change la longueur de 1 au plus : « massage » ne devient jamais « masse »
+        return m[0] if m and abs(len(m[0]) - len(w)) <= 1 else w
 
     # ------------------------------- analyse -------------------------------- #
     def analyser(self, texte: str) -> Analyse:
@@ -294,7 +313,8 @@ class Gazetteer:
             if r in self.domaine and r not in vus:
                 vus.add(r)
                 contenu.append((w, r))
-        return Analyse(texte, complet, tuple(mods), detecter_lateralite(complet), detecter_injection(complet),
+        return Analyse(texte, complet, tuple(mods), detecter_lateralite(complet) or detecter_lateralite(corriger_lateralite(complet)),
+                       detecter_injection(complet),
                        tuple(contenu))
 
     # -------------------------------- score --------------------------------- #

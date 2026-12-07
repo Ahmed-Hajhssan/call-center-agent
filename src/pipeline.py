@@ -9,13 +9,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import time
 from dataclasses import dataclass, asdict, field
 from pathlib import Path
-from src.bot.bot_niveau1 import BotNiveau1
-from src.bot.llm_fallback import OllamaFallback
 
 from src.audio.quality import assess_quality
+from src.nlu.qualification import STT_CONF_MOYEN
 from src.nlu.router import (CLARIFIER, CONTINUER_AGENT, REPONSE_DIRECTE, TRANSFERT_HUMAIN,
                             Decision, Router)
 
@@ -25,6 +25,9 @@ DEFAULT_VOICE = "models/piper/fr_FR-siwis-medium.onnx"
 # Motifs d'escalade qui passent AVANT toute demande de confirmation (sécurité) :
 # même avec un audio dégradé, on ne fait pas répéter quelqu'un qui décrit une urgence.
 MOTIFS_PRIORITAIRES = {"urgence", "demande_humain"}
+# « Non, aucune grossesse », « Pas de pacemaker », « Je n'ai rien » : réponse négative, pas une question de santé
+RE_REPONSE_NEGATIVE = re.compile(r"(non\b|pas\b|aucun|je n['’ ]|je ne\b|rien\b)")
+ATTENTES_SENSIBLES = ("securite", "confirmation", "annulation")     # questions de l'agent où un « oui/non » mal entendu est dangereux
 
 # Réponses fixes (le Bot WP4 et l'agent WP6 remplaceront les réponses « continuer_agent »)
 MSG_REPETER = "Je n'ai pas bien entendu votre message. Pourriez-vous répéter, s'il vous plaît ?"
@@ -50,15 +53,17 @@ class TurnResult:
     reply_text: str
     quality: dict
     timings: dict = field(default_factory=dict)
-    examen_id: str | None = None        # WP4 : examen identifié
+    examen_id: str | None = None        # WP4 : examen identifié (None si pas de bot / pas identifié)
     bot: dict | None = None             # WP4 : sortie complète du bot niveau 1
+    agent: dict | None = None           # WP6 : sortie de l'agent virtuel (étape, source de la réponse, appels LLM)
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
 class Pipeline:
-    def __init__(self, voice_path: str = DEFAULT_VOICE, stt=None, tts=None, router: Router | None = None, bot=None):
+    def __init__(self, voice_path: str = DEFAULT_VOICE, stt=None, tts=None, router: Router | None = None,
+                 bot=None, agent=None):
         # stt / tts injectables : permet de tester la logique sans GPU ni voix Piper
         if stt is None:
             from src.audio.stt import Transcriber
@@ -69,7 +74,23 @@ class Pipeline:
         self.stt, self.tts = stt, tts
         self.router = router or Router()
         self.bot = bot              # BotNiveau1 (WP4) ; None = comportement WP3 inchangé
-        self.contexte = None        # état du bot entre deux tours
+        self.contexte = None        # état du bot d'un tour à l'autre (question posée au tour précédent)
+        self.agent = agent          # AgentVirtuel (WP6) ; prend le relais du bot WP4 sur la branche nouveau_rdv
+        if self.agent is not None and self.agent.faq is None:
+            self.agent.faq = self._faq               # question pratique en cours de dialogue -> RAG FAQ (WP3)
+
+    def _faq(self, texte: str) -> str | None:
+        d = self.router.decider(texte)
+        return d.reponse if d.action == REPONSE_DIRECTE else None
+
+    def _tour_agent(self, text: str, intention: str | None = None):
+        """Un tour de l'agent WP6 -> (action pipeline, texte à dire, trace JSON). Réinitialise en fin de dialogue."""
+        r = self.agent.tour(text, intention)
+        action = {"continuer": CONTINUER_AGENT, "transfert_humain": TRANSFERT_HUMAIN, "fin": "rdv_confirme",
+                  "annule": "rdv_annule", "termine": "fin_appel"}[r.action]
+        if r.action != "continuer":
+            self.agent.reinitialiser()
+        return action, r.texte, r.to_dict()
 
     @staticmethod
     def _reponse(decision: Decision) -> tuple[str, str]:
@@ -103,26 +124,51 @@ class Pipeline:
         t0 = time.perf_counter()
         decision: Decision | None = None
         bot_out: dict | None = None
+        agent_out: dict | None = None
         if quality.status == "unusable" or not text:
             action, reply = "repeter", MSG_REPETER
         else:
             decision = self.router.decider(text, conf, clarifications_deja_posees)
-            if decision.motif == "audio_inexploitable":
+            agent_en_cours = self.agent is not None and self.agent.en_cours
+            # Le routeur ne voit pas le contexte : un « oui » / « non » seul y est classé « audio inexploitable ».
+            # Pendant un dialogue, c'est la réponse à la question de l'agent ; seule une vraie confiance STT basse fait répéter.
+            mot_court = (agent_en_cours and decision.motif == "audio_inexploitable"
+                         and "stt_conf_basse" not in decision.qualification.cues)
+            # Réponse à la question de sécurité (« Non, aucune grossesse », « pas de pacemaker ») : le mot médical
+            # est dans la réponse, pas une question de santé. Le routeur ne voit pas le contexte, l'agent décide.
+            reponse_securite = (agent_en_cours and self.agent.fiche.attente == "securite"
+                                and decision.motif == "hors_perimetre_medical"
+                                and bool(RE_REPONSE_NEGATIVE.match(text.strip().lower())) and "?" not in text)
+            if decision.motif == "audio_inexploitable" and not mot_court:
                 action, reply = "repeter", MSG_REPETER
-            elif ((quality.status == "degraded" or decision.a_confirmer)
-                  and decision.motif not in MOTIFS_PRIORITAIRES):
-                action, reply = "confirmer", MSG_CONFIRMER.format(text=text)
+            elif ((quality.status == "degraded" or decision.a_confirmer or (mot_court and conf < STT_CONF_MOYEN))
+                  and decision.motif not in MOTIFS_PRIORITAIRES
+                  and (not agent_en_cours or self.agent.fiche.attente in ATTENTES_SENSIBLES)):
+                # Audio douteux. Pendant un rendez-vous, « Avez-vous dit : … ? » casserait le dialogue (la réponse
+                # suivante ne serait plus reliée à la question) : on ne redemande que sur les questions où une
+                # erreur d'écoute est dangereuse (sécurité, confirmation), et on fait répéter. Ailleurs,
+                # l'agent valide lui-même (créneaux proposés par le code, récapitulatif avant confirmation).
+                if agent_en_cours:
+                    action, reply = "repeter", MSG_REPETER
+                else:
+                    action, reply = "confirmer", MSG_CONFIRMER.format(text=text)
+            elif agent_en_cours and (decision.action != TRANSFERT_HUMAIN or mot_court or reponse_securite):
+                action, reply, agent_out = self._tour_agent(text)           # conversation de RDV en cours (WP6)
             else:
                 action, reply = self._reponse(decision)
-                if (self.bot is not None and action == CONTINUER_AGENT
-                        and decision.branche == "nouveau_rdv"):
-                    bot_res = self.bot.identifier(text, self.contexte)
-                    self.contexte = bot_res.contexte() if bot_res.statut == "clarifier" else None
-                    bot_out = bot_res.to_dict()
-                    if bot_res.statut == "clarifier":
-                        action, reply = CLARIFIER, bot_res.question
-                    else:
-                        reply = f"Très bien, {bot_res.libelle}. À quelle date souhaitez-vous le rendez-vous ?"
+                if action == CONTINUER_AGENT and self.agent is not None and decision.branche in ("nouveau_rdv", "rdv_existant"):
+                    action, reply, agent_out = self._tour_agent(text, decision.branche)   # WP6 : prise ou annulation de RDV
+                elif action == CONTINUER_AGENT and decision.branche == "nouveau_rdv":
+                    if self.bot is not None:
+                        bot_res = self.bot.identifier(text, self.contexte)
+                        self.contexte = bot_res.contexte() if bot_res.statut == "clarifier" else None
+                        bot_out = bot_res.to_dict()
+                        if bot_res.statut == "clarifier":
+                            action, reply = CLARIFIER, bot_res.question
+                        else:
+                            reply = f"Très bien, {bot_res.libelle}. À quelle date souhaitez-vous le rendez-vous ?"
+                elif self.agent is not None and action == TRANSFERT_HUMAIN:
+                    self.agent.reinitialiser()                              # transfert décidé par le routeur
         t_route = time.perf_counter() - t0
 
         # 4) TTS
@@ -135,7 +181,8 @@ class Pipeline:
                           decision.branche if decision else None, decision.motif if decision else None,
                           decision.faq_id if decision else None,
                           text, conf, reply, quality.to_dict(), timings,
-                          (bot_out or {}).get("examen_id"), bot_out)
+                          (bot_out or {}).get("examen_id") or ((agent_out or {}).get("fiche") or {}).get("examen_id"),
+                          bot_out, agent_out)
 
 
 def log_turn(result: TurnResult) -> None:
@@ -158,12 +205,25 @@ def main() -> None:
     ap.add_argument("--out", default="outputs/reponse.wav")
     ap.add_argument("--voice", default=DEFAULT_VOICE)
     ap.add_argument("--repeat", type=int, default=1, help="nb d'exécutions (la 1re inclut le warm-up)")
+    ap.add_argument("--agent", action="store_true", help="WP6 : agent virtuel complet à la place du bot WP4 seul")
     args = ap.parse_args()
 
-    llm = OllamaFallback()          # modèle par défaut : qwen2.5:3b-instruct
-    bot = BotNiveau1(llm=llm)
-    pipe = Pipeline(args.voice, bot=bot)
-
+    from src.bot.bot_niveau1 import BotNiveau1
+    bot = agent = None
+    if args.agent:                                  # WP6 : agent complet (le bot WP4 en fait partie, sans son propre LLM)
+        from src.agent.agenda import Agenda
+        from src.agent.dialogue import AgentVirtuel
+        from src.agent.llm_agent import AgentLLM
+        llm = AgentLLM()
+        err = llm.chauffer()
+        print("[agent] LLM prêt" if not err else f"[agent] LLM indisponible ({err}) : règles seules")
+        Path("logs").mkdir(exist_ok=True)
+        agent = AgentVirtuel(llm, Agenda("logs/agenda.db"), bot=BotNiveau1())
+    else:                                           # WP4 seul, comme avant : bot + LLM de secours local
+        from src.bot.llm_fallback import OllamaFallback
+        llm = OllamaFallback()                      # modèle par défaut : qwen2.5:3b-instruct
+        bot = BotNiveau1(llm=llm)
+    pipe = Pipeline(args.voice, bot=bot, agent=agent)
     print(f"[chargement] STT {pipe.stt.load_time_s:.1f}s ({pipe.stt.device}) | TTS {pipe.tts.load_time_s:.1f}s")
 
     for i in range(args.repeat):

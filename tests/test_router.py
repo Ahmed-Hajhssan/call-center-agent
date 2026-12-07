@@ -48,3 +48,16 @@ def test_incompris_pose_une_question_fermee_puis_transfere():
     d1 = R.decider("zzz truc machin", clarifications_deja_posees=0)
     d2 = R.decider("zzz truc machin", clarifications_deja_posees=1)
     assert d1.action == CLARIFIER and d2.action == "transfert_humain"
+
+
+def test_texte_mal_transcrit_sur_pacemaker_ne_recoit_pas_une_reponse_faq_au_hasard():
+    """Whisper a entendu « psmake » et « l'iterre M » : l'ancien routeur répondait FAQ13 (enfants) à 0,58."""
+    d = R.decider("J'ai un psmake, est-ce que je peux passer l'iterre M ?", 0.70)
+    assert d.action != "reponse_directe"
+
+
+def test_vraies_questions_faq_toujours_repondues():
+    for q, fid in [("Vous êtes ouverts le samedi ?", "FAQ02"), ("Il y a un parking ?", "FAQ04"),
+                   ("Vous faites les examens pour les enfants ?", "FAQ13")]:
+        d = R.decider(q, 0.9)
+        assert d.action == "reponse_directe" and d.faq_id == fid

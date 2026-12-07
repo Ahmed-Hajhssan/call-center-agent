@@ -20,7 +20,7 @@ REPONSE_DIRECTE = "reponse_directe"
 CONTINUER_AGENT = "continuer_agent"
 TRANSFERT_HUMAIN = "transfert_humain"
 CLARIFIER = "clarifier"
-SEUIL_FAQ_PREUVE_FAIBLE = 0.35
+SEUIL_FAQ_PREUVE_FAIBLE = 0.60
 
 QUESTION_FERMEE = ("Souhaitez-vous prendre un nouveau rendez-vous, modifier ou annuler un rendez-vous "
                    "existant, ou obtenir une information générale ? Sinon, je vous passe un conseiller.")
